@@ -74,9 +74,9 @@ Second, your institute directory needs to contain a file with the name `CMakeLis
 add_library(fabm_models_INSTITUTE OBJECT
             INSTITUTE_model_library.F90
            )
-```
 
 add_dependencies(fabm_models_INSTITUTE fabm_base)
+```
 
 As before, `INSTITUTE` needs to be replaced by your chosen institute name.
 
