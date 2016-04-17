@@ -32,49 +32,51 @@ In FABM, `src/models` contains subdirectories for each institute or individual c
 The institute directory will at minimum need to contain two files. First, it needs to contain a file with the name `INSTITUTE_model_library.F90`. This file is the starting point for FABM when it wants to create a new model. Initially, it should contain the following:
 
 ```FORTRAN
-    module INSTITUTE_model_library
-    
-       use fabm_types, only: type_base_model_factory,type_base_model
-    
-       ! Add use statements for new models here
+module INSTITUTE_model_library
 
-       implicit none
-    
-       private
-    
-       type,extends(type_base_model_factory) :: type_factory
-       contains
-          procedure :: create
-       end type
-    
-       type (type_factory),save,target,public :: INSTITUTE_model_factory
+   use fabm_types, only: type_base_model_factory,type_base_model
 
-    contains
-    
-       subroutine create(self,name,model)
-    
-          class (type_factory),intent(in) :: self
-          character(*),        intent(in) :: name
-          class (type_base_model),pointer :: model
+   ! Add use statements for new models here
 
-          select case (name)
-             ! Add case statements for new models here
-          end select
-    
-       end subroutine create
-    
-    end module
+   implicit none
+
+   private
+
+   type,extends(type_base_model_factory) :: type_factory
+   contains
+      procedure :: create
+   end type
+
+   type (type_factory),save,target,public :: INSTITUTE_model_factory
+
+contains
+
+   subroutine create(self,name,model)
+
+      class (type_factory),intent(in) :: self
+      character(*),        intent(in) :: name
+      class (type_base_model),pointer :: model
+
+      select case (name)
+         ! Add case statements for new models here
+      end select
+
+   end subroutine create
+
+end module
 ```
+
 The module and factory name must appear exactly as shown above, that is, they must equal `INSTITUTE_model_library` and `INSTITUTE_model_factory`, respectively. The build system depends on this! Note that `INSTITUTE` needs to be replaced with your chosen institute name.
 
 Second, your institute directory needs to contain a file with the name `CMakeLists.txt`. This file contains compilation instructions for CMake, which include a list of all source files to compile. It  should initially contain the following:
 
-    :::CMake
-    add_library(fabm_models_INSTITUTE OBJECT
-                INSTITUTE_model_library.F90
-               )
-    
-    add_dependencies(fabm_models_INSTITUTE fabm_base)
+```CMake
+add_library(fabm_models_INSTITUTE OBJECT
+            INSTITUTE_model_library.F90
+           )
+```
+
+add_dependencies(fabm_models_INSTITUTE fabm_base)
 
 As before, `INSTITUTE` needs to be replaced by your chosen institute name.
 
@@ -82,21 +84,22 @@ As before, `INSTITUTE` needs to be replaced by your chosen institute name.
 
 FABM uses a build system based on [CMake](http://www.cmake.org), which uses a master configuration file `src/CMakeLists.txt`. In this file, each institute must be referenced in the variable `DEFAULT_INSTITUTES`, near the top of the file:
 
-    :::CMake
-    set(DEFAULT_INSTITUTES
-        aed          # Aquatic Eco Dynamics, University of Western Australia
-        au           # University of Aarhus
-        bb           # Bolding & Burchard
-        examples     # Examples supplied with FABM itself
-        gotm         # Models ported from original GOTM/BIO library
-        hzg          # Helmholtz-Zentrum Geesthacht
-        iow          # Leibniz Institute for Baltic Sea Research
-        klimacampus  # KlimaCampus Hamburg
-        metu         # Middle East Technical University
-        msi          # Marine Systems Institute, Tallinn University of Technology
-        niva         # Norsk Institutt for Vannforskning
-        pml          # Plymouth Marine Laboratory
-       )
+```CMake
+set(DEFAULT_INSTITUTES
+    aed          # Aquatic Eco Dynamics, University of Western Australia
+    au           # University of Aarhus
+    bb           # Bolding & Burchard
+    examples     # Examples supplied with FABM itself
+    gotm         # Models ported from original GOTM/BIO library
+    hzg          # Helmholtz-Zentrum Geesthacht
+    iow          # Leibniz Institute for Baltic Sea Research
+    klimacampus  # KlimaCampus Hamburg
+    metu         # Middle East Technical University
+    msi          # Marine Systems Institute, Tallinn University of Technology
+    niva         # Norsk Institutt for Vannforskning
+    pml          # Plymouth Marine Laboratory
+   )
+```
 
 Your institute needs to be added to this list in order for CMake to use your institute-specific CMakeLists.txt. Please add the corresponding line while preserving alphabetical order.
 
@@ -108,36 +111,37 @@ Now that you have an institute directory, you can create a Fortran source file f
 
 You can organize the code in your institute directory any way you like. The simplest scenario is described here: a new model is added directly below the institute directory in a file called `MODELNAME.F90`. Thus, its full path in the FABM source tree is `src/models/INSTITUTE/MODELNAME.F90`. To get started, you can add the following code to this file to create an empty model:
 
-    :::fortran
-    #include "fabm_driver.h"
-    
-    module INSTITUTE_MODELNAME
-    
-       use fabm_types
-    
-       implicit none
-    
-       private
-    
-       type, extends(type_base_model), public :: type_INSTITUTE_MODELNAME
-          ! Add variable identifiers and parameters here.
-       contains
-          procedure :: initialize
-          ! Reference model procedures here.
-       end type
-    
-    contains
-    
-       subroutine initialize(self,configunit)
-          class (type_INSTITUTE_MODELNAME), intent(inout), target :: self
-          integer,                          intent(in)            :: configunit
-     
-          ! Register model parameters and variables here.
-       end subroutine initialize
-    
-       ! Add model subroutines here.
-    
-    end module
+```FORTRAN
+#include "fabm_driver.h"
+
+module INSTITUTE_MODELNAME
+
+   use fabm_types
+
+   implicit none
+
+   private
+
+   type, extends(type_base_model), public :: type_INSTITUTE_MODELNAME
+      ! Add variable identifiers and parameters here.
+   contains
+      procedure :: initialize
+      ! Reference model procedures here.
+   end type
+
+contains
+
+   subroutine initialize(self,configunit)
+      class (type_INSTITUTE_MODELNAME), intent(inout), target :: self
+      integer,                          intent(in)            :: configunit
+ 
+      ! Register model parameters and variables here.
+   end subroutine initialize
+
+   ! Add model subroutines here.
+
+end module
+```
 
 A functional model will be constructed by modifiying three sections in this code: 
 
@@ -149,30 +153,31 @@ A functional model will be constructed by modifiying three sections in this code
 
 To make FABM aware of your new model, two lines must be added to your institute-specific model library, `src/models/INSTITUTE/model_library.F90`: 
 
-    :::fortran
-    module INSTITUTE_model_library
-    
-       use fabm_types, only: type_base_model_factory,type_base_model
-    
-       use INSTITUTE_MODELNAME
-       ! Add use statements for new models here
+```FORTRAN
+module INSTITUTE_model_library
 
-       ...
+   use fabm_types, only: type_base_model_factory,type_base_model
 
-    contains
-    
-       subroutine create(self,name,model)
+   use INSTITUTE_MODELNAME
+   ! Add use statements for new models here
 
-          ...
+   ...
 
-          select case (name)
-             case ('MODELNAME'); allocate(type_INSTITUTE_MODELNAME::model)
-             ! Add new case statements for new models here
-          end select
-    
-       end subroutine create
-    
-    end module
+contains
+
+   subroutine create(self,name,model)
+
+      ...
+
+      select case (name)
+         case ('MODELNAME'); allocate(type_INSTITUTE_MODELNAME::model)
+         ! Add new case statements for new models here
+      end select
+
+   end subroutine create
+
+end module
+```
 
 Note the two newly added lines above, both of which mention INSTITUTE_MODELNAME. The first line references the Fortran module that contains your new model with "use INSTITUTE_MODELNAME", the second line links your model name to its associated derived type: "case ('MODELNAME'); allocate(type_INSTITUTE_MODELNAME::model)".
 
@@ -180,11 +185,12 @@ Note the two newly added lines above, both of which mention INSTITUTE_MODELNAME.
 
 The institute-specific CMakeLists.txt, located at `src/models/INSTITUTE/CMakeLists.txt`, specifies which source files need to be compiled. Your model source file(s) must be added as part of the add_library command, for instance:
 
-    :::CMake
-    add_library(fabm_models_INSTITUTE OBJECT
-                INSTITUTE_model_library.F90
-                MODELNAME.F90
-               )
+```CMake
+add_library(fabm_models_INSTITUTE OBJECT
+            INSTITUTE_model_library.F90
+            MODELNAME.F90
+           )
+```
 
 The model source file is added here with the line "MODELNAME.F90". Note that paths to source files must be given relative to the institute directory.
 
@@ -192,11 +198,12 @@ The model source file is added here with the line "MODELNAME.F90". Note that pat
 
 At this point, FABM should compile with the new (empty) model (see the [compilation instructions](cmake)). The new model may be activated in a FABM simulation by creating a [`fabm.yaml` file](Setting_up_a_simulation) that references your new model, e.g.,
 
-    :::YAML
-    instances:
-      mymodel:
-        long_name: my new model
-        model: INSTITUTE/MODELNAME 
+```YAML
+instances:
+  mymodel:
+    long_name: my new model
+    model: INSTITUTE/MODELNAME 
+```
 
 ## Adding variables
 
@@ -224,32 +231,34 @@ FABM uses a _state variable identifier_ to retrieve or modify the state variable
 * `type_surface_state_variable_id` is used for surface-attached variables (e.g., sea ice algae, surface microlayer constituents). These will remain fixed in place.
 
 A model needs to store the variable identifier in its derived type to be able to access the state variable during simulation. By convention, such identifiers are named `id_VARNAME`, with `VARNAME` being chosen by the model author. Thus, the derived type should be modified as follows: 
-    
-    :::fortran
-    type, extends(type_base_model), public :: type_INSTITUTE_MODELNAME
-    
-       ...
-    
-       type (type_state_variable_id) :: id_VARNAME
-    
-    contains
-    
-       ...
-    
-    end type
+
+```FORTRAN
+type, extends(type_base_model), public :: type_INSTITUTE_MODELNAME
+
+   ...
+
+   type (type_state_variable_id) :: id_VARNAME
+
+contains
+
+   ...
+
+end type
+```
 
 Note that for bottom-bound and surface-bound state variables, `type_state_variable_id` would be replaced with `type_bottom_state_variable_id` and `type_surface_state_variable_id`, respectively. 
 
 To tell FABM about a state variable, call subroutine `self%register_state_variable` from `initialize`: 
 
-    :::fortran
-    subroutine initialize(self,configunit)
-    
-       ...
-    
-       call self%register_state_variable(self%id_VARNAME,'NAME','UNITS','LONG_NAME')
-    
-    end subroutine initialize
+```FORTRAN
+subroutine initialize(self,configunit)
+
+   ...
+
+   call self%register_state_variable(self%id_VARNAME,'NAME','UNITS','LONG_NAME')
+
+end subroutine initialize
+```
 
 `register_state_variable` takes four required arguments: 
 
@@ -286,31 +295,33 @@ FABM uses a _diagnostic variable identifier_ to set the diagnostic variable's va
 
 A model needs to store the variable identifier in its derived type to be able to provide values for the diagnostic variable during simulation. By convention, such identifiers are named `id_VARNAME`, with `VARNAME` being chosen by the model author. Thus, the derived type should be modified as follows: 
 
-    :::fortran
-    type, extends(type_base_model), public :: type_INSTITUTE_MODELNAME
-    
-       ...
-    
-       type (type_diagnostic_variable_id) :: id_VARNAME
-    
-    contains
-    
-       ...
-    
-    end type
+```FORTRAN
+type, extends(type_base_model), public :: type_INSTITUTE_MODELNAME
+
+   ...
+
+   type (type_diagnostic_variable_id) :: id_VARNAME
+
+contains
+
+   ...
+
+end type
+```
 
 Note that for horizontal diagnostic variables (e.g., specific to surface or bottom), `type_diagnostic_variable_id` would be replaced with `type_horizontal_diagnostic_variable_id`. 
 
 To tell FABM about a diagnostic variable, call subroutine `self%register_diagnostic_variable` from `initialize`: 
 
-    :::fortran
-    subroutine initialize(self,configunit)
-    
-       ...
-    
-       call self%register_diagnostic_variable(self%id_VARNAME,'NAME','UNITS','LONG_NAME')
-    
-    end subroutine initialize
+```FORTRAN
+subroutine initialize(self,configunit)
+
+   ...
+
+   call self%register_diagnostic_variable(self%id_VARNAME,'NAME','UNITS','LONG_NAME')
+
+end subroutine initialize
+```
 
 `register_diagnostic_variable` takes four required arguments: 
 
@@ -350,32 +361,34 @@ FABM uses a _dependency identifier_ to retrieve the variable's values. The data 
 
 The model must store the identifier as member of its derived type to be able to access the variable's value during simulation. By convention, such identifiers are named `id_VARNAME`, with `VARNAME` being chosen by the model author. Thus, the derived type should be modified as follows: 
 
-    :::fortran
-    type, extends(type_base_model), public :: type_INSTITUTE_MODELNAME
-    
-       ...
-    
-       type (type_dependency_id) :: id_VARNAME
-    
-    contains
-    
-       ...
-    
-    end type
+```FORTRAN
+type, extends(type_base_model), public :: type_INSTITUTE_MODELNAME
+
+   ...
+
+   type (type_dependency_id) :: id_VARNAME
+
+contains
+
+   ...
+
+end type
+```
 
 For dependencies that lack a vertical dimension (e.g., surface or bottom fields), `type_dependency_id` would be replaced with `type_horizontal_dependency_id`. For dependencies that are space-independent, `type_dependency_id` would be replaced with `type_global_dependency_id`. 
 
 To tell FABM about a dependency, call subroutine `self%register_dependency` from `initialize`. Two forms exist for this routine, as shown here:
 
-    :::fortran
-    subroutine initialize(self,configunit)
-    
-       ...
-    
-       call self%register_dependency(self%id_VARNAME,STANDARD_VARIABLE)
-       call self%register_dependency(self%id_VARNAME,'NAME','UNITS','LONG_NAME')
-    
-    end subroutine initialize
+```FORTRAN
+subroutine initialize(self,configunit)
+
+   ...
+
+   call self%register_dependency(self%id_VARNAME,STANDARD_VARIABLE)
+   call self%register_dependency(self%id_VARNAME,'NAME','UNITS','LONG_NAME')
+
+end subroutine initialize
+```
 
 The first form of `register_dependency` defines its dependency by a "standard variable identity". This enables implicit coupling: if another biogeochemical model or the physical host registers a state variable or diagnostic with the same identity, your dependency will be automatically coupled to it. This form takes two required arguments: 
 
@@ -407,8 +420,9 @@ While a model in FABM is in principle a stand-alone, isolated bit of code, it ca
 
 To specify a contribution to aggregate quantities, call `self%add_to_aggregate_variable` from the model's `initialize` subroutine, using the following syntax:
 
-    :::fortran
-    call self%add_to_aggregate_variable(STANDARD_VARIABLE,self%id_VARNAME)
+```FORTRAN
+call self%add_to_aggregate_variable(STANDARD_VARIABLE,self%id_VARNAME)
+```
 
 This routine takes two required arguments:
 
@@ -417,19 +431,22 @@ This routine takes two required arguments:
 
 The subroutine additionally takes an optional `scale_factor` argument, which specifies the value that the contributing variable must be multiplied with to arrive at the units of the aggregate quantity. For instance, if model variable with identifier `self%id_c` describes biomass carbon in mmol m<sup>-3</sup>, while the biomass also has a fixed molar nitrogen to carbon ratio of 0.15, you would use the following:
 
-    :::fortran
-    call self%add_to_aggregate_variable(standard_variables%total_carbon,self%id_c)
-    call self%add_to_aggregate_variable(standard_variables%total_nitrogen,self%id_c,scale_factor=0.15_rk)
+```FORTRAN
+call self%add_to_aggregate_variable(standard_variables%total_carbon,self%id_c)
+call self%add_to_aggregate_variable(standard_variables%total_nitrogen,self%id_c,scale_factor=0.15_rk)
+```
 
 Similarly, if model variable with identifier `self%id_c` has units mg carbon m<sup>-3</sup>, you could contribute to total carbon in mmol m<sup>-3</sup> with the following
 
-    :::fortran
-    call self%add_to_aggregate_variable(standard_variables%total_carbon,self%id_c,scale_factor=1._rk/12._rk)
+```FORTRAN
+call self%add_to_aggregate_variable(standard_variables%total_carbon,self%id_c,scale_factor=1._rk/12._rk)
+```
 
 If you would like a state variable or diagnostic variable with identifier `self%id_c` to contribute to light attenuation using a specific attenuation of 0.001 (m<sup>-1</sup> per variable units), you could use the following
 
-    :::fortran
-    call self%add_to_aggregate_variable(standard_variables%attenuation_coefficient_of_photosynthetic_radiative_flux,self%id_c,scale_factor=0.001)
+```FORTRAN
+call self%add_to_aggregate_variable(standard_variables%attenuation_coefficient_of_photosynthetic_radiative_flux,self%id_c,scale_factor=0.001)
+```
 
 ## Adding parameters
 
@@ -437,31 +454,33 @@ Model parameters are variables that are set once, at the start of a simulation. 
 
 Adding a new parameter `NAME` first requires adding it to the model's derived type: 
 
-    :::fortran
-    type, extends(type_base_model), public :: type_INSTITUTE_MODELNAME
-    
-       ...
-    
-       real(rk) :: NAME
-    
-    contains
-    
-       ...
-    
-    end type
+```FORTRAN
+type, extends(type_base_model), public :: type_INSTITUTE_MODELNAME
+
+   ...
+
+   real(rk) :: NAME
+
+contains
+
+   ...
+
+end type
+```
 
 In this case the data type of the parameter is `real(rk)`: a floating point number with precision specified by constant `rk`. In addition to `real(rk)`, the following data types may be used as well: `integer`, `logical`, `character`.
 
 Subsequently, the parameter value must be set by calling `get_parameter` from the `initialize` subroutine: 
 
-    :::fortran
-    subroutine initialize(self,configunit)
-    
-       ...
-    
-       call self%get_parameter(self%NAME,'NAME','UNITS','LONG_NAME',DEFAULT_VALUE)
-    
-    end subroutine initialize
+```FORTRAN
+subroutine initialize(self,configunit)
+
+   ...
+
+   call self%get_parameter(self%NAME,'NAME','UNITS','LONG_NAME',DEFAULT_VALUE)
+
+end subroutine initialize
+```
 
 Subroutine `get_parameter` takes the following arguments: 
 
@@ -482,31 +501,33 @@ Although arguments `units` and `long_name` are optional, it is _strongly_ recomm
 
 A model that features pelagic state variables must specify their rate of change in a subroutine with the name `do`. This is also the place to calculate the value of any diagnostic variables that apply to the pelagic. The `do` subroutine is implemented by adding the following template to the module body, after the `initialize` subroutine: 
 
-    :::fortran
-    subroutine do(self,_ARGUMENTS_DO_)
-       class (type_INSTITUTE_MODELNAME),intent(in) :: self
-       _DECLARE_ARGUMENTS_DO_
-    
-       _LOOP_BEGIN_
-       _LOOP_END_
-    end subroutine do
+```FORTRAN
+subroutine do(self,_ARGUMENTS_DO_)
+   class (type_INSTITUTE_MODELNAME),intent(in) :: self
+   _DECLARE_ARGUMENTS_DO_
+
+   _LOOP_BEGIN_
+   _LOOP_END_
+end subroutine do
+```
 
 `_ARGUMENTS_DO_`, `_DECLARE_ARGUMENTS_DO_`, `_LOOP_BEGIN_`, and `_LOOP_END_` are all preprocessor macros. They are replaced at compile time by domain-specific Fortran code, tailored to the host model. For instance, `_ARGUMENTS_DO_` and `_DECLARE_ARGUMENTS_DO_` are replaced by code that includes indices for all spatial dimensions, while `_LOOP_BEGIN_` and `_LOOP_END_` are replaced by a `do`/`end do` loop in host models with a spatial dimension (in non-spatial models, they are replaced by empty strings). 
 
 To make FABM aware of the new `do` subroutine, it must be referenced in the model derived type as follows: 
 
-    :::fortran
-    type, extends(type_base_model), public :: type_INSTITUTE_MODELNAME
-    
-       ...
-    
-    contains
-    
-       ...
-    
-       procedure :: do
-    
-    end type
+```FORTRAN
+type, extends(type_base_model), public :: type_INSTITUTE_MODELNAME
+
+   ...
+
+contains
+
+   ...
+
+   procedure :: do
+
+end type
+```
 
 To make the `do` subroutine actually _do_ something, such as compute rates of change, logic must be added between `_LOOP_BEGIN_` and `_LOOP_END_`. Typically, this section contains the following: 
 
@@ -519,32 +540,33 @@ This section generally uses local variables to hold values retrieved with `_GET_
 
 For a simplistic nutrient-phytoplankton model, the `do` subroutine could look like this: 
 
-    :::fortran
-    subroutine do(self,_ARGUMENTS_DO_)
-       class (type_examples_np),intent(in) :: self
-       _DECLARE_ARGUMENTS_DO_
-    
-       real(rk) :: n,p
-       real(rk) :: mu
-    
-       _LOOP_BEGIN_
-    
-       ! Obtain concentration of nutrient and phytoplankton.
-       _GET_(self%id_n,n)
-       _GET_(self%id_n,p)
-    
-       ! Compute phytoplankton growth.
-       mu = self%mu_max*p*n/(n+self%K)
-    
-       ! Send rates of change to FABM.
-       _SET_ODE_(self%id_n,-mu)
-       _SET_ODE_(self%id_p,mu)
-    
-       ! Send the value of diagnostic variables to FABM.
-       _SET_DIAGNOSTIC_(self%id_mu,mu)
-    
-       _LOOP_END_
-    end subroutine do
+```FORTRAN
+subroutine do(self,_ARGUMENTS_DO_)
+   class (type_examples_np),intent(in) :: self
+   _DECLARE_ARGUMENTS_DO_
+
+   real(rk) :: n,p
+   real(rk) :: mu
+
+   _LOOP_BEGIN_
+
+   ! Obtain concentration of nutrient and phytoplankton.
+   _GET_(self%id_n,n)
+   _GET_(self%id_n,p)
+
+   ! Compute phytoplankton growth.
+   mu = self%mu_max*p*n/(n+self%K)
+
+   ! Send rates of change to FABM.
+   _SET_ODE_(self%id_n,-mu)
+   _SET_ODE_(self%id_p,mu)
+
+   ! Send the value of diagnostic variables to FABM.
+   _SET_DIAGNOSTIC_(self%id_mu,mu)
+
+   _LOOP_END_
+end subroutine do
+```
 
 Note that state variable identifiers `id_n` and `id_p`, diagnostic variable identifier `id_mu` and parameters `mu_max` and `K` must have declared in the model's derived type and registered in subroutine `initialize`, as described in the sections above. Also, the growth rate `mu` is here stored as diagnostic variable, which means it will be included explicitly in model output in addition to the concentrations of nutrient and phytoplankton. 
 
@@ -552,29 +574,31 @@ Note that state variable identifiers `id_n` and `id_p`, diagnostic variable iden
 
 If a model features surface-attached state variables (e.g., sea ice algae, surface microlayer constituents), or pelagic variables that are exchanged across the water surface (e.g., dissolved gases such as O<sub>2</sub> and CO<sub>2</sub>), it must provide their rate of change and their rate of surface exchange, respectively, in a subroutine with the name `do_surface`. This is also the place to calculate the value of any diagnostic variables that apply to the water surface. The `do_surface` subroutine can be implemented by adding the following template to the module body: 
 
-    :::fortran
-    subroutine do_surface(self,_ARGUMENTS_DO_SURFACE_)
-       class (type_INSTITUTE_MODELNAME),intent(in) :: self
-       _DECLARE_ARGUMENTS_DO_SURFACE_
-    
-       _HORIZONTAL_LOOP_BEGIN_
-       _HORIZONTAL_LOOP_END_
-    end subroutine do_surface
+```FORTRAN
+subroutine do_surface(self,_ARGUMENTS_DO_SURFACE_)
+   class (type_INSTITUTE_MODELNAME),intent(in) :: self
+   _DECLARE_ARGUMENTS_DO_SURFACE_
+
+   _HORIZONTAL_LOOP_BEGIN_
+   _HORIZONTAL_LOOP_END_
+end subroutine do_surface
+```
 
 To make FABM aware of the new `do_surface` subroutine, it must be referenced in the model derived type as follows: 
 
-    :::fortran
-    type, extends(type_base_model), public :: type_INSTITUTE_MODELNAME
-    
-       ...
-    
-    contains
-    
-       ...
-    
-       procedure :: do_surface
-    
-    end type
+```FORTRAN
+type, extends(type_base_model), public :: type_INSTITUTE_MODELNAME
+
+   ...
+
+contains
+
+   ...
+
+   procedure :: do_surface
+
+end type
+```
 
 To make the `do_surface` subroutine actually _do_ something, such as compute exchange across the water surface, logic must be added between `_HORIZONTAL_LOOP_BEGIN_` and `_HORIZONTAL_LOOP_END_`. Typically, this section contains the following: 
 
@@ -590,29 +614,31 @@ This section generally uses local variables to hold values retrieved with `_GET_
 
 If a model features bottom-bound (benthic) state variables, or pelagic variables that are exchanged across the bottom interface, it must provide their rate of change and their rate of bottom exchange, respectively, in a subroutine with the name `do_bottom`. This is also the place to calculate the value of any diagnostic variables that apply to the bottom. The `do_bottom` subroutine is implemented by adding the following template to the module body: 
 
-    :::fortran
-    subroutine do_bottom(self,_ARGUMENTS_DO_BOTTOM_)
-       class (type_INSTITUTE_MODELNAME),intent(in) :: self
-       _DECLARE_ARGUMENTS_DO_BOTTOM_
-    
-       _HORIZONTAL_LOOP_BEGIN_
-       _HORIZONTAL_LOOP_END_
-    end subroutine do_bottom
+```FORTRAN
+subroutine do_bottom(self,_ARGUMENTS_DO_BOTTOM_)
+   class (type_INSTITUTE_MODELNAME),intent(in) :: self
+   _DECLARE_ARGUMENTS_DO_BOTTOM_
+
+   _HORIZONTAL_LOOP_BEGIN_
+   _HORIZONTAL_LOOP_END_
+end subroutine do_bottom
+```
 
 To make FABM aware of the new `do_bottom` subroutine, it must be referenced in the model's derived type as follows: 
 
-    :::fortran
-    type, extends(type_base_model), public :: type_INSTITUTE_MODELNAME
-    
-       ...
-    
-    contains
-    
-       ...
-    
-       procedure :: do_bottom
-    
-    end type
+```FORTRAN
+type, extends(type_base_model), public :: type_INSTITUTE_MODELNAME
+
+   ...
+
+contains
+
+   ...
+
+   procedure :: do_bottom
+
+end type
+```
 
 To make the `do_bottom` subroutine actually _do_ something, such as compute the change in benthic variables, logic must be added between `_HORIZONTAL_LOOP_BEGIN_` and `_HORIZONTAL_LOOP_END_`. Typically, this section contains the following: 
 
@@ -629,32 +655,32 @@ This section generally uses local variables to hold values retrieved with `_GET_
 ### Time and/or space-varying vertical movement
 
 Models can provide a constant (i.e., time- and space-independent) rate of sinking or floating when they register pelagic state variables. This is done by providing the `vertical_movement` argument in the call to [`register_state_variable`](#state-variables). However, if the rate or direction of vertical movement of state variables changes in response to state or environment, the model must implement the `get_vertical_movement` subroutine. This has template 
-    
-    :::fortran
-    subroutine get_vertical_movement(self,_ARGUMENTS_GET_VERTICAL_MOVEMENT_)
-       class (type_INSTITUTE_MODELNAME),intent(in) :: self
-       _DECLARE_ARGUMENTS_GET_VERTICAL_MOVEMENT_
-    
-       _LOOP_BEGIN_
-       _LOOP_END_
-    end subroutine get_vertical_movement
-    
+
+```FORTRAN
+subroutine get_vertical_movement(self,_ARGUMENTS_GET_VERTICAL_MOVEMENT_)
+   class (type_INSTITUTE_MODELNAME),intent(in) :: self
+   _DECLARE_ARGUMENTS_GET_VERTICAL_MOVEMENT_
+
+   _LOOP_BEGIN_
+   _LOOP_END_
+end subroutine get_vertical_movement
+```
 
 To make FABM aware of this new subroutine, it must be included in the model derived type as follows: 
 
-    :::fortran
-    type, extends(type_base_model), public :: type_INSTITUTE_MODELNAME
-    
-       ...
-    
-    contains
-    
-       ...
-    
-       procedure :: get_vertical_movement
-    
-    end type
-    
+```FORTRAN
+type, extends(type_base_model), public :: type_INSTITUTE_MODELNAME
+
+   ...
+
+contains
+
+   ...
+
+   procedure :: get_vertical_movement
+
+end type
+```
 
 As in the `do` subroutine, all logic that calculates and sets the rate of movement must be inserted between `_LOOP_BEGIN_` and `_LOOP_END_`. Typically, this involves: 
 
