@@ -6,18 +6,20 @@
 
 First, create the file [`<FABMDIR>/src/drivers/<HOSTNAME>/fabm_driver.h`](#specifying-the-spatial-context) (`<FABMDIR>` is the root of the FABM source tree; `<HOSTNAME>` the name of your physical model as it will be known to FABM) with the following contents:
 
-    :::fortran
-    #define _FABM_DIMENSION_COUNT_ 1
-    #define _FABM_DEPTH_DIMENSION_INDEX_ 1
-    #define _FABM_VECTORIZED_DIMENSION_INDEX_ 1
-    
-    #include "fabm.h"
+```Fortran
+#define _FABM_DIMENSION_COUNT_ 1
+#define _FABM_DEPTH_DIMENSION_INDEX_ 1
+#define _FABM_VECTORIZED_DIMENSION_INDEX_ 1
+
+#include "fabm.h"
+```
 
 Now build FABM by creating a directory to build in (typically outside the source tree), and within that, execute:
 
-    :::bash
-    cmake <FABMDIR>/src -DFABM_HOST=<HOSTNAME>
-    make install
+```bash
+cmake <FABMDIR>/src -DFABM_HOST=<HOSTNAME>
+make install
+```
 
 This will build the FABM library and place it at `~/local/fabm/<HOSTNAME>/lib`. The corresponding include and module files are placed in `~/local/fabm/<HOSTNAME>/include`.
 
