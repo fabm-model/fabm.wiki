@@ -1,6 +1,8 @@
+# Obtaining FABM
+
 FABM code and test cases are available from the Git repository at [GitHub](https://github.com/fabm-model/code). We recommend you get the code from there with a [Git](http://git-scm.com) client; that will enable you to stay up to date with the code in the future. Alternatively, you can download the last release of the code as a compressed file from the [releases section](https://github.com/fabm-model/code/releases).
 
-# Linux, Mac OS X
+## Linux, Mac OS X
 
 On most Linux-like systems (UNIX/Linux/Mac OS X), a Git client is already installed. You can then obtain the FABM source code systems by executing: 
 
@@ -18,7 +20,7 @@ This will create a new `fabm-git` directory in the current working directory, co
 
 If you have successfully downloaded the FABM source code, you will at any later time be able to update to its latest version by executing `git pull` from the directory with the FABM source code. 
 
-# Windows
+## Windows
 
 On Windows, a graphical client such as [TortoiseGit](http://code.google.com/p/tortoisegit/) can be used to obtain the source code from the Git repository. Note that TortoiseGit also requires [Git for Windows](https://msysgit.github.io) to be installed.
 
