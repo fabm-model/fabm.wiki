@@ -58,7 +58,7 @@ end do
 ! Array temp(1:nz) is assumed to be declared and accessible.
 ! Do this for all variables on FABM's standard variable list that the model can provide.
 ! For this list, visit http://fabm.net/standard_variables
-call model%link_interior_data(standard_variable%temperature,temp)
+call model%link_interior_data(standard_variables%temperature,temp)
 
 ! Check whether FABM has all dependencies fulfilled
 ! (i.e., whether all required calls for fabm_link_*_data have been made)
@@ -143,7 +143,7 @@ end do
 ! Array temp with extents nx,ny,nz is assumed to be declared and accessible.
 ! Do this for all variables on FABM's standard variable list that the model can provide.
 ! For this list, visit http://fabm.net/standard_variables
-call model%link_interior_data(standard_variable%temperature,temp)
+call model%link_interior_data(standard_variables%temperature,temp)
 
 ! Check whether FABM has all dependencies fulfilled
 ! (i.e., whether all required calls for fabm_link_*_data have been made)
