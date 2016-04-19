@@ -143,9 +143,10 @@ A build configuration is placed in a separate directory. The location of this di
 
 As mentioned above CMake advocates for 'out of source' builds. Here we create a FABM specific build directory in $HOME:
 
-    :::bash
-    # In the user's home directory:
-    cd ~ && mkdir -p build/fabm && cd build/fabm
+```bash
+# In the user's home directory:
+d ~ && mkdir -p build/fabm && cd build/fabm
+```
  
 When you are in the directory where you want FABM to build, you run `cmake` with two arguments:
 
@@ -154,9 +155,10 @@ When you are in the directory where you want FABM to build, you run `cmake` with
 
 Thus, if you have created the build directory as above, you can do:
 
-    :::bash
-    # In the build directory:
-    cmake $FAMBDIR/src -DFABM_HOST=gotm
+```bash
+# In the build directory:
+cmake $FAMBDIR/src -DFABM_HOST=gotm
+```
 
 This creates a set of make files that can be used to build FABM. 
 
@@ -170,8 +172,9 @@ The build configuration can be customized by providing additional arguments to c
 
 After cmake has created your build configuration, building the code is usually easy:
 
-    :::bash
-    make
+```bash
+make
+```
 
 This builds the FABM libraries (and for some hosts, executables). These are placed in the build configuration directory.
 
@@ -179,10 +182,12 @@ This builds the FABM libraries (and for some hosts, executables). These are plac
 
 Installation copies all files associated with FABM (libraries, include files, executables, scripts) to their appropriate locations. This is done by executing:
 
-    :::bash
-    make install
+```bash
+make install
+```
 
 ### Building FABM with multiple compilers
+
 The default installation directory of FABM (e.g., `~/local/fabm/<HOSTNAME>`) does not reference the name of the Fortran compiler used. Therefore, builds with different compilers will install in the same directory. If you consecutively build and install FABM with different Fortran compilers, only the final build/install will be left in the installation directory.
 
 If you want to provide simultaneous access to FABM versions built with different compilers (e.g., an ifort version and  gfortran version), this can be achieved by explicitly specifying the installation path by adding `-DCMAKE_INSTALL_PREFIX=<PATH>` in the call to cmake. Here, `<PATH>` is the directory where FABM should be installed. For instance, you could create separate build directories for ifort and gfortran builds, and run cmake with `-DCMAKE_INSTALL_PREFIX=~/local/fabm-gfortran/<HOSTNAME>` in the former, and cmake with `-DCMAKE_INSTALL_PREFIX=~/local/fabm-ifort/<HOSTNAME>` in the latter.
