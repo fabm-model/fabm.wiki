@@ -51,21 +51,21 @@ call model%set_bottom_index(nz)
 
 ! Send pointers to state variable data to FABM
 do ivar=1,size(model%state_variables)
-   call fabm_link_bulk_state_data(model,ivar,interior_state(:,ivar))
+   call fabm_link_interior_state_data(model,ivar,interior_state(:,ivar))
 end do
 
 ! Transfer pointer to environmental data
 ! Array temp(1:nz) is assumed to be declared and accessible.
 ! Do this for all variables on FABM's standard variable list that the model can provide.
 ! For this list, visit http://fabm.net/standard_variables
-call model%link_bulk_data(standard_variable%temperature,temp)
+call model%link_interior_data(standard_variable%temperature,temp)
 
 ! Check whether FABM has all dependencies fulfilled
 ! (i.e., whether all required calls for fabm_link_*_data have been made)
 call fabm_check_ready(model)
 
 ! Initialize the tracers
-! This sets the values of arrays sent to fabm_link_bulk_state_data, in this case interior_state.
+! This sets the values of arrays sent to fabm_link_interior_state_data, in this case interior_state.
 call fabm_initialize_state(model,1,nz)
 
 ! At this point, initialization is complete.
@@ -136,21 +136,21 @@ call model%set_bottom_index(nz)
 
 ! Send pointers to state variable data to FABM
 do ivar=1,size(model%state_variables)
-   call fabm_link_bulk_state_data(model,ivar,interior_state(:,:,:,ivar))
+   call fabm_link_interior_state_data(model,ivar,interior_state(:,:,:,ivar))
 end do
 
 ! Transfer pointer to environmental data
 ! Array temp with extents nx,ny,nz is assumed to be declared and accessible.
 ! Do this for all variables on FABM's standard variable list that the model can provide.
 ! For this list, visit http://fabm.net/standard_variables
-call model%link_bulk_data(standard_variable%temperature,temp)
+call model%link_interior_data(standard_variable%temperature,temp)
 
 ! Check whether FABM has all dependencies fulfilled
 ! (i.e., whether all required calls for fabm_link_*_data have been made)
 call fabm_check_ready(model)
 
 ! Initialize the tracers
-! This sets the values of arrays sent to fabm_link_bulk_state_data, in this case interior_state.
+! This sets the values of arrays sent to fabm_link_interior_state_data, in this case interior_state.
 do k=1,nz
    do j=1,ny
       call fabm_initialize_state(model,1,nx,j,k)
@@ -469,7 +469,7 @@ As FABM will keep a pointer to the mask, it is allowed to change during the simu
 
 Provide FABM with pointers to arrays that will hold the current values of host-controlled environmental variables, such as temperature and salinity. Each array must extend across its entire relevant spatial domain (e.g., all of the pelagic). Variables may be defined on the interior model domain (e.g., temperature), or on a horizontal slice only (typically for bottom or surface, e.g., wind speed, bottom stress). 
 
-Variables are provided by calling `model%link_bulk_data`, `model%link_horizontal_data`, and `model%link_scalar`. These subroutines take two arguments: 
+Variables are provided by calling `model%link_interior_data`, `model%link_horizontal_data`, and `model%link_scalar`. These subroutines take two arguments: 
 
 * The variable identifier. This must be of type `type_bulk_standard_variable`, `type_horizontal_standard_variable`, or `type_global_standard_variable` for interior, horizontal and scalar variables respectively. [Many identifiers are predefined in module `fabm_standard_variables`.](List_of_standard_variables) If a suitable identifier does not exist yet, you can create one with `type_bulk_standard_variable(name=<NAME>,units=<UNITS>)` for variables in the domain interior, and `type_horizontal_standard_variable(name=<NAME>,units=<UNITS>)` for variables defined on a horizontal slice of the domain. In both cases, `<NAME>` is a short variable name (letters and underscores only), and `<UNITS>` is a unit specifier (both strings). Where possible, it is recommended to follow the [CF guidelines for constructing standard names](http://cfconventions.org/Data/cf-standard-names/docs/guidelines.html), along with the simplifications defined by FABM near the top of [`src/fabm_standard_variables.F90`](http://sourceforge.net/p/fabm/code/ci/master/tree/src/fabm_standard_variables.F90). This is the same approach taken by FABM, which means that when in time your custom standard variable is included in FABM's own list, the chance is high that its name will be the same, allowing code based on your custom standard variable to keep working.
 * The array slice or scalar that will hold the data. This variable must be declared with the `target` or `pointer` attribute by the host model, to allow FABM to keep a pointer to it. It must be of type `real(rk)`. Its dimensionality must match the full extents of the relevant spatial domain, as provided to [`fabm_set_domain`](#tell-fabm-about-the-spatial-domain). 
@@ -483,8 +483,8 @@ real,dimension(nx,ny,nz),target :: temp,salt
 These should be provided to FABM as follows: 
 
 ```fortran
-call model%link_bulk_data(standard_variables%temperature,temp)
-call model%link_bulk_data(standard_variables%practical_salinity,salt)
+call model%link_interior_data(standard_variables%temperature,temp)
+call model%link_interior_data(standard_variables%practical_salinity,salt)
 ```
 
 Here, `model` is the model object declared and initialized above, and `temperature` and `practical_salinity` are members of the `standard_variables` object provided by the `fabm` module. A list of all standard variables predefined by FABM is maintained [here](List_of_standard_variables). 
@@ -513,12 +513,12 @@ should provide it to FABM by calling
 call model%link_scalar(standard_variables%number_of_days_since_start_of_the_year,yearday)
 ```
 
-Subroutines `link_bulk_data`, `link_horizontal_data` and `link_scalar` may be called at any time during program execution, and that they may be called repeatedly with the same variable identifier. Thus, it is possible to redirect FABM to another in-memory array slice during simulation. If this is desired, however, it is for performance reasons strongly recommended that you first obtain a runtime variable identifier, once, at the start of the simulation, by calling `model%get_bulk_variable_id`, `model%get_horizontal_variable_id` or `model%get_scalar_variable_id`. This identifier can subsequently be substituted for the standard variable object in calls to `link_bulk_data`, `link_horizontal_data` and `link_scalar`. For instance,
+Subroutines `link_interior_data`, `link_horizontal_data` and `link_scalar` may be called at any time during program execution, and that they may be called repeatedly with the same variable identifier. Thus, it is possible to redirect FABM to another in-memory array slice during simulation. If this is desired, however, it is for performance reasons strongly recommended that you first obtain a runtime variable identifier, once, at the start of the simulation, by calling `model%get_bulk_variable_id`, `model%get_horizontal_variable_id` or `model%get_scalar_variable_id`. This identifier can subsequently be substituted for the standard variable object in calls to `link_interior_data`, `link_horizontal_data` and `link_scalar`. For instance,
 
 ```fortran
 type (type_bulk_variable_id) :: id_temp
 id_temp = model%get_bulk_variable_id(standard_variables%temperature)
-call model%link_bulk_data(id_temp,temp)
+call model%link_interior_data(id_temp,temp)
 
 type (type_horizontal_variable_id) :: id_wind
 id_wind = model%get_horizontal_variable_id(standard_variables%wind_speed)
@@ -534,7 +534,7 @@ In some cases you may be able to compute certain environmental variables from th
 ```fortran
 if (model%variable_needs_values(standard_variables%pressure)) then
    allocate(pres(nx,ny,nz)
-   call model%link_bulk_data(standard_variables%pressure,pres)
+   call model%link_interior_data(standard_variables%pressure,pres)
 end if
 ```
 
@@ -563,11 +563,11 @@ allocate(surface_state(nx,ny,   size(model%surface_state_variables))
 
 A 1D model would not include the x and y dimensions, but otherwise could do it the same way. 
 
-After defining and allocating the arrays, they must linked to FABM by calling subroutines `fabm_link_bulk_state_data`, `fabm_link_bottom_state_data` and `fabm_link_surface_state_data`, for pelagic, bottom-bound and surface-bound state variables, respectively. Data must be provided individually for each variable. If arrays are defined as in the above example, these could be transferred as follows: 
+After defining and allocating the arrays, they must linked to FABM by calling subroutines `fabm_link_interior_state_data`, `fabm_link_bottom_state_data` and `fabm_link_surface_state_data`, for pelagic, bottom-bound and surface-bound state variables, respectively. Data must be provided individually for each variable. If arrays are defined as in the above example, these could be transferred as follows: 
 
 ```fortran
 do ivar=1,size(model%state_variables)
-   call fabm_link_bulk_state_data(model,ivar,state(:,:,:,ivar))
+   call fabm_link_interior_state_data(model,ivar,state(:,:,:,ivar))
 end do
 do ivar=1,size(model%bottom_state_variables)
    call fabm_link_bottom_state_data(model,ivar,bottom_state(:,:,ivar))
@@ -577,7 +577,7 @@ do ivar=1,size(model%surface_state_variables)
 end do
 ```
 
-It is worth noting that `fabm_link_bulk_state_data`, `fabm_link_bottom_state_data` and `fabm_link_surface_state_data` may be called at any time during program execution, and that they may be called repeatedly with the same variable index. Thus, it is possible to redirect FABM to another in-memory array slice during simulation, if needed. 
+It is worth noting that `fabm_link_interior_state_data`, `fabm_link_bottom_state_data` and `fabm_link_surface_state_data` may be called at any time during program execution, and that they may be called repeatedly with the same variable index. Thus, it is possible to redirect FABM to another in-memory array slice during simulation, if needed. 
 
 ### Verify that FABM is ready
 
@@ -852,9 +852,9 @@ end do
 
 ### Retrieve diagnostics
 
-To retrieve the value of the model's interior diagnostic variables, call `fabm_get_bulk_diagnostic_data(model,index)`. To retrieve the value of the model's horizontal diagnostic variables (e.g., relating to surface or bottom), call `fabm_get_horizontal_diagnostic_data(model,index)`. In both cases, `index` is an integer that specifies the index of the diagnostic variable. This index can range between `1` and `size(model%diagnostic_variables)` for interior diagnostics, and between `1` and `size(model%horizontal_diagnostic_variables)` for horizonal diagnostics.
+To retrieve the value of the model's interior diagnostic variables, call `fabm_get_interior_diagnostic_data(model,index)`. To retrieve the value of the model's horizontal diagnostic variables (e.g., relating to surface or bottom), call `fabm_get_horizontal_diagnostic_data(model,index)`. In both cases, `index` is an integer that specifies the index of the diagnostic variable. This index can range between `1` and `size(model%diagnostic_variables)` for interior diagnostics, and between `1` and `size(model%horizontal_diagnostic_variables)` for horizonal diagnostics.
 
-Both routines return a pointer to the diagnostic data, which is contained in an array spanning to entire model domain in the case of `fabm_get_bulk_diagnostic_data`, and in an array spanning an horizontal slice of the entire model domain in the case of `fabm_get_horizontal_diagnostic_data`.
+Both routines return a pointer to the diagnostic data, which is contained in an array spanning to entire model domain in the case of `fabm_get_interior_diagnostic_data`, and in an array spanning an horizontal slice of the entire model domain in the case of `fabm_get_horizontal_diagnostic_data`.
 
 Metadata for diagnostic variables are available from arrays `model%diagnostic_variables` and `model%horizontal_diagnostic_variables`. Among others, elements of these arrays have members `name`, `long_name`, and `units` (all strings) as well as `missing_value` (type `real(rk)`).
 
