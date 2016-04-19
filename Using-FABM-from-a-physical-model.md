@@ -25,64 +25,65 @@ This will build the FABM library and place it at `~/local/fabm/<HOSTNAME>/lib`. 
 
 The following code demonstrates how to initialize and use FABM in the case whether you only have tracers in the interior domain (no surface- or bottom attached state variables), and you are not interested in resolving surface or bottom fluxes. For more advanced applications, please resort to the detailed documentation below.
 
-    :::fortran
-    use fabm
-    use fabm_config
-    
-    type (type_model) :: model
-    
-    ! Initialize (reads FABM configuration from fabm.yaml)
-    ! After this the number of set of biogeochemical variables is fixed.
-    ! (access variable metadata in model%state_variables, model%diagnostic_variables)
-    call fabm_create_model_from_yaml_file(model)
-    
-    ! Provide extents of the spatial domain (number of layers nz for a 1D column)
-    call fabm_set_domain(model,nz)
+```fortran
+use fabm
+use fabm_config
 
-    ! Specify vertical index of surface and bottom
-    call model%set_surface_index(1)
-    call model%set_bottom_index(nz)
+type (type_model) :: model
 
-    ! At this point (after the call to fabm_create_model_from_yaml_file), memory should be
-    ! allocated to hold the values of all size(model%state_variables) state variables.
-    ! Where this memory resides and how it is laid out is typically host-specific.
-    ! Below, we assume all state variable values are combined in an array interior_state with
-    ! shape nz,size(model%state_variables).
-    
-    ! Send pointers to state variable data to FABM
-    do ivar=1,size(model%state_variables)
-       call fabm_link_bulk_state_data(model,ivar,interior_state(:,ivar))
-    end do
-    
-    ! Transfer pointer to environmental data
-    ! Array temp(1:nz) is assumed to be declared and accessible.
-    ! Do this for all variables on FABM's standard variable list that the model can provide.
-    ! For this list, visit http://fabm.net/standard_variables
-    call model%link_bulk_data(standard_variable%temperature,temp)
-    
-    ! Check whether FABM has all dependencies fulfilled
-    ! (i.e., whether all required calls for fabm_link_*_data have been made)
-    call fabm_check_ready(model)
-    
-    ! Initialize the tracers
-    ! This sets the values of arrays sent to fabm_link_bulk_state_data, in this case interior_state.
-    call fabm_initialize_state(model,1,nz)
-    
-    ! At this point, initialization is complete.
-    ! Routines below would typically be called every time step.
+! Initialize (reads FABM configuration from fabm.yaml)
+! After this the number of set of biogeochemical variables is fixed.
+! (access variable metadata in model%state_variables, model%diagnostic_variables)
+call fabm_create_model_from_yaml_file(model)
 
-    ! Retrieve tracer source terms (tracer units s-1).
-    ! Array dy(1:nz,1:size(model%state_variables)) is assumed to be declared.
-    dy = 0
-    call fabm_do(model,1,nz,dy)
+! Provide extents of the spatial domain (number of layers nz for a 1D column)
+call fabm_set_domain(model,nz)
 
-    ! Retrieve vertical velocities (sinking, floating, active movement) in m s-1.
-    ! Array w(1:nz,1:size(model%state_variables)) is assumed to be declared.
-    call fabm_get_vertical_movement(model,1,nz,w)
-    
-    ! Here you would time-integrate the advection-diffusion-reaction equations
-    ! of all tracers, combining the transport terms with the biogeochemical source
-    ! terms dy and vertical velocities w. This should result in an updated interior_state.
+! Specify vertical index of surface and bottom
+call model%set_surface_index(1)
+call model%set_bottom_index(nz)
+
+! At this point (after the call to fabm_create_model_from_yaml_file), memory should be
+! allocated to hold the values of all size(model%state_variables) state variables.
+! Where this memory resides and how it is laid out is typically host-specific.
+! Below, we assume all state variable values are combined in an array interior_state with
+! shape nz,size(model%state_variables).
+
+! Send pointers to state variable data to FABM
+do ivar=1,size(model%state_variables)
+   call fabm_link_bulk_state_data(model,ivar,interior_state(:,ivar))
+end do
+
+! Transfer pointer to environmental data
+! Array temp(1:nz) is assumed to be declared and accessible.
+! Do this for all variables on FABM's standard variable list that the model can provide.
+! For this list, visit http://fabm.net/standard_variables
+call model%link_bulk_data(standard_variable%temperature,temp)
+
+! Check whether FABM has all dependencies fulfilled
+! (i.e., whether all required calls for fabm_link_*_data have been made)
+call fabm_check_ready(model)
+
+! Initialize the tracers
+! This sets the values of arrays sent to fabm_link_bulk_state_data, in this case interior_state.
+call fabm_initialize_state(model,1,nz)
+
+! At this point, initialization is complete.
+! Routines below would typically be called every time step.
+
+! Retrieve tracer source terms (tracer units s-1).
+! Array dy(1:nz,1:size(model%state_variables)) is assumed to be declared.
+dy = 0
+call fabm_do(model,1,nz,dy)
+
+! Retrieve vertical velocities (sinking, floating, active movement) in m s-1.
+! Array w(1:nz,1:size(model%state_variables)) is assumed to be declared.
+call fabm_get_vertical_movement(model,1,nz,w)
+
+! Here you would time-integrate the advection-diffusion-reaction equations
+! of all tracers, combining the transport terms with the biogeochemical source
+! terms dy and vertical velocities w. This should result in an updated interior_state.
+```
 
 ### 3D example
 
@@ -90,87 +91,90 @@ The following code demonstrates how to initialize and use FABM in the case wheth
 
 First, create the file [`<FABMDIR>/src/drivers/<HOSTNAME>/fabm_driver.h`](#specifying-the-spatial-context) (`<FABMDIR>` is the root of the FABM source tree; `<HOSTNAME>` the name of your physical model as it will be known to FABM) with the following contents:
 
-    :::fortran
-    #define _FABM_DIMENSION_COUNT_ 3
-    #define _FABM_DEPTH_DIMENSION_INDEX_ 3
-    #define _FABM_VECTORIZED_DIMENSION_INDEX_ 1
-    
-    #include "fabm.h"
+```fortran
+#define _FABM_DIMENSION_COUNT_ 3
+#define _FABM_DEPTH_DIMENSION_INDEX_ 3
+#define _FABM_VECTORIZED_DIMENSION_INDEX_ 1
+
+#include "fabm.h"
+```
 
 Now build FABM by creating a directory to build in (typically outside the source tree), and within that, execute:
 
-    :::bash
-    cmake <FABMDIR>/src -DFABM_HOST=<HOSTNAME>
-    make install
+```bash
+cmake <FABMDIR>/src -DFABM_HOST=<HOSTNAME>
+make install
+```
 
 This will build the FABM library and place it at `~/local/fabm/<HOSTNAME>/lib`. The corresponding include and module files are placed in `~/local/fabm/<HOSTNAME>/include`.
 
 The following code demonstrates how to initialize and use FABM in the case whether you only have tracers in the interior domain (no surface- or bottom attached state variables), and you are not interested in resolving surface or bottom fluxes. For more advanced applications, please resort to the detailed documentation below.
 
-    :::fortran
-    use fabm
-    use fabm_config
-    
-    type (type_model) :: model
-    
-    ! Initialize (reads FABM configuration from fabm.yaml)
-    ! After this the number of set of biogeochemical variables is fixed.
-    ! (access variable metadata in model%state_variables, model%diagnostic_variables)
-    call fabm_create_model_from_yaml_file(model)
-    
-    ! Provide extents of the spatial domain.
-    call fabm_set_domain(model,nx,ny,nz)
+```fortran
+use fabm
+use fabm_config
 
-    ! Specify vertical index of surface and bottom
-    call model%set_surface_index(1)
-    call model%set_bottom_index(nz)
+type (type_model) :: model
 
-    ! At this point (after the call to fabm_create_model_from_yaml_file), memory should be
-    ! allocated to hold the values of all size(model%state_variables) state variables.
-    ! Where this memory resides and how it is laid out is typically host-specific.
-    ! Below, we assume all state variable values are combined in an array interior_state with
-    ! shape nx,ny,nz,size(model%state_variables).
-    
-    ! Send pointers to state variable data to FABM
-    do ivar=1,size(model%state_variables)
-       call fabm_link_bulk_state_data(model,ivar,interior_state(:,:,:,ivar))
-    end do
-    
-    ! Transfer pointer to environmental data
-    ! Array temp with extents nx,ny,nz is assumed to be declared and accessible.
-    ! Do this for all variables on FABM's standard variable list that the model can provide.
-    ! For this list, visit http://fabm.net/standard_variables
-    call model%link_bulk_data(standard_variable%temperature,temp)
-    
-    ! Check whether FABM has all dependencies fulfilled
-    ! (i.e., whether all required calls for fabm_link_*_data have been made)
-    call fabm_check_ready(model)
-    
-    ! Initialize the tracers
-    ! This sets the values of arrays sent to fabm_link_bulk_state_data, in this case interior_state.
-    do k=1,nz
-       do j=1,ny
-          call fabm_initialize_state(model,1,nx,j,k)
-       end do
-    end do
-    
-    ! At this point, initialization is complete.
-    ! Routines below would typically be called every time step.
-    ! This example only processes a single 1:nx slice.
-    ! You would typically surround this logic with loops over all j and k.
+! Initialize (reads FABM configuration from fabm.yaml)
+! After this the number of set of biogeochemical variables is fixed.
+! (access variable metadata in model%state_variables, model%diagnostic_variables)
+call fabm_create_model_from_yaml_file(model)
 
-    ! Retrieve tracer source terms (tracer units s-1).
-    ! Array dy(1:nx,1:size(model%state_variables)) is assumed to be declared.
-    dy = 0
-    call fabm_do(model,1,nx,j,k,dy)
+! Provide extents of the spatial domain.
+call fabm_set_domain(model,nx,ny,nz)
 
-    ! Retrieve vertical velocities (sinking, floating, active movement) in m s-1.
-    ! Array w(1:nx,1:size(model%state_variables)) is assumed to be declared.
-    call fabm_get_vertical_movement(model,1,nx,j,k,w)
-    
-    ! Here you would time-integrate the advection-diffusion-reaction equations
-    ! of all tracers, combining the transport terms with the biogeochemical source
-    ! terms dy and vertical velocities w. This should result in an updated interior_state.
+! Specify vertical index of surface and bottom
+call model%set_surface_index(1)
+call model%set_bottom_index(nz)
+
+! At this point (after the call to fabm_create_model_from_yaml_file), memory should be
+! allocated to hold the values of all size(model%state_variables) state variables.
+! Where this memory resides and how it is laid out is typically host-specific.
+! Below, we assume all state variable values are combined in an array interior_state with
+! shape nx,ny,nz,size(model%state_variables).
+
+! Send pointers to state variable data to FABM
+do ivar=1,size(model%state_variables)
+   call fabm_link_bulk_state_data(model,ivar,interior_state(:,:,:,ivar))
+end do
+
+! Transfer pointer to environmental data
+! Array temp with extents nx,ny,nz is assumed to be declared and accessible.
+! Do this for all variables on FABM's standard variable list that the model can provide.
+! For this list, visit http://fabm.net/standard_variables
+call model%link_bulk_data(standard_variable%temperature,temp)
+
+! Check whether FABM has all dependencies fulfilled
+! (i.e., whether all required calls for fabm_link_*_data have been made)
+call fabm_check_ready(model)
+
+! Initialize the tracers
+! This sets the values of arrays sent to fabm_link_bulk_state_data, in this case interior_state.
+do k=1,nz
+   do j=1,ny
+      call fabm_initialize_state(model,1,nx,j,k)
+   end do
+end do
+
+! At this point, initialization is complete.
+! Routines below would typically be called every time step.
+! This example only processes a single 1:nx slice.
+! You would typically surround this logic with loops over all j and k.
+
+! Retrieve tracer source terms (tracer units s-1).
+! Array dy(1:nx,1:size(model%state_variables)) is assumed to be declared.
+dy = 0
+call fabm_do(model,1,nx,j,k,dy)
+
+! Retrieve vertical velocities (sinking, floating, active movement) in m s-1.
+! Array w(1:nx,1:size(model%state_variables)) is assumed to be declared.
+call fabm_get_vertical_movement(model,1,nx,j,k,w)
+
+! Here you would time-integrate the advection-diffusion-reaction equations
+! of all tracers, combining the transport terms with the biogeochemical source
+! terms dy and vertical velocities w. This should result in an updated interior_state.
+```
 
 ## Prologue: variable storage in the physical host model
 
@@ -185,38 +189,40 @@ Variable values will be accessed through Fortran 90 pointers. Therefore, the For
 The arrays on the side of the host could thus be defined with any of the following: 
 
 Three examples for a 3D model: 
-    
-    :::fortran
-    real,dimension(:,:,:),allocatable,target  :: temp,salt
-    real,dimension(nx,ny,nz),         target  :: temp,salt
-    real,dimension(:,:,:),            pointer :: temp,salt
-    
+
+```fortran
+real,dimension(:,:,:),allocatable,target  :: temp,salt
+real,dimension(nx,ny,nz),         target  :: temp,salt
+real,dimension(:,:,:),            pointer :: temp,salt
+```
 
 Three examples for a 1D model: 
-    
-    :::fortran
-    real,dimension(:),allocatable,target  :: temp,salt
-    real,dimension(nz),           target  :: temp,salt
-    real,dimension(:),            pointer :: temp,salt
-    
+
+```fortran
+real,dimension(:),allocatable,target  :: temp,salt
+real,dimension(nz),           target  :: temp,salt
+real,dimension(:),            pointer :: temp,salt
+```
 
 They can also be stored as members of a derived type: 
-    
-    :::fortran
-    type type_data
-       real,dimension(:,:,:),allocatable  :: temp,salt
-    end type
+
+```fortran
+type type_data
+   real,dimension(:,:,:),allocatable  :: temp,salt
+end type
+```
 
 In this case, members of the derived type, `temp` and `salt` cannot have the `target` attribute (though they can have the  `pointer` attribute, which would replace `allocatable` in the above example). To use the `target` attribute, it must instead be applied to any instance of type `type_data` that will be linked to FABM, for instance: 
-    
-    :::fortran
-    type (type_data),target :: dat
+
+```fortran
+type (type_data),target :: dat
+```
 
 Data arrays may also contain additional, non-spatial dimensions. These should be set to a fixed index when used by FABM. For instance, a model may declare arrays as 
-    
-    :::fortran
-    real,dimension(nx,ny,nz,3),target :: temp,salt
-    
+
+```fortran
+real,dimension(nx,ny,nz,3),target :: temp,salt
+```
 
 When sending data to FABM, the last dimension can be ignored by providing slices such as `temp(:,:,:,1)` and `salt(:,:,:,1)`. This can be used for models that use an additional dimension for the time step index, e.g., MOM4. 
 
@@ -255,47 +261,48 @@ The following table lists the preprocessor variables that can be used in the hos
 
 After defining these preprocessor symbols, the driver-specific include file must reference FABM's main include file with
 
-    :::fortran
-    #include "fabm.h" 
+```fortran
+#include "fabm.h" 
+```
 
 ### Examples of fabm_driver.h
 
 A model that describes a 0D well-mixed box would use 
-    
-    :::fortran
-    #define _FABM_DIMENSION_COUNT_ 0
-    
-    #include "fabm.h"
-    
+
+```fortran
+#define _FABM_DIMENSION_COUNT_ 0
+
+#include "fabm.h"
+```
 
 A model that describes a 1D water column would use 
-    
-    :::fortran
-    #define _FABM_DIMENSION_COUNT_ 1
-    #define _FABM_DEPTH_DIMENSION_INDEX_ 1
-    #define _FABM_VECTORIZED_DIMENSION_INDEX_ 1
-    
-    #include "fabm.h"
-    
+
+```fortran
+#define _FABM_DIMENSION_COUNT_ 1
+#define _FABM_DEPTH_DIMENSION_INDEX_ 1
+#define _FABM_VECTORIZED_DIMENSION_INDEX_ 1
+
+#include "fabm.h"
+```
 
 A model that describes a 2D vertically-averaged basin would use 
-    
-    :::fortran
-    #define _FABM_DIMENSION_COUNT_ 2
-    #define _FABM_VECTORIZED_DIMENSION_INDEX_ 1
-    
-    #include "fabm.h"
-    
+
+```fortran
+#define _FABM_DIMENSION_COUNT_ 2
+#define _FABM_VECTORIZED_DIMENSION_INDEX_ 1
+
+#include "fabm.h"
+```
 
 A model that describes a 3D basin and has depth varying with its third spatial dimension would typically use the following 
-    
-    :::fortran
-    #define _FABM_DIMENSION_COUNT_ 3
-    #define _FABM_DEPTH_DIMENSION_INDEX_ 3
-    #define _FABM_VECTORIZED_DIMENSION_INDEX_ 1
-    
-    #include "fabm.h"
-    
+
+```fortran
+#define _FABM_DIMENSION_COUNT_ 3
+#define _FABM_DEPTH_DIMENSION_INDEX_ 3
+#define _FABM_VECTORIZED_DIMENSION_INDEX_ 1
+
+#include "fabm.h"
+```
 
 Note that the typical value for `_FABM_VECTORIZED_DIMENSION_INDEX_` (if provided) is 1 in all cases: the best performance in Fortran is generally obtained by looping over the left-most dimension. 
 
@@ -305,40 +312,40 @@ Physical host models handle log messages and errors in different ways. In the si
 
 By default, FABM prints log and error messages to the console (stdout), and halts execution altogether when an error occurs through use of the `stop` statement. If other behaviour is desired, the host must provide FABM with an object that can handle log messages and errors. To do so, first create a new derived type, extending `type_base_driver` declared in module `fabm_driver`: 
 
-    :::fortran
-    type,extends(type_base_driver) :: type_<HOSTNAME>_driver
-    contains
-       procedure :: fatal_error => <HOSTNAME>_driver_fatal_error
-       procedure :: log_message => <HOSTNAME>_driver_log_message
-    end type
-
+```fortran
+type,extends(type_base_driver) :: type_<HOSTNAME>_driver
+contains
+   procedure :: fatal_error => <HOSTNAME>_driver_fatal_error
+   procedure :: log_message => <HOSTNAME>_driver_log_message
+end type
+```
 
 Subsequently, add subroutine `<HOSTNAME>_driver_fatal_error` and `<HOSTNAME>_driver_log_message` to the same source file. These subroutines should match the following template: 
 
-    :::fortran
-    subroutine <HOSTNAME>_driver_fatal_error(self,location,message)
-       class (type_<HOSTNAME>_driver), intent(inout) :: self
-       character(len=*),               intent(in)    :: location,message
-    
-       write (*,*) trim(location)//': '//trim(message)
-       stop 1
-    end subroutine
-    
-    subroutine <HOSTNAME>_driver_log_message(self,message)
-       class (type_<HOSTNAME>_driver), intent(inout) :: self
-       character(len=*),               intent(in)    :: message
-    
-       write (*,*) trim(message)
-    end subroutine
+```fortran
+subroutine <HOSTNAME>_driver_fatal_error(self,location,message)
+   class (type_<HOSTNAME>_driver), intent(inout) :: self
+   character(len=*),               intent(in)    :: location,message
 
+   write (*,*) trim(location)//': '//trim(message)
+   stop 1
+end subroutine
+
+subroutine <HOSTNAME>_driver_log_message(self,message)
+   class (type_<HOSTNAME>_driver), intent(inout) :: self
+   character(len=*),               intent(in)    :: message
+
+   write (*,*) trim(message)
+end subroutine
+```
 
 In the above, the `write` and `stop` statements would be replaced with custom code for handling log messages and fatal errors. Note that in addition to the driver object, subroutine `<HOSTNAME>_driver_log_message` takes a single argument: the string to log. Conversely, subroutine `<HOSTNAME>_driver_fatal_error` takes two arguments in addition to the driver object: the subroutine or function triggering the error (a string), and a string description of the error itself. It should be stressed that **subroutine `fatal_error` may never return**, which is typically achieved by using the Fortran `stop` statement directly or indirectly. This prevents data corruption causes by modules continuing to operate after a fatal error occurred. 
 
 To provide FABM with the custom logging and error handling routines, make sure that the `driver` pointer declared in module `fabm_driver` points to an instance of your derived type, before any of the FABM API routines is called. Typically, this is achieved by: 
-    
-    :::fortran
-    allocate(type_<HOSTNAME>_driver::driver)
 
+```fortran
+allocate(type_<HOSTNAME>_driver::driver)
+```
 
 ## Integrating FABM in the build process of the host model
 
@@ -346,10 +353,11 @@ To provide FABM with the custom logging and error handling routines, make sure t
 
 If your host itself uses a build system based on CMake, the preferred solution is to directly include FABM's `src/CMakeLists.txt` from your own CMakeLists.txt file with commands such as:
 
-    :::cmake
-    find_path(FABM_BASE src/fabm.F90 DOC "Path to FABM source directory.")
-    set(FABM_FORCED_HOST <HOSTNAME>)
-    add_subdirectory(${FABM_BASE}/src fabm)
+```cmake
+find_path(FABM_BASE src/fabm.F90 DOC "Path to FABM source directory.")
+set(FABM_FORCED_HOST <HOSTNAME>)
+add_subdirectory(${FABM_BASE}/src fabm)
+```
 
 (with `<HOSTNAME>` replaced with the name of your host model) The first line adds a configurable option to the CMake setup for the top-level FABM source directory, the second line preselects the host model that FABM is to be compiled for, and the third line includes the FABM projects.
 
@@ -375,37 +383,39 @@ After compiling and installing the FABM library, the FABM library, its include f
 ### Obtain access to relevant FABM modules
 
 Add `use` statements that reference the main FABM module, `fabm` (`src/fabm.F90`) and the module with support for run-time configuration, `fabm_config` (`src/config/fabm_config.F90`): 
-    
-    :::fortran
-    use fabm
-    use fabm_config
-    
+
+```fortran
+use fabm
+use fabm_config
+```
+
 ### Declare the model variable
 
 Declare a single model object, with derived type `type_model`: 
-    
-    :::fortran
-    type (type_model) :: model
-    
+
+```fortran
+type (type_model) :: model
+```
 
 This instance will hold metadata on all biogeochemical models active within FABM. Metadata include information such as the name and units of state variables, diagnostic variables, conserved quantities and model parameters. 
 
 ### Provide your custom error handler
 
 If you [use you own routines for logging and error handling](#providing-routines-for-logging-and-error-handling), you need to provide these _before_ calling FABM. To do so, allocate FABM's driver as an object of your own error handling type:
-    
-    :::fortran
-    allocate(type_<HOSTNAME>_driver::driver)
+
+```fortran
+allocate(type_<HOSTNAME>_driver::driver)
+```
 
 Note that the `driver` variable is declared in module `fabm_driver`.
 
 ### Initialize the model
 
 Initialize the model by calling `fabm_create_model_from_yaml_file`: 
-    
-    :::fortran
-    call fabm_create_model_from_yaml_file(model)
-    
+
+```fortran
+call fabm_create_model_from_yaml_file(model)
+```
 
 This routine reads FABM's run-time configuration and stores it in the `model` object. After this call, the model structure is frozen, which means you can enumerate all model variables and parameters. You can still change the selection of diagnostics that FABM will compute and store, by modifying the attribute `save` (logical) of elements of `model%diagnostic_variables` and `model%horizontal_diagnostic_variables`.
 
@@ -417,9 +427,10 @@ This routine reads FABM's run-time configuration and stores it in the `model` ob
 ### Tell FABM about the spatial domain
 
 Provide FABM with the extents of the spatial domain: 
-    
-    :::fortran
-    call fabm_set_domain(model <DOMAINSIZE>)
+
+```fortran
+call fabm_set_domain(model <DOMAINSIZE>)
+```
 
 Here, `<DOMAINSIZE>` is a placeholder for a comma-separated set of 0, 1 or more integers, one per spatial dimension; the number of integers must equal the value of [`_FABM_DIMENSION_COUNT_`](#specifying-the-spatial-context). For instance, in the 1D water column model GOTM, `<DOMAINSIZE>` is “`,nlev`”, with `nlev` specifying the number of layers in the water column. For the 3D model MOM4, `<DOMAINSIZE>` is “`,iec-isc+1,jec-jsc+1,nz`”, with `isc` and `jsc` specifying the start index of the x- and y dimensions of the computational domain, `iec` and `jec` specifying the end index of the x and y dimensions of the computational domain, and `nz` specifying the number of vertical layers.
 
@@ -429,8 +440,10 @@ After this call, the selection of diagnostics that FABM will compute and store i
 
 If your model has a vertical dimension ( [`_FABM_DEPTH_DIMENSION_INDEX_`](#specifying-the-spatial-context) is defined), you need to tell FABM at which vertical indices it can find the surface and bottom values of interior variables:
 
-    call model%set_surface_index(surface_index)
-    call model%set_bottom_index(bottom_index)
+```Fortran
+call model%set_surface_index(surface_index)
+call model%set_bottom_index(bottom_index)
+```
 
 Here, `surface_index` is an integer. By default, `bottom_index` is also an integer. However, to accommodate models in which the bottom index varies horizontally (e.g., z coordinate models),  [`_FABM_BOTTOM_INDEX_` can be set to -1 in fabm_driver.h](#specifying-the-spatial-context) to make `bottom_index` an array of integers, with dimensionality matching that of horizontal fields, and extents matching the values provided to [`fabm_set_domain`](#tell-fabm-about-the-spatial-domain).
 
@@ -441,10 +454,10 @@ These routines can be called again at any time during the simulation to update t
 **Optional:** This needs to be done only if the host model masks part of the spatial domain, i.e., if preprocessor symbol [`_FABM_MASK_TYPE_`](#specifying-the-spatial-context) is defined. 
 
 If needed, provide FABM with (a pointer to) the mask: 
-    
-    :::fortran
-    call fabm_set_mask(model,mask)
-    
+
+```fortran
+call fabm_set_mask(model,mask)
+```
 
 Argument `mask` has the data type defined by preprocessor symbol [`_FABM_MASK_TYPE_`](#specifying-the-spatial-context). Its number of dimensions should equal those of the spatial domain, i.e., [`_FABM_DIMENSION_COUNT_`](#specifying-the-spatial-context), unless preprocessor symbol [`_FABM_HORIZONTAL_MASK_`](#specifying-the-spatial-context) is defined, in which case its number of dimensions must match that of horizontal-only fields (it excludes the depth dimension). The extents of the dimensions of the mask should match those provided to `fabm_set_domain`.
 
@@ -458,108 +471,111 @@ Provide FABM with pointers to arrays that will hold the current values of host-c
 
 Variables are provided by calling `model%link_bulk_data`, `model%link_horizontal_data`, and `model%link_scalar`. These subroutines take two arguments: 
 
-  * The variable identifier. This must be of type `type_bulk_standard_variable`, `type_horizontal_standard_variable`, or `type_global_standard_variable` for interior, horizontal and scalar variables respectively. [Many identifiers are predefined in module `fabm_standard_variables`.](List_of_standard_variables) If a suitable identifier does not exist yet, you can create one with `type_bulk_standard_variable(name=<NAME>,units=<UNITS>)` for variables in the domain interior, and `type_horizontal_standard_variable(name=<NAME>,units=<UNITS>)` for variables defined on a horizontal slice of the domain. In both cases, `<NAME>` is a short variable name (letters and underscores only), and `<UNITS>` is a unit specifier (both strings). Where possible, it is recommended to follow the [CF guidelines for constructing standard names](http://cfconventions.org/Data/cf-standard-names/docs/guidelines.html), along with the simplifications defined by FABM near the top of [`src/fabm_standard_variables.F90`](http://sourceforge.net/p/fabm/code/ci/master/tree/src/fabm_standard_variables.F90). This is the same approach taken by FABM, which means that when in time your custom standard variable is included in FABM's own list, the chance is high that its name will be the same, allowing code based on your custom standard variable to keep working.
-  * The array slice or scalar that will hold the data. This variable must be declared with the `target` or `pointer` attribute by the host model, to allow FABM to keep a pointer to it. It must be of type `real(rk)`. Its dimensionality must match the full extents of the relevant spatial domain, as provided to [`fabm_set_domain`](#tell-fabm-about-the-spatial-domain). 
+* The variable identifier. This must be of type `type_bulk_standard_variable`, `type_horizontal_standard_variable`, or `type_global_standard_variable` for interior, horizontal and scalar variables respectively. [Many identifiers are predefined in module `fabm_standard_variables`.](List_of_standard_variables) If a suitable identifier does not exist yet, you can create one with `type_bulk_standard_variable(name=<NAME>,units=<UNITS>)` for variables in the domain interior, and `type_horizontal_standard_variable(name=<NAME>,units=<UNITS>)` for variables defined on a horizontal slice of the domain. In both cases, `<NAME>` is a short variable name (letters and underscores only), and `<UNITS>` is a unit specifier (both strings). Where possible, it is recommended to follow the [CF guidelines for constructing standard names](http://cfconventions.org/Data/cf-standard-names/docs/guidelines.html), along with the simplifications defined by FABM near the top of [`src/fabm_standard_variables.F90`](http://sourceforge.net/p/fabm/code/ci/master/tree/src/fabm_standard_variables.F90). This is the same approach taken by FABM, which means that when in time your custom standard variable is included in FABM's own list, the chance is high that its name will be the same, allowing code based on your custom standard variable to keep working.
+* The array slice or scalar that will hold the data. This variable must be declared with the `target` or `pointer` attribute by the host model, to allow FABM to keep a pointer to it. It must be of type `real(rk)`. Its dimensionality must match the full extents of the relevant spatial domain, as provided to [`fabm_set_domain`](#tell-fabm-about-the-spatial-domain). 
 
 For instance, a 3D model might declare arrays with temperature and practical salinity as 
-    
-    :::fortran
-    real,dimension(nx,ny,nz),target :: temp,salt
-    
+
+```fortran
+real,dimension(nx,ny,nz),target :: temp,salt
+```
 
 These should be provided to FABM as follows: 
-    
-    :::fortran
-    call model%link_bulk_data(standard_variables%temperature,temp)
-    call model%link_bulk_data(standard_variables%practical_salinity,salt)
-    
+
+```fortran
+call model%link_bulk_data(standard_variables%temperature,temp)
+call model%link_bulk_data(standard_variables%practical_salinity,salt)
+```
 
 Here, `model` is the model object declared and initialized above, and `temperature` and `practical_salinity` are members of the `standard_variables` object provided by the `fabm` module. A list of all standard variables predefined by FABM is maintained [here](List_of_standard_variables). 
 
 Similarly, variables defined on a horizontal slice of the domain are provided by calling subroutine `model%link_horizontal_data`. For instance, a 3D model might have an array with surface wind speed values allocated as 
-    
-    :::fortran
-    real,dimension(nx,ny),target :: wind
-    
+
+```fortran
+real,dimension(nx,ny),target :: wind
+```
 
 This should be provided to FABM as follows: 
-    
-    :::fortran
-    call model%link_horizontal_data(standard_variables%wind_speed,wind)
-    
+
+```fortran
+call model%link_horizontal_data(standard_variables%wind_speed,wind)
+```
 
 Finally, variables that are independent of the spatial domain are provided by calling subroutine `model%link_scalar_data`. A model that declares a variable that will hold the day of the year as 
-    
-    :::fortran
-    real,target :: yearday
-    
+
+```fortran
+real,target :: yearday
+```
 
 should provide it to FABM by calling 
-    
-    :::fortran
-    call model%link_scalar(standard_variables%number_of_days_since_start_of_the_year,yearday)
-    
+
+```fortran
+call model%link_scalar(standard_variables%number_of_days_since_start_of_the_year,yearday)
+```
 
 Subroutines `link_bulk_data`, `link_horizontal_data` and `link_scalar` may be called at any time during program execution, and that they may be called repeatedly with the same variable identifier. Thus, it is possible to redirect FABM to another in-memory array slice during simulation. If this is desired, however, it is for performance reasons strongly recommended that you first obtain a runtime variable identifier, once, at the start of the simulation, by calling `model%get_bulk_variable_id`, `model%get_horizontal_variable_id` or `model%get_scalar_variable_id`. This identifier can subsequently be substituted for the standard variable object in calls to `link_bulk_data`, `link_horizontal_data` and `link_scalar`. For instance,
 
-    :::fortran
-    type (type_bulk_variable_id) :: id_temp
-    id_temp = model%get_bulk_variable_id(standard_variables%temperature)
-    call model%link_bulk_data(id_temp,temp)
-    
-    type (type_horizontal_variable_id) :: id_wind
-    id_wind = model%get_horizontal_variable_id(standard_variables%wind_speed)
-    call model%link_horizontal_data(id_wind,wind)
-    
-    type (type_scalar_variable_id) :: id_yearday
-    id_yearday = model%get_scalar_variable_id(standard_variables%number_of_days_since_start_of_the_year)
-    call model%link_scalar(id_yearday,yearday)
+```fortran
+type (type_bulk_variable_id) :: id_temp
+id_temp = model%get_bulk_variable_id(standard_variables%temperature)
+call model%link_bulk_data(id_temp,temp)
+
+type (type_horizontal_variable_id) :: id_wind
+id_wind = model%get_horizontal_variable_id(standard_variables%wind_speed)
+call model%link_horizontal_data(id_wind,wind)
+
+type (type_scalar_variable_id) :: id_yearday
+id_yearday = model%get_scalar_variable_id(standard_variables%number_of_days_since_start_of_the_year)
+call model%link_scalar(id_yearday,yearday)
+```
 
 In some cases you may be able to compute certain environmental variables from the quantities described by the physical model (e.g., pressure from layer heights, density and gravity), but as that computation is computationally expensive or memory-consuming, you would want to do so only if that environmental variable is actually required by the current selection of biogeochemical models. This is possible. You can call `model%variable_needs_values` to determine whether a particular variable is required by the current selection of biogeochemical models, e.g.,
 
-    :::fortran
-    if (model%variable_needs_values(standard_variables%pressure)) then
-       allocate(pres(nx,ny,nz)
-       call model%link_bulk_data(standard_variables%pressure,pres)
-    end if
+```fortran
+if (model%variable_needs_values(standard_variables%pressure)) then
+   allocate(pres(nx,ny,nz)
+   call model%link_bulk_data(standard_variables%pressure,pres)
+end if
+```
 
 At the start of each time step you would then update the pressure values, before calling FABM. For instance:
 
-    :::fortran
-    if (allocated(pres)) then
-       ! Compute pressure from layer heights, density and gravity.
-    end if
+```fortran
+if (allocated(pres)) then
+   ! Compute pressure from layer heights, density and gravity.
+end if
+```
 
 ### Allocate memory for biogeochemical state variables
 
 Create spatially-explicit arrays that will hold the values for the state variables exported by FABM. These typically include state variables defined on the full (3D pelagic) model domain, but they may also include bottom-bound (benthic) and surface-bound variables, which are defined on a horizontal slice of the domain only. 
 
 A 3D model could define and allocate the following arrays to store state variable values: 
-    
-    :::fortran
-    real,dimension(:,:,:,:),target,allocatable :: state
-    real,dimension(:,:,:)  ,target,allocatable :: bottom_state,surface_state
-    
-    allocate(state        (nx,ny,nz,size(model%state_variables))
-    allocate(bottom_state (nx,ny,   size(model%bottom_state_variables))
-    allocate(surface_state(nx,ny,   size(model%surface_state_variables))
-    
+
+```fortran
+real,dimension(:,:,:,:),target,allocatable :: state
+real,dimension(:,:,:)  ,target,allocatable :: bottom_state,surface_state
+
+allocate(state        (nx,ny,nz,size(model%state_variables))
+allocate(bottom_state (nx,ny,   size(model%bottom_state_variables))
+allocate(surface_state(nx,ny,   size(model%surface_state_variables))
+```
 
 A 1D model would not include the x and y dimensions, but otherwise could do it the same way. 
 
 After defining and allocating the arrays, they must linked to FABM by calling subroutines `fabm_link_bulk_state_data`, `fabm_link_bottom_state_data` and `fabm_link_surface_state_data`, for pelagic, bottom-bound and surface-bound state variables, respectively. Data must be provided individually for each variable. If arrays are defined as in the above example, these could be transferred as follows: 
-    
-    :::fortran
-    do ivar=1,size(model%state_variables)
-       call fabm_link_bulk_state_data(model,ivar,state(:,:,:,ivar))
-    end do
-    do ivar=1,size(model%bottom_state_variables)
-       call fabm_link_bottom_state_data(model,ivar,bottom_state(:,:,ivar))
-    end do
-    do ivar=1,size(model%surface_state_variables)
-       call fabm_link_surface_state_data(model,ivar,surface_state(:,:,ivar))
-    end do
-    
+
+```fortran
+do ivar=1,size(model%state_variables)
+   call fabm_link_bulk_state_data(model,ivar,state(:,:,:,ivar))
+end do
+do ivar=1,size(model%bottom_state_variables)
+   call fabm_link_bottom_state_data(model,ivar,bottom_state(:,:,ivar))
+end do
+do ivar=1,size(model%surface_state_variables)
+   call fabm_link_surface_state_data(model,ivar,surface_state(:,:,ivar))
+end do
+```
 
 It is worth noting that `fabm_link_bulk_state_data`, `fabm_link_bottom_state_data` and `fabm_link_surface_state_data` may be called at any time during program execution, and that they may be called repeatedly with the same variable index. Thus, it is possible to redirect FABM to another in-memory array slice during simulation, if needed. 
 
@@ -567,8 +583,9 @@ It is worth noting that `fabm_link_bulk_state_data`, `fabm_link_bottom_state_dat
 
 To let FABM determine whether it has all data it needs (pointers to variable data; the spatial mask if used):
 
-    :::fortran
-    call fabm_check_ready(model)
+```fortran
+call fabm_check_ready(model)
+```
 
 FABM will report which data are still missing, if any. In case of missing data, FABM will stop with a fatal error.
 
@@ -588,23 +605,24 @@ If the host model explicitly describes the fate of irradiance (e.g., by computin
 
 Some common examples:
 
-    :::fortran
-    ! 0D box
-    real(rk) :: extinction
-    call fabm_get_light_extinction(model,extinction)
-    
-    ! 1D water column with extents nz
-    real(rk) :: extinction(nz)
-    call fabm_get_light_extinction(model,1,nz,extinction)
-    
-    ! 3D basin with extents nx,ny,nz
-    real(rk) :: extinction(nx)
-    do k=1,nz
-       do j=1,ny
-          call fabm_get_light_extinction(model,1,nx,j,k,extinction)
-          ! Here you could use or store the returned extinction values
-       end do
-    end do
+```fortran
+! 0D box
+real(rk) :: extinction
+call fabm_get_light_extinction(model,extinction)
+
+! 1D water column with extents nz
+real(rk) :: extinction(nz)
+call fabm_get_light_extinction(model,1,nz,extinction)
+
+! 3D basin with extents nx,ny,nz
+real(rk) :: extinction(nx)
+do k=1,nz
+   do j=1,ny
+      call fabm_get_light_extinction(model,1,nx,j,k,extinction)
+      ! Here you could use or store the returned extinction values
+   end do
+end do
+```
 
 ### Surface fluxes and source terms
 
@@ -614,30 +632,31 @@ The host is responsible for updating the value of surface-attached and pelagic s
 
 Some common examples:
 
-    :::fortran
-    ! 0D box
-    real(rk) :: flux_sf(size(model%state_variables))
-    real(rk) :: sms_sf(size(model%surface_state_variables))
-    flux_sf = 0
-    sms_sf = 0
-    call fabm_do_surface(model,flux_sf,sms_sf)
-    
-    ! 1D water column with extents nz
-    real(rk) :: flux_sf(size(model%state_variables))
-    real(rk) :: sms_sf(size(model%surface_state_variables))
-    flux_sf = 0
-    sms_sf = 0
-    call fabm_do_surface(model,flux_sf,sms_sf)
-    
-    ! 3D basin with extents nx,ny,nz
-    real(rk) :: flux_sf(nx,size(model%state_variables))
-    real(rk) :: sms_sf(nx,size(model%surface_state_variables))
-    do j=1,ny
-       flux_sf = 0
-       sms_sf = 0
-       call fabm_do_surface(model,1,nx,j,flux_sf,sms_sf)
-       ! Here you would use or store the returned surface fluxes and source terms
-    end do
+```fortran
+! 0D box
+real(rk) :: flux_sf(size(model%state_variables))
+real(rk) :: sms_sf(size(model%surface_state_variables))
+flux_sf = 0
+sms_sf = 0
+call fabm_do_surface(model,flux_sf,sms_sf)
+
+! 1D water column with extents nz
+real(rk) :: flux_sf(size(model%state_variables))
+real(rk) :: sms_sf(size(model%surface_state_variables))
+flux_sf = 0
+sms_sf = 0
+call fabm_do_surface(model,flux_sf,sms_sf)
+
+! 3D basin with extents nx,ny,nz
+real(rk) :: flux_sf(nx,size(model%state_variables))
+real(rk) :: sms_sf(nx,size(model%surface_state_variables))
+do j=1,ny
+   flux_sf = 0
+   sms_sf = 0
+   call fabm_do_surface(model,1,nx,j,flux_sf,sms_sf)
+   ! Here you would use or store the returned surface fluxes and source terms
+end do
+```
 
 ### Bottom fluxes and source terms
 
@@ -647,30 +666,31 @@ The host is responsible for updating the value of bottom-attached and pelagic st
 
 Some common examples:
 
-    :::fortran
-    ! 0D box
-    real(rk) :: flux_bt(size(model%state_variables))
-    real(rk) :: sms_bt(size(model%bottom_state_variables))
-    flux_bt = 0
-    sms_bt = 0
-    call fabm_do_bottom(model,flux_bt,sms_bt)
-    
-    ! 1D water column with extents nz
-    real(rk) :: flux_bt(size(model%state_variables))
-    real(rk) :: sms_bt(size(model%bottom_state_variables))
-    flux_bt = 0
-    sms_bt = 0
-    call fabm_do_bottom(model,flux_bt,sms_bt)
-    
-    ! 3D basin with extents nx,ny,nz
-    real(rk) :: flux_bt(nx,size(model%state_variables))
-    real(rk) :: sms_bt(nx,size(model%bottom_state_variables))
-    do j=1,ny
-       flux_bt = 0
-       sms_bt = 0
-       call fabm_do_bottom(model,1,nx,j,flux_bt,sms_bt)
-       ! Here you would use or store the returned bottom fluxes and source terms
-    end do
+```fortran
+! 0D box
+real(rk) :: flux_bt(size(model%state_variables))
+real(rk) :: sms_bt(size(model%bottom_state_variables))
+flux_bt = 0
+sms_bt = 0
+call fabm_do_bottom(model,flux_bt,sms_bt)
+
+! 1D water column with extents nz
+real(rk) :: flux_bt(size(model%state_variables))
+real(rk) :: sms_bt(size(model%bottom_state_variables))
+flux_bt = 0
+sms_bt = 0
+call fabm_do_bottom(model,flux_bt,sms_bt)
+
+! 3D basin with extents nx,ny,nz
+real(rk) :: flux_bt(nx,size(model%state_variables))
+real(rk) :: sms_bt(nx,size(model%bottom_state_variables))
+do j=1,ny
+   flux_bt = 0
+   sms_bt = 0
+   call fabm_do_bottom(model,1,nx,j,flux_bt,sms_bt)
+   ! Here you would use or store the returned bottom fluxes and source terms
+end do
+```
 
 ### Interior source terms
 
@@ -680,26 +700,27 @@ The host is responsible for time-integrating the value of pelagic state variable
 
 Some common examples:
 
-    :::fortran
-    ! 0D box
-    real(rk) :: sms(size(model%state_variables))
-    sms = 0
-    call fabm_do(model,sms)
-    
-    ! 1D water column with extents nz
-    real(rk) :: sms(nz,size(model%state_variables))
-    sms = 0
-    call fabm_do(model,1,nz,sms)
-    
-    ! 3D basin with extents nx,ny,nz
-    real(rk) :: sms(nx,size(model%state_variables))
-    do k=1,nz
-       do j=1,ny
-          sms = 0
-          call fabm_do(model,1,nx,j,k,sms)
-          ! Here you would use or store the returned source terms
-       end do
-    end do
+```fortran
+! 0D box
+real(rk) :: sms(size(model%state_variables))
+sms = 0
+call fabm_do(model,sms)
+
+! 1D water column with extents nz
+real(rk) :: sms(nz,size(model%state_variables))
+sms = 0
+call fabm_do(model,1,nz,sms)
+
+! 3D basin with extents nx,ny,nz
+real(rk) :: sms(nx,size(model%state_variables))
+do k=1,nz
+   do j=1,ny
+      sms = 0
+      call fabm_do(model,1,nx,j,k,sms)
+      ! Here you would use or store the returned source terms
+   end do
+end do
+```
 
 ### Vertical movement
 
@@ -709,25 +730,26 @@ The host must update state variable values according to these movement rates, ty
 
 Some common examples:
 
-    :::fortran
-    ! 0D box
-    real(rk) :: velocity(size(model%state_variables))
-    call fabm_get_vertical_movement(model,velocity)
-    
-    ! 1D water column with extents nz
-    real(rk) :: velocity(nz,size(model%state_variables))
-    call fabm_get_vertical_movement(model,1,nz,velocity)
-    
-    ! 3D basin with extents nx,ny,nz
-    ! You may want to swap the k and j loops below, in order handle a complete
-    ! i,k slice with an advection scheme before moving to the next j.
-    real(rk) :: velocity(nx,size(model%state_variables))
-    do k=1,nz
-       do j=1,ny
-          call fabm_get_vertical_movement(model,1,nx,j,k,velocity)
-          ! Here you would use or store the returned vertical velocities
-       end do
-    end do
+```fortran
+! 0D box
+real(rk) :: velocity(size(model%state_variables))
+call fabm_get_vertical_movement(model,velocity)
+
+! 1D water column with extents nz
+real(rk) :: velocity(nz,size(model%state_variables))
+call fabm_get_vertical_movement(model,1,nz,velocity)
+
+! 3D basin with extents nx,ny,nz
+! You may want to swap the k and j loops below, in order handle a complete
+! i,k slice with an advection scheme before moving to the next j.
+real(rk) :: velocity(nx,size(model%state_variables))
+do k=1,nz
+   do j=1,ny
+      call fabm_get_vertical_movement(model,1,nx,j,k,velocity)
+      ! Here you would use or store the returned vertical velocities
+   end do
+end do
+```
 
 ### Obtain the totals of conserved quantities
 
@@ -743,48 +765,49 @@ Metadata for conserved quantities are available from arrays `model%conserved_qua
 
 Some common examples:
 
-    :::fortran
-    ! 0D box
-    real(rk) :: H   ! Height of box in m, assumed to be set already
-    real(rk) :: total_interior(size(model%conserved_quantities))
-    real(rk) :: total_interfaces(size(model%conserved_quantities))
-    real(rk) :: total(size(model%conserved_quantities))  ! Totals in matter per m2!
-    call fabm_get_conserved_quantities(model,total_interior)
-    call fabm_get_horizontal_conserved_quantities(model,total_interfaces)
-    total = H*total_interior + total_interfaces
-    
-    ! 1D water column with extents nz
-    real(rk) :: H(nz)   ! Height of the layers in m, assumed to be set already
-    real(rk) :: total_interior(nz,size(model%conserved_quantities))
-    real(rk) :: total_interfaces(size(model%conserved_quantities))
-    real(rk) :: total(size(model%conserved_quantities))  ! Totals in matter per m2!
-    call fabm_get_conserved_quantities(model,1,nz,total_interior)
-    call fabm_get_horizontal_conserved_quantities(model,total_interfaces)
-    do ivar=1,size(model%conserved_quantities)
-       total(ivar) = sum(H*total_interior(:,ivar)) + total_interfaces(ivar)
-    end do
-    
-    ! 3D basin with extents nx,ny,nz
-    real(rk) :: A(nx,ny)     ! Surface area of the cells in m2, assumed to be set already
-    real(rk) :: V(nx,ny,nz)  ! Volume of the cells in m3, assumed to be set already
-    real(rk) :: total_interior(nx,size(model%conserved_quantities))
-    real(rk) :: total_interfaces(nx,size(model%conserved_quantities))
-    real(rk) :: total(size(model%conserved_quantities))  ! Total matter (e.g., mol or g)
-    total = 0
-    do k=1,nz
-       do j=1,ny
-          call fabm_get_conserved_quantities(model,1,nx,j,k,total_interior)
-          do ivar=1,size(model%conserved_quantities)
-             total(ivar) = total(ivar) + sum(V(:,j,k)*total_interior(:,ivar))
-          end do
-       end do
-    end do
-    do j=1,ny
-      call fabm_get_horizontal_conserved_quantities(model,1,nx,j,total_interfaces)
+```fortran
+! 0D box
+real(rk) :: H   ! Height of box in m, assumed to be set already
+real(rk) :: total_interior(size(model%conserved_quantities))
+real(rk) :: total_interfaces(size(model%conserved_quantities))
+real(rk) :: total(size(model%conserved_quantities))  ! Totals in matter per m2!
+call fabm_get_conserved_quantities(model,total_interior)
+call fabm_get_horizontal_conserved_quantities(model,total_interfaces)
+total = H*total_interior + total_interfaces
+
+! 1D water column with extents nz
+real(rk) :: H(nz)   ! Height of the layers in m, assumed to be set already
+real(rk) :: total_interior(nz,size(model%conserved_quantities))
+real(rk) :: total_interfaces(size(model%conserved_quantities))
+real(rk) :: total(size(model%conserved_quantities))  ! Totals in matter per m2!
+call fabm_get_conserved_quantities(model,1,nz,total_interior)
+call fabm_get_horizontal_conserved_quantities(model,total_interfaces)
+do ivar=1,size(model%conserved_quantities)
+   total(ivar) = sum(H*total_interior(:,ivar)) + total_interfaces(ivar)
+end do
+
+! 3D basin with extents nx,ny,nz
+real(rk) :: A(nx,ny)     ! Surface area of the cells in m2, assumed to be set already
+real(rk) :: V(nx,ny,nz)  ! Volume of the cells in m3, assumed to be set already
+real(rk) :: total_interior(nx,size(model%conserved_quantities))
+real(rk) :: total_interfaces(nx,size(model%conserved_quantities))
+real(rk) :: total(size(model%conserved_quantities))  ! Total matter (e.g., mol or g)
+total = 0
+do k=1,nz
+   do j=1,ny
+      call fabm_get_conserved_quantities(model,1,nx,j,k,total_interior)
       do ivar=1,size(model%conserved_quantities)
-         total(ivar) = total(ivar) + sum(A(:,j)*total_interfaces(:,ivar))
+         total(ivar) = total(ivar) + sum(V(:,j,k)*total_interior(:,ivar))
       end do
-    end do
+   end do
+end do
+do j=1,ny
+  call fabm_get_horizontal_conserved_quantities(model,1,nx,j,total_interfaces)
+  do ivar=1,size(model%conserved_quantities)
+     total(ivar) = total(ivar) + sum(A(:,j)*total_interfaces(:,ivar))
+  end do
+end do
+```
 
 ### Validate the model state
 
@@ -794,37 +817,38 @@ This routine can both be used to check the validity of the biogeochemical variab
 
 Some common examples:
 
-    :::fortran
-    ! 0D box
-    logical,parameter :: repair = .false.
-    logical :: valid_int,valid_sf,valid_bt
-    call fabm_check_state(model,repair,valid_int)
-    call fabm_check_surface_state(model,repair,valid_sf)
-    call fabm_check_bottom_state(model,repair,valid_bt)
-    if (.not.(valid_int .and. valid_sf .and. valid_bt).and..not.repair) stop
-    
-    ! 1D water column with extents nz
-    logical,parameter :: repair = .false.
-    logical :: valid_int,valid_sf,valid_bt
-    call fabm_check_state(model,1,nz,repair,valid_int)
-    call fabm_check_surface_state(model,repair,valid_sf)
-    call fabm_check_bottom_state(model,repair,valid_bt)
-    if (.not.(valid_int .and. valid_sf .and. valid_bt) .and. .not.repair) stop
-    
-    ! 3D basin with extents nx,ny,nz
-    logical,parameter :: repair = .false.
-    logical :: valid_int,valid_sf,valid_bt
-    do k=1,nz
-       do j=1,ny
-          call fabm_check_state(model,1,nx,j,k,repair,valid_int)
-          if (.not.(valid_int.or.repair)) stop
-       end do
-    end do
-    do j=1,ny
-       call fabm_check_surface_state(model,1,nx,j,repair,valid_sf)
-       call fabm_check_bottom_state(model,1,nx,j,repair,valid_bt)
-       if (.not.(valid_sf.and.valid_bt).and..not.repair) stop
-    end do
+```fortran
+! 0D box
+logical,parameter :: repair = .false.
+logical :: valid_int,valid_sf,valid_bt
+call fabm_check_state(model,repair,valid_int)
+call fabm_check_surface_state(model,repair,valid_sf)
+call fabm_check_bottom_state(model,repair,valid_bt)
+if (.not.(valid_int .and. valid_sf .and. valid_bt).and..not.repair) stop
+
+! 1D water column with extents nz
+logical,parameter :: repair = .false.
+logical :: valid_int,valid_sf,valid_bt
+call fabm_check_state(model,1,nz,repair,valid_int)
+call fabm_check_surface_state(model,repair,valid_sf)
+call fabm_check_bottom_state(model,repair,valid_bt)
+if (.not.(valid_int .and. valid_sf .and. valid_bt) .and. .not.repair) stop
+
+! 3D basin with extents nx,ny,nz
+logical,parameter :: repair = .false.
+logical :: valid_int,valid_sf,valid_bt
+do k=1,nz
+   do j=1,ny
+      call fabm_check_state(model,1,nx,j,k,repair,valid_int)
+      if (.not.(valid_int.or.repair)) stop
+   end do
+end do
+do j=1,ny
+   call fabm_check_surface_state(model,1,nx,j,repair,valid_sf)
+   call fabm_check_bottom_state(model,1,nx,j,repair,valid_bt)
+   if (.not.(valid_sf.and.valid_bt).and..not.repair) stop
+end do
+```
 
 ### Retrieve diagnostics
 
@@ -857,29 +881,29 @@ Additional information on the model (e.g. long names, units for its variables) i
 
 While the host model should not need the parameters of biogeochemical models for any of its computations, it might want to enumerate the parameters to communicate them to the user. For instance, you might want the write the value of the biogeochemical parameters to screen, or same them as part of the model results. This is possible in FABM - you can enumerate all biogeochemical parameters along with their metadata (descriptive name, units):
 
-    :::fortran
-    use fabm_properties
-    
-    class (type_property),pointer :: property
-    
-    property => model%root%parameters%first
-    do while (associated(property))
-       ! Each parameter ("property" object) has the following attributes:
-       ! - name: short name [string]
-       ! - long_name: descriptive name [string]
-       ! - units: units [string]
-       ! - value: parameter value [data type depends on type of "property" object]
-       ! - default: default parameter value provided by the BGC model that registered the parameters [data type depends on type of "property" object]
-       ! - has_default: whether a default value has been provided during registration [logical]
-       select type (property)
-       class is (type_real_property)
-          write (*,*) property%name,property%long_name,property%value,property%units
-       class is (type_integer_property)
-          write (*,*) property%name,property%long_name,property%value
-       class is (type_logical_property)
-          write (*,*) property%name,property%long_name,property%value
-       class is (type_string_property)
-          write (*,*) property%name,property%long_name,property%value
-       end select
-       property => property%next
-    end do
+```fortran
+use fabm_properties
+
+class (type_property),pointer :: property
+
+property => model%root%parameters%first
+do while (associated(property))
+   ! Each parameter ("property" object) has the following attributes:
+   ! - name: short name [string]
+   ! - long_name: descriptive name [string]
+   ! - units: units [string]
+   ! - value: parameter value [data type depends on type of "property" object]
+   ! - default: default parameter value provided by the BGC model that registered the parameters [data type depends on type of "property" object]
+   ! - has_default: whether a default value has been provided during registration [logical]
+   select type (property)
+   class is (type_real_property)
+      write (*,*) property%name,property%long_name,property%value,property%units
+   class is (type_integer_property)
+      write (*,*) property%name,property%long_name,property%value
+   class is (type_logical_property)
+      write (*,*) property%name,property%long_name,property%value
+   class is (type_string_property)
+      write (*,*) property%name,property%long_name,property%value
+   end select
+   property => property%next
+end do
