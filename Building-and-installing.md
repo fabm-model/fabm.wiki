@@ -133,7 +133,7 @@ Whenever you update the FABM source code by pulling in the latest version from t
 
 ## The details: CMake on Linux
 
-To check whether you have [CMake](http://www.cmake.org) installed, try executing `cmake`. If cmake is available, this command will also show its version number. Check this; you need 2.8.8 or higher. If `cmake` returns "command not found", cmake will need to be installed first.
+To check whether you have [CMake](http://www.cmake.org) installed, try executing `cmake -v`. If cmake is available, this command will also show its version number. Check this; you need 2.8.8 or higher. If `cmake` returns "command not found", cmake will need to be [installed first](https://cmake.org/install/) - this is generally easy, as CMake has no external dependencies.
 
 When using cmake, building happens in three phases: First you create a build configuration, then you build the source code, and finally you install it.
 
@@ -145,7 +145,7 @@ As mentioned above CMake advocates for 'out of source' builds. Here we create a 
 
 ```bash
 # In the user's home directory:
-d ~ && mkdir -p build/fabm && cd build/fabm
+cd && mkdir -p build/fabm && cd build/fabm
 ```
  
 When you are in the directory where you want FABM to build, you run `cmake` with two arguments:
