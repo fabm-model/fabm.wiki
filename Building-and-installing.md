@@ -9,7 +9,7 @@ FABM has been compiled with the following compilers:
 |Compiler|Supported versions|
 |---|---|
 |[gfortran](http://gcc.gnu.org/wiki/GFortran) (part of GCC)|4.7 and up|
-|[Intel Fortran Compiler](http://software.intel.com/en-us/fortran-compilers/‎)|12.1 and up|
+|[Intel Fortran Compiler](http://software.intel.com/en-us/fortran-compilers‎)|12.1 and up|
 |Cray Fortran Compiler|8.3 and up, but with -O0 only|
 
 If you experience problems with any of the above compilers, or have found that FABM also compiles successfully with another compiler, please report this on [the FABM mailing list](fabm-support).
@@ -29,10 +29,11 @@ GOTM performs one-dimensional water column simulations.
 
 For instance, on Linux:
 
-    :::bash
-    mkdir -p ~/build/gotm && cd ~/build/gotm
-    cmake <GOTMDIR>/src -DFABM_BASE=<FABMDIR>
-    make install
+```bash
+mkdir -p ~/build/gotm && cd ~/build/gotm
+cmake <GOTMDIR>/src -DFABM_BASE=<FABMDIR>
+make install
+```
 
 ### FABM's 0D driver
 
@@ -46,10 +47,11 @@ The 0d driver allows you to run FABM models in a "fully-mixed box", under arbitr
 
 For instance, on Linux:
 
-    :::bash
-    mkdir -p ~/build/fabm-0d && cd ~/build/fabm-0d
-    cmake <FABMDIR>/src/drivers/0d -DGOTM_BASE=<GOTMDIR>
-    make install
+```bash
+mkdir -p ~/build/fabm-0d && cd ~/build/fabm-0d
+make <FABMDIR>/src/drivers/0d -DGOTM_BASE=<GOTMDIR>
+make install
+```
 
 ### FABM's Python driver
 
@@ -61,10 +63,11 @@ FABM's Python driver can be used for enumerating model metadata (e.g., variable 
 
 For instance, on Linux:
 
-    :::bash
-    mkdir -p ~/build/fabm-python && cd ~/build/fabm-python
-    cmake <FABMDIR>/src/drivers/python
-    make install
+```bash
+mkdir -p ~/build/fabm-python && cd ~/build/fabm-python
+cmake <FABMDIR>/src/drivers/python
+make install
+```
 
 ### The FABM library
 
@@ -79,10 +82,11 @@ Here, `<HOSTNAME>` is the name of the host that FABM is built for; it must match
 
 For instance, on Linux:
 
-    :::bash
-    mkdir ~/build/fabm && cd ~/build/fabm
-    cmake <FABMDIR>/src -DFABM_HOST=<HOSTNAME>
-    make install
+```bash
+mkdir ~/build/fabm && cd ~/build/fabm
+cmake <FABMDIR>/src -DFABM_HOST=<HOSTNAME>
+make install
+```
 
 ## The details: CMake on Windows
 
