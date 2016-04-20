@@ -1,4 +1,4 @@
-# Obtaining FABM
+# Obtaining the source code
 
 FABM code and test cases are available from the Git repository at [GitHub](https://github.com/fabm-model/code). We recommend you get the code from there with a [Git](http://git-scm.com) client; that will enable you to stay up to date with the code in the future. Alternatively, you can download the last release of the code as a compressed file from the [releases section](https://github.com/fabm-model/code/releases).
 
