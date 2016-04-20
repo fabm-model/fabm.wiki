@@ -1,1 +1,1 @@
-[Building and installing](Building_and_installing). 
+[Building and installing](Building-and-installing)
