@@ -201,79 +201,71 @@ Note that NetCDF specific settings are obtained through nf-config - which most b
 
 configure_all
 
-    #!/bin/sh
+```bash
+#!/bin/sh
 
-    compilers="gfortran ifort"
+compilers="gfortran ifort"
 
-    # 0d
-    host=0d
-    cd $host
-    for compiler in $compilers; do
-       cd $compiler
-       cmake $FABMDIR/src -DCMAKE_Fortran_COMPILER=$compiler -DFABM_HOST=$host -DGOTM_BASE=$GOTMDIR
-       cd ..
-    done
-    cd ..
+# 0d
+host=0d
+cd $host
+for compiler in $compilers; do
+   cd $compiler
+   cmake $FABMDIR/src -DCMAKE_Fortran_COMPILER=$compiler -DFABM_HOST=$host -DGOTM_BASE=$GOTMDIR
+   cd ..
+done
+cd ..
 
-    # gotm
-    host=gotm
-    cd $host
-    for compiler in $compilers; do 
-       cd $compiler
-       cmake $FABMDIR/src -DCMAKE_Fortran_COMPILER=$compiler -DFABM_HOST=$host
-       cd .. 
-    done
-    cd .. 
+# gotm
+host=gotm
+cd $host
+for compiler in $compilers; do 
+   cd $compiler
+   cmake $FABMDIR/src -DCMAKE_Fortran_COMPILER=$compiler -DFABM_HOST=$host
+   cd .. 
+done
+cd .. 
 
-    # python
-    host=python
-    cd $host
-    cmake $FABMDIR/src -DCMAKE_Fortran_COMPILER=$compiler -DFABM_HOST=$host
-    cd ..
+# python
+host=python
+cd $host
+cmake $FABMDIR/src -DCMAKE_Fortran_COMPILER=$compiler -DFABM_HOST=$host
+cd ..
+```
 
 build_all
 
-    #!/bin/sh
+```bash
+#!/bin/sh
 
-    old=`pwd`
-    cd ~/FABM/fabm-git
-    git pull
-    cd $old
+old=`pwd`
+cd ~/FABM/fabm-git
+git pull
+cd $old
 
-    if [ "$1" != "" ]; then
-       action=$1
-       echo "doing a "$action 
-    else
-       action=install
-    fi
+if [ "$1" != "" ]; then
+   action=$1
+   echo "doing a "$action 
+else
+   action=install
+fi
 
-    np=-j8
+np=-j8
 
-    compilers="gfortran ifort"
-    hosts="0d gotm"
+compilers="gfortran ifort"
+hosts="0d gotm"
 
-    for host in $hosts; do
-      cd $host
-       for compiler in $compilers; do
-          cd $compiler
-          make $np $action
-          cd ..
-       done
-       cd ..
-    done
+for host in $hosts; do
+  cd $host
+   for compiler in $compilers; do
+      cd $compiler
+      make $np $action
+      cd ..
+   done
+   cd ..
+done
 
-    cd python
-    make $np $action
-    cd ..
-
-## CMake vs. the old build system
-
-The following describe some key differences between the new build system based on CMake, and the old system based on Makefiles and Visual Studio solutions.
-
-CMake advocates 'out of source' compilation: the actual compilation/linking is done in a directory separate from the source code. This has advantages and - through the use of CMake - no disadvantages.
-
-Previously the environment variable FABMDIR has been used to locate the FABM source code. This variable no longer needs to be set. In the following, though, `$FABMDIR` will be used as shorthand for the directory where the code is - at all places where `$FABMDIR` is used, a full path could be used instead.
-
-One additional step is introduced when using CMake based builds. 'Installation' i.e. copying the generated executables/libraries and related necessary header-files to a specific place in the directory tree. Sensible defaults are provided, but these can be overwritten through the CMake configuration process. For the python driver the default should likely not be overwritten as it will install in a PATH searched by the python interpreter installed on the platform.
-
-
+cd python
+make $np $action
+cd ..
+```
