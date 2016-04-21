@@ -1,3 +1,8 @@
+Background
+
+1. [Introduction](Introduction)
+2. [Design considerations](Design-considerations)
+
 User guide
 
 1. [Obtaining the source code](Obtaining-the-source-code)
