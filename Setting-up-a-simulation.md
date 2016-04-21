@@ -4,58 +4,59 @@ FABM is a framework, not a standalone program. It is compiled as a component of 
 
 FABM uses a single configuration file `fabm.yaml`, which describes what biogeochemical models to use and how they are to be parameterized. `fabm.yaml` is a text file in [YAML format](http://yaml.org/). It contains a hierarchy of information, represented by space-based indentation. Each active model has its own block in the configuration file. For instance, `fabm.yaml` for a modular NPZD model with separate `nut`, `phy`, `zoo` and `det` instances looks like this:
 
-    :::YAML
-    instances:
-      nut:
-        long_name: nutrient
-        model: examples/npzd_nut
-        initialization:
-          c: 4.5                         # concentration (mmol m-3)
-      phy:
-        long_name: phytoplankton
-        model: examples/npzd_phy
-        parameters:
-          p0: 0.0225                     # background concentration (mmol m-3), default = 0.0225
-          kc: 0.03                       # specific light extinction (m2 mmol-1), default = 0.03
-          i_min: 25.0                    # minimum light intensity in euphotic zone (W m-2), default = 25.0
-          rmax: 1.0                      # maximum specific growth rate (d-1), default = 1.0
-          alpha: 1.35                    # half-saturation nutrient concentration (mmol m-3), default = 0.3
-          rpn: 0.01                      # excretion rate (d-1), default = 0.01
-          rpdu: 0.02                     # mortality in euphotic zone (d-1), default = 0.02
-          rpdl: 0.1                      # mortality below euphotic zone (d-1), default = 0.1
-          w_p: -1.0                      # vertical velocity (<0 for sinking) (m d-1), default = -1.0
-        initialization:
-          c: 1e-15                       # concentration (mmol m-3)
-        coupling:
-          uptake_target: nut/c           # nutrient source (mmol m-3)
-          excretion_target: nut/c        # sink for excreted matter (mmol m-3)
-          mortality_target: det/c        # sink for dead matter (mmol m-3)
-      zoo:
-        long_name: zooplankton
-        model: examples/npzd_zoo
-        parameters:
-          z0: 0.0225                     # background concentration (mmol m-3), default = 0.0225
-          gmax: 0.2                      # maximum specific grazing rate (d-1), default = 0.5
-          iv: 1.1                        # Ivlev grazing constant (m3 mmol-1), default = 1.1
-          rzn: 0.01                      # excretion rate (d-1), default = 0.01
-          rzd: 0.02                      # mortality (d-1), default = 0.02
-        initialization:
-          c: 1e-15                       # concentration (mmol m-3)
-        coupling:
-          grazing_target: phy/c          # prey source (mmol m-3)
-          excretion_target: nut/c        # sink for excreted matter (mmol m-3)
-          mortality_target: det/c        # sink for dead matter (mmol m-3)
-      det:
-        long_name: detritus
-        model: examples/npzd_det
-        parameters:
-          w_d: -5.0                      # vertical velocity (<0 for sinking) (m d-1), default = -5.0
-          kc: 0.03                       # specific light extinction (m2 mmol-1), default = 0.03
-          rdn: 0.003                     # remineralization rate (d-1), default = 0.003
-        initialization:
-          c: 4.5                         # concentration (mmol m-3)
-        coupling:
-          mineralisation_target: nut/c   # sink for remineralized matter (mmol m-3)
+```YAML
+instances:
+  nut:
+    long_name: nutrient
+    model: examples/npzd_nut
+    initialization:
+      c: 4.5                         # concentration (mmol m-3)
+  phy:
+    long_name: phytoplankton
+    model: examples/npzd_phy
+    parameters:
+      p0: 0.0225                     # background concentration (mmol m-3), default = 0.0225
+      kc: 0.03                       # specific light extinction (m2 mmol-1), default = 0.03
+      i_min: 25.0                    # minimum light intensity in euphotic zone (W m-2), default = 25.0
+      rmax: 1.0                      # maximum specific growth rate (d-1), default = 1.0
+      alpha: 1.35                    # half-saturation nutrient concentration (mmol m-3), default = 0.3
+      rpn: 0.01                      # excretion rate (d-1), default = 0.01
+      rpdu: 0.02                     # mortality in euphotic zone (d-1), default = 0.02
+      rpdl: 0.1                      # mortality below euphotic zone (d-1), default = 0.1
+      w_p: -1.0                      # vertical velocity (<0 for sinking) (m d-1), default = -1.0
+    initialization:
+      c: 1e-15                       # concentration (mmol m-3)
+    coupling:
+      uptake_target: nut/c           # nutrient source (mmol m-3)
+      excretion_target: nut/c        # sink for excreted matter (mmol m-3)
+      mortality_target: det/c        # sink for dead matter (mmol m-3)
+  zoo:
+    long_name: zooplankton
+    model: examples/npzd_zoo
+    parameters:
+      z0: 0.0225                     # background concentration (mmol m-3), default = 0.0225
+      gmax: 0.2                      # maximum specific grazing rate (d-1), default = 0.5
+      iv: 1.1                        # Ivlev grazing constant (m3 mmol-1), default = 1.1
+      rzn: 0.01                      # excretion rate (d-1), default = 0.01
+      rzd: 0.02                      # mortality (d-1), default = 0.02
+    initialization:
+      c: 1e-15                       # concentration (mmol m-3)
+    coupling:
+      grazing_target: phy/c          # prey source (mmol m-3)
+      excretion_target: nut/c        # sink for excreted matter (mmol m-3)
+      mortality_target: det/c        # sink for dead matter (mmol m-3)
+  det:
+    long_name: detritus
+    model: examples/npzd_det
+    parameters:
+      w_d: -5.0                      # vertical velocity (<0 for sinking) (m d-1), default = -5.0
+      kc: 0.03                       # specific light extinction (m2 mmol-1), default = 0.03
+      rdn: 0.003                     # remineralization rate (d-1), default = 0.003
+    initialization:
+      c: 4.5                         # concentration (mmol m-3)
+    coupling:
+      mineralisation_target: nut/c   # sink for remineralized matter (mmol m-3)
+```
 
 At the top-level, the file contains a single `instances` element. Below this, active model instances appear. Each active model instance is given a short name, which is an arbitrary string that can consist of letter, digits and underscores only (e.g., nut, phy, zoo, det). This is followed by an indented block describing instance specifics, among which a descriptive name, the model type, parameter values, initial state variable values, and a list of couplings to other model instances:
 
