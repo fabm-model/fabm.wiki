@@ -33,7 +33,7 @@ If you have successfully downloaded the FABM source code, you will at any later 
 In order to be able to compile FABM in any version the following three conditions must be met:
 
 1. CMake - version equal or above 2.8 - must be installed.
-2. A supported [Fortran 2003](https://sourceforge.net/p/fabm/wiki/cmake/#supported-compilers) compliant compiler must be installed, working and in the users $PATH. FABM will very likely compile with other F2003 compliant compilers but we do not have not been able to test/verify it.
-3. Any use of [NetCDF](http://www.unidata.ucar.edu/software/netcdf) - on the host side - requires that the NetCDF-library is compiled with the same Fortran compiler as used for compiling FABM. For the VisualStudio solution under Windows pre-compiled NetCDF libraries are provided.
+2. A supported [Fortran 2003](Building-and-installing#supported-compilers) compliant compiler must be installed, working and in the users $PATH. FABM will very likely compile with other F2003 compliant compilers but we do not have not been able to test/verify it.
+3. Any use of [NetCDF](http://www.unidata.ucar.edu/software/netcdf) - on the host side - requires that the NetCDF-library is compiled with the same Fortran compiler as used for compiling FABM. For Visual Studio on Windows, pre-compiled NetCDF libraries are provided.
 
-Only if these conditions are met - [proceed](https://sourceforge.net/p/fabm/wiki/cmake/). Any questions relating to getting the prerequisites into place does NOT belong on the [FABM-uses](https://groups.google.com/forum/#!forum/fabm-users) or [FABM-devel](https://groups.google.com/forum/#!forum/fabm-devel) mailing lists.
+Only if these conditions are met - [proceed](Building-and-installing). Any questions relating to getting the prerequisites in place do NOT belong on the [FABM mailing lists](Support).
