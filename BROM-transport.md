@@ -13,7 +13,7 @@ On Linux the same is achieved with
     
 but note that BROM-transport currently *must* be compiled with Intel Visual Studio on Windows.
     
-BROM-transport uses [CMake](https://cmake.org) for its build system. In CMake, the relevant source directory is the `Ver. 1.0/data` directory within the directory you checked out using git. You will also need to set the `FABM_BASE` variable to the directory with FABM source code. Detailed instructions for using cmake on different platforms can be found [here](cmake).
+BROM-transport uses [CMake](https://cmake.org) for its build system. In CMake, the relevant source directory is the `Ver. 1.0/data` directory within the directory you checked out using git. You will also need to set the `FABM_BASE` variable to the directory with FABM source code. Detailed instructions for using cmake on different platforms can be found [here](Building-and-installing).
 
 # Using BROM-transport
 BROM-transport must be compiled with Intel Visual Studio on Windows. After opening the Visual Studio created by cmake, yo can run BROM-transport by right-clicking the brom project and choosing "Set as startup project". After that, press F5 to start the program.
