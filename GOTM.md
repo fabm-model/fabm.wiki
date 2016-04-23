@@ -16,7 +16,7 @@ This will produce a GOTM executable at `~/local/gotm/bin/gotm`.
 
 The location of the build directory is arbitrary; the above `~/build/gotm` is merely a suggestion.
 
-On Windows you can perform the same steps through [the "CMake (cmake-gui)" program](cmake#the-details-cmake-on-windows).
+On Windows you can perform the same steps through [the "CMake (cmake-gui)" program](Building-and-installing#the-details-cmake-on-windows).
 
 # Setting up a simulation with FABM support
 
