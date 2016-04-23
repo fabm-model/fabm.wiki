@@ -15,4 +15,5 @@ Developers
 2. [Using FABM from a physical model](Using-FABM-from-a-physical-model)
 
 [Support](Support)  
-[How to cite](How-to-cite)
+[How to cite](How-to-cite)  
+[Acknowledgements](Acknowledgements)
