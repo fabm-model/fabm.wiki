@@ -1,3 +1,7 @@
+# About GOTM
+
+The [General Ocean Turbulence Model](http://www.gotm.net) is a 1D water column model for marine and limnological applications.
+
 # Building GOTM with FABM support
 
 Make sure you have the latest _developer's_ version of the GOTM source code. This can be obtained from its Git repository at `git://git.code.sf.net/p/gotm/code`; for details see [the GOTM website](http://www.gotm.net).
