@@ -11,6 +11,7 @@ User guide
 4. Specific hosts
    * [GOTM](GOTM)
    * [GETM](GETM)
+   * [MOM](MOM)
    * [BROM-transport](BROM-transport)
 
 Developers
