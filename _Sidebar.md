@@ -10,6 +10,8 @@ User guide
 3. [Setting up a simulation](Setting-up-a-simulation)
 4. Specific hosts
    * [GOTM](GOTM)
+   * [GETM](GETM)
+   * [BROM-transport](BROM-transport)
 
 Developers
 
