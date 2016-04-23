@@ -11,7 +11,10 @@ User guide
 4. Specific hosts
    * [GOTM](GOTM)
    * [GETM](GETM)
+   * [ROMS](ROMS)
    * [MOM](MOM)
+   * [NEMO](NEMO)
+   * [FVCOM](FVCOM)
    * [BROM-transport](BROM-transport)
 
 Developers
