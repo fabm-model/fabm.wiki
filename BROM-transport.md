@@ -3,7 +3,8 @@ BROM-transport is a one-dimensional model for water-sediment columns, resolving 
 
 BROM-transport is *not* a hydrodynamic model - it accept forcing in the form of water column turbulent diffusivity, temperature and salinity, which are then used to drive FABM and the transport (mixing and sinking/floating) of biogeochemical tracers. The forcing variables are typically derived from simulation with a 1D or 3D hydrodynamic model.
 
-BROM-transport currently *must* be compiled with Intel Visual Studio on Windows, as it uses the libraries provided by this compiler to visualize results. BROM-transport is currently also hardcoded to use the BROM biogeochemical modules provided with FABM (under `src/models/niva/brom`).
+BROM-transport currently *must* be compiled with Intel Visual Studio on Windows, as it uses the proprietary, Windows-only Intel QuickWin library to visualize results. BROM-transport is currently also hardcoded to use the BROM biogeochemical modules provided with FABM (under `src/models/niva/brom`).
+
 # Obtaining the code and compiling
 BROM-transport is available at [GitHub](http://github.com/e-yakushev/BROM-transport). You can obtain the source code by cloning its git repository. On Windows, you can use [TortoiseGit](http://tortoisegit.org) for this purpose: right-click in a location in Windows explorer where you want the BROM-transport directory, choose "Git clone...", enter https://github.com/e-yakushev/BROM-transport.git as URL, and click "OK".
 
