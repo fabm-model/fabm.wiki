@@ -10,7 +10,7 @@ FABM has been compiled with the following compilers:
 |---|---|
 |[gfortran](http://gcc.gnu.org/wiki/GFortran) (part of GCC)|4.7 and up|
 |[Intel Fortran Compiler](http://software.intel.com/en-us/fortran-compilers/)|12.1 and up|
-|Cray Fortran Compiler|8.4.1 and up; lower versions might work but have not been tested|
+|Cray Fortran Compiler|8.3.14 and up; lower versions might work but have not been tested|
 
 If you experience problems with any of the above compilers, or have found that FABM also compiles successfully with another compiler, please report this on [the FABM mailing list](Support).
 
