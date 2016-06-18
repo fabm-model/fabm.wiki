@@ -1,0 +1,31 @@
+FABM comes with a built-in "pyfabm" package for [the Python programming language](http://www.python.org). This enables you to access biogeochemical models directly from Python. For instance, you can enumerate the model's parameters and variables, or obtain temporal derivatives and diagnostics for any given environment and model state.
+
+# Building the Python driver
+
+First, obtain the FABM code from GitHub. You can either download the latest release as a zip file, or check out the current developer's version of the code from its git repository (recommended).
+
+The Python driver is built using [CMake](http://www.cmake.org), version 2.8.8 or later.
+
+On Linux-like systems, building is typically achieved by creating a new directory for building the code, executing cmake with the path to the Python source code, and then running "make install". For instance:
+
+```bash
+mkdir -p ~/build/python-fabm && cd ~/build/python-fabm
+cmake <FABMDIR>/src/drivers/python
+make install
+```
+
+CMake will try to locate your default Python interpreter to determine where to install its pyfabm package. This should be a directory that Python searches for packages (default: the user-specific site packages directory). If CMake does not select the correct Python interpreter, you will need to set the PYTHON_EXECUTABLE variable to the full path of your Python interpreter. To do so when using cmake on the command line, add -DPYTHON_EXECUTABLE=<PYTHONPATH>; when using cmake-gui or ccmake, edit this variable in the user interface, then configure and generate.
+
+After the pyfabm package has been built and installed, you can access it from python by typing `import pyfabm`. Please try this before continuing.
+
+# Examples
+
+FABM comes with a number of example Python scripts that shows how to access FABM. These are located at <FABMDIR>/testcases/python.
+
+## Enumerating variables
+
+    import pyfabm
+    model = pyfabm.Model('fabm.yaml')
+    for variable in model.state_variables:
+       print '  %s = %s (%s)' % (variable.name,variable.long_name,variable.units)
+
