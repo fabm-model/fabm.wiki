@@ -30,3 +30,32 @@ model = pyfabm.Model('fabm.yaml')
 for variable in model.state_variables:
    print '  %s = %s (%s)' % (variable.name,variable.long_name,variable.units)
 ```
+## Run a simulation
+
+```python
+import numpy
+import scipy.integrate
+import pyfabm
+
+# Create model (loads fabm.yaml)
+model = pyfabm.Model()
+
+# Configure the environment
+model.findDependency('surface_downwelling_photosynthetic_radiative_flux').value = 50.
+model.findDependency('downwelling_photosynthetic_radiative_flux').value = 25.
+
+# Time derivative
+def dy(y,t0):
+    model.state[:] = y
+    return model.getRates()
+
+# Time-integrate over 200 days (note: FABM's internal time unit is seconds!)
+t = numpy.linspace(0,200.,100)
+y = scipy.integrate.odeint(dy,model.state,t*86400)
+
+# Plot results
+import pylab
+pylab.plot(t,y)
+pylab.legend([v.path for v in model.state_variables])
+pylab.show()
+```
