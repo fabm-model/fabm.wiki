@@ -1,4 +1,4 @@
-FABM comes with a "pyfabm" package for [the Python programming language](http://www.python.org). This package enables you to access FABM's biogeochemical models directly from Python. For instance, you can enumerate a model's parameters and variables, or obtain temporal derivatives and diagnostics for any given environment and model state.
+FABM comes with a "pyfabm" package for [the Python programming language](http://www.python.org). This package enables you to access FABM's biogeochemical models directly from Python. For instance, you can enumerate a model's parameters and variables, or obtain temporal derivatives and diagnostics for any given environment and model state. In combination with a Python-based time integration scheme (e.g., scipy.integrate.odeint), this also allows you to perform model simulations.
 
 # Building the Python driver
 
@@ -40,7 +40,7 @@ import pyfabm
 # Create model (loads fabm.yaml)
 model = pyfabm.Model()
 
-# Configure the environment
+# Configure the environment (NB the set of environmental dependencies depends on the biogeochemical model)
 model.findDependency('surface_downwelling_photosynthetic_radiative_flux').value = 50.
 model.findDependency('downwelling_photosynthetic_radiative_flux').value = 25.
 
