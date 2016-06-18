@@ -56,6 +56,6 @@ y = scipy.integrate.odeint(dy,model.state,t*86400)
 # Plot results
 import pylab
 pylab.plot(t,y)
-pylab.legend([v.path for v in model.state_variables])
+pylab.legend([variable.path for variable in model.state_variables])
 pylab.show()
 ```
