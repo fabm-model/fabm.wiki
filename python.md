@@ -2,7 +2,7 @@ FABM comes with a built-in "pyfabm" package for [the Python programming language
 
 # Building the Python driver
 
-First, obtain the FABM code from GitHub. You can either [download the latest release as a zip file](../../releases), or [check out the current developer's version of the code from its git repository](../..) (recommended!)
+First, obtain the FABM code from GitHub. You can either [download the latest release as a zip file](../releases), or [check out the current developer's version of the code from its git repository](..) (recommended!)
 
 The Python driver is built using [CMake](http://www.cmake.org), version 2.8.8 or later.
 
