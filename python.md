@@ -14,18 +14,19 @@ cmake <FABMDIR>/src/drivers/python
 make install
 ```
 
-CMake will try to locate your default Python interpreter to determine where to install its pyfabm package. This should be a directory that Python searches for packages (default: the user-specific site packages directory). If CMake does not select the correct Python interpreter, you will need to set the PYTHON_EXECUTABLE variable to the full path of your Python interpreter. To do so when using cmake on the command line, add -DPYTHON_EXECUTABLE=<PYTHONPATH>; when using cmake-gui or ccmake, edit this variable in the user interface, then configure and generate.
+CMake will try to locate your default Python interpreter to determine where to install its pyfabm package. This should be a directory that Python searches for packages (default: the user-specific site packages directory). If CMake does not select the correct Python interpreter, you will need to set the `PYTHON_EXECUTABLE` variable to the full path of your Python interpreter. To do so when using cmake on the command line, add `-DPYTHON_EXECUTABLE=<PYTHONPATH>`; when using cmake-gui or ccmake, edit this variable in the user interface, then configure and generate.
 
 After the pyfabm package has been built and installed, you can access it from python by typing `import pyfabm`. Please try this before continuing.
 
 # Examples
 
-FABM comes with a number of example Python scripts that shows how to access FABM. These are located at <FABMDIR>/testcases/python.
+FABM comes with a number of example Python scripts that shows how to access FABM. These are located at `<FABMDIR>/testcases/python`.
 
 ## Enumerating variables
 
-    import pyfabm
-    model = pyfabm.Model('fabm.yaml')
-    for variable in model.state_variables:
-       print '  %s = %s (%s)' % (variable.name,variable.long_name,variable.units)
-
+```python
+import pyfabm
+model = pyfabm.Model('fabm.yaml')
+for variable in model.state_variables:
+   print '  %s = %s (%s)' % (variable.name,variable.long_name,variable.units)
+```
