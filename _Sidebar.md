@@ -16,6 +16,7 @@ User guide
    * [NEMO](NEMO)
    * [FVCOM](FVCOM)
    * [BROM-transport](BROM-transport)
+   * [Python](python)
 
 Developer guide
 
