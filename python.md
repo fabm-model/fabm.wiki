@@ -40,7 +40,8 @@ import pyfabm
 # Create model (loads fabm.yaml)
 model = pyfabm.Model()
 
-# Configure the environment (NB the set of environmental dependencies depends on the biogeochemical model)
+# Configure the environment
+# Note: the set of environmental dependencies depends on the biogeochemical model)
 model.findDependency('surface_downwelling_photosynthetic_radiative_flux').value = 50.
 model.findDependency('downwelling_photosynthetic_radiative_flux').value = 25.
 
