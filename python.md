@@ -1,4 +1,4 @@
-FABM comes with a built-in "pyfabm" package for [the Python programming language](http://www.python.org). This enables you to access biogeochemical models directly from Python. For instance, you can enumerate the model's parameters and variables, or obtain temporal derivatives and diagnostics for any given environment and model state.
+FABM comes with a built-in "pyfabm" package for [the Python programming language](http://www.python.org). This package enables you to access FABM's biogeochemical models directly from Python. For instance, you can enumerate a model's parameters and variables, or obtain temporal derivatives and diagnostics for any given environment and model state.
 
 # Building the Python driver
 
@@ -6,7 +6,7 @@ First, obtain the FABM code from GitHub. You can either [download the latest rel
 
 The Python driver is built using [CMake](http://www.cmake.org), version 2.8.8 or later.
 
-On Linux-like systems, building is typically achieved by creating a new directory for building the code, executing cmake with the path to the Python source code, and then running "make install". For instance:
+On Linux-like systems, building is typically achieved by creating a new directory for building the code, executing cmake with the path to the FABM-Python source code, and then running "make install". For instance:
 
 ```bash
 mkdir -p ~/build/python-fabm && cd ~/build/python-fabm
