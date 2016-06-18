@@ -2,7 +2,7 @@ FABM is a framework, not a standalone program. It is compiled as part of the hos
 
 # fabm.yaml
 
-FABM uses a single configuration file `fabm.yaml`, which describes what biogeochemical models to use and how they are to be parameterized. `fabm.yaml` is a text file in [YAML format](http://yaml.org/). It contains a hierarchy of information, represented by space-based indentation. Each active model has its own block in the configuration file. For instance, `fabm.yaml` for a modular NPZD model with separate `nut`, `phy`, `zoo` and `det` instances looks like this:
+FABM uses a single configuration file `fabm.yaml`, which describes what biogeochemical models to use and how they are parameterized. `fabm.yaml` is a text file in [YAML format](http://yaml.org/). It contains a hierarchy of information, represented by space-based indentation. Each active model has its own block in the configuration file. For instance, `fabm.yaml` for a modular NPZD model with separate `nut`, `phy`, `zoo` and `det` instances looks like this:
 
 ```YAML
 instances:
