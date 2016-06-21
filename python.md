@@ -20,7 +20,7 @@ After the pyfabm package has been built and installed, you can access it from py
 
 # Examples
 
-FABM comes with a number of example Python scripts that shows how to access FABM. These are located at `<FABMDIR>/testcases/python`.
+FABM comes with a number of example Python scripts that shows how to access FABM. These are located at `<FABMDIR>/testcases/python`. Each of these scripts can be run on the command line with `-h` as argument; this will list information about the script and its command line arguments.
 
 ## Enumerating variables
 
