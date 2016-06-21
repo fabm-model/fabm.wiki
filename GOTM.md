@@ -4,10 +4,10 @@ The [General Ocean Turbulence Model](http://www.gotm.net) is a 1D water column m
 
 # Building GOTM with FABM support
 
-Make sure you have the latest _developer's_ version of the GOTM source code. This can be obtained from [its Git repository](https://github.com/gotm-model/code):
+We recommend you use the latest (developer's) version of the GOTM source code. This can be obtained from [its Git repository](https://github.com/gotm-model/code):
 
 ```bash
-git clone https://github.com/gotm-model/code.git
+git clone https://github.com/gotm-model/code.git gotm-git
 ```
 
 For details see [the GOTM website](http://www.gotm.net).
