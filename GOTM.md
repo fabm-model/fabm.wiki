@@ -12,6 +12,12 @@ git clone https://github.com/gotm-model/code.git gotm-git
 
 For details see [the GOTM website](http://www.gotm.net).
 
+Now download the FABM code. If you are using a stable GOTM release, take note of the corresponding FABM version (mentioned in [the GOTM release notes](https://github.com/gotm-model/code/releases)). These [download the required stable FABM release as a zip or tar.gz file](releases). Otherwise, if you are using the developer's version of the GOTM code, check out the latest FABM code from its git repository:
+
+```bash
+git clone https://github.com/fabm-model/code.git fabm-git
+```
+
 To build GOTM with FABM support, make sure you have [CMake](http://www.cmake.org) 2.8.8 or higher and [a supported Fortran compiler](Building-and-installing#supported-compilers). Then follow our [platform-specific instructions for running CMake](Building-and-installing); you need to specify `<GOTMDIR>/src` as the source directory and set option `FABM_BASE` to `<FABMDIR>`. Here, `<GOTMDIR>` is the directory with GOTM source code and `<FABMDIR>` is the directory with FABM source code.
 
 On Linux-like systems, building is typically achieved by executing something like:
