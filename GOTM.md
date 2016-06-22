@@ -42,7 +42,7 @@ On Windows you can perform the same steps through [the "CMake (cmake-gui)" progr
 
 As always in FABM, the main configuration step is to provide [a `fabm.yaml` configuration file](Setting-up-a-simulation), which must be placed in the directory with your GOTM setup (i.e., the directory that also contains gotmrun.nml, gotmmean.nml, etc.).
 
-In addition, GOTM provides access to several settings that control the interaction between GOTM and FABM. These settings are configured in `gotm_fabm.nml`, which _must_ be present. A working copy of this file is provided with the FABM source code at [`<FABMDIR>/testcases/GOTM/gotm_fabm.nml`](testcases/GOTM/gotm_fabm.nml). You can get started quickly by copying this file to the directory with your GOTM setup.
+In addition, GOTM provides access to several settings that control the interaction between GOTM and FABM. These settings are configured in `gotm_fabm.nml`, which _must_ be present. A working copy of this file is provided with the FABM source code at [`<FABMDIR>/testcases/GOTM/gotm_fabm.nml`](../blob/master/testcases/GOTM/gotm_fabm.nml). You can get started quickly by copying this file to the directory with your GOTM setup.
 
 An example of the contents of `gotm_fabm.nml` is shown here: 
     
