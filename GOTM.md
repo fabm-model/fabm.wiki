@@ -14,7 +14,7 @@ git clone https://github.com/gotm-model/code.git gotm-git
 
 For details see [the GOTM website](http://www.gotm.net).
 
-Now download the FABM code. If you are using a stable GOTM release, take note of the corresponding FABM version (mentioned in [the GOTM release notes](https://github.com/gotm-model/code/releases)). These [download the required stable FABM release as a zip or tar.gz file](../releases). Otherwise, if you are using the developer's version of the GOTM code, check out the latest FABM code from its git repository:
+Now download the FABM code. If you are using a stable GOTM release, take note of the corresponding FABM version (mentioned in [the GOTM release notes](https://github.com/gotm-model/code/releases)). Then [download the required stable FABM release as a zip or tar.gz file](../releases). Otherwise, if you are using the developer's version of the GOTM code, check out the latest FABM code from its git repository:
 
 ```bash
 git clone https://github.com/fabm-model/code.git fabm-git
