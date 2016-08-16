@@ -22,13 +22,25 @@ The restart values for FABM variables are collected in a single file `INPUT/ocea
 To generate simple, spatially homogenous initial conditions for FABM state variables, one can use the [netCDF Operators (NCO)](http://nco.sourceforge.net/). This set of utilities allows you to create biogeochemical initial conditions from existing restarts for e.g. temperature, and overwrite these with a constant value. To achieve this, the following command can be used within the `INPUT` directory: 
     
     ncap2 ocean_temp_salt.res.nc ocean_fabm.res.nc -s gotm_npzd_nut=temp*0+4.5 -s gotm_npzd_phy=temp*0+1e-15 -s gotm_npzd_zoo=temp*0+1e-15 -s gotm_npzd_det=temp*0+4.5 -O -v
-    
 
-This creates new variables `gotm_npzd_nut`, `gotm_npzd_phy`, `gotm_npzd_zoo`, `gotm_npzd_det` in `ocean_fabm.res.nc`, with the spatial extents of the temperature variable, but with a constant value across the entire domain (resp. 4.5, 1e-15, 1e-15, 4.5). FABM also requires restart files to be present for chlorophyll and irradiance fields. These can be created with: 
+This creates new variables `gotm_npzd_nut`, `gotm_npzd_phy`, `gotm_npzd_zoo`, `gotm_npzd_det` in `ocean_fabm.res.nc`, with the spatial extents of the temperature variable, but with a constant value across the entire domain (resp. 4.5, 1e-15, 1e-15, 4.5).
+
+Creation of the restart file for an arbitrary fabm.yaml file can be automated with a simple Python script in combination with the FABM-Python driver:
+
+```python
+import pyfabm,subprocess
+model = pyfabm.Model('../fabm.yaml')
+with open('fabm_init.nco','w') as f:
+    for variable in model.interior_state_variables:
+        f.write('%s=temp*0+%s;\n' % (variable.output_name,variable.value))
+subprocess.call(['ncap2','ocean_temp_salt.res.nc','ocean_fabm.res.nc','-S','fabm_init.nco','-O','-v'])
+subprocess.call(['ncatted','-a','long_name,,d,,','-a','checksum,,d,,','ocean_fabm.res.nc'])
+```
+
+The MOM-FABM coupler also requires restart files to be present for chlorophyll and irradiance fields. These can be created with: 
     
     ncap2 ocean_temp_salt.res.nc ocean_chl.res.nc -s chl=0.*temp -O -v
     ncap2 ocean_temp_salt.res.nc ocean_irr.res.nc -s irr=0.*temp -O -v
-    
 
 If FABM is initialized at the very start of an experiment (this is rare – typically, an experiment is spun up for several years with physics only to obtain stable flow fields), it will by default set the values of all variables to their model-specified, spatially-independent initial value. This can be overridden for each individual variable in the configuration file `field_table`, by explicitly specifying that it should not be initialized with the default constant value (but from the restart file instead). For instance, to make the nutrient variable in the NPZD model initialize from the restart file (default: variable "gotm_npzd_nut" in `INPUT/ocean_fabm.res.nc`), the following lines may be added to field_table: 
     
