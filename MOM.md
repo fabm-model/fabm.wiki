@@ -37,6 +37,8 @@ subprocess.call(['ncap2','ocean_temp_salt.res.nc','ocean_fabm.res.nc','-S','fabm
 subprocess.call(['ncatted','-a','long_name,,d,,','-a','checksum,,d,,','ocean_fabm.res.nc'])
 ```
 
+Note that the above code is expected to be executed from the `INPUT` directory of your MOM setup.
+
 The MOM-FABM coupler also requires restart files to be present for chlorophyll and irradiance fields. These can be created with: 
     
     ncap2 ocean_temp_salt.res.nc ocean_chl.res.nc -s chl=0.*temp -O -v
