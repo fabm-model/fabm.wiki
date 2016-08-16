@@ -25,7 +25,7 @@ To generate simple, spatially homogenous initial conditions for FABM state varia
 
 This creates new variables `gotm_npzd_nut`, `gotm_npzd_phy`, `gotm_npzd_zoo`, `gotm_npzd_det` in `ocean_fabm.res.nc`, with the spatial extents of the temperature variable, but with a constant value across the entire domain (resp. 4.5, 1e-15, 1e-15, 4.5).
 
-The restart file for an arbitrary FABM setup (fabm.yaml file) can be created automatically by a simple Python script in combination with the FABM-Python driver:
+The restart file for an arbitrary FABM setup (fabm.yaml file) can be created automatically by a simple Python script in combination with [the FABM-Python driver](python):
 
 ```python
 import pyfabm,subprocess
