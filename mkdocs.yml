@@ -9,17 +9,17 @@ pages:
 - Background:
     - Introduction: Introduction.md
     - Design considerations: Design-considerations.md
-
 - User guide:
     - Obtaining the source code: Obtaining-the-source-code.md
     - Building and installing: Building-and-installing.md 
     - Setting up a simulation: Setting-up-a-simulation.md
-
+    -
+        - GOTM: GOTM.md
+        - GETM: GETM.md
 - Developers guide:
     - Developing a new biogeochemical model: Developing-a-new-biogeochemical-model.md
     - Using FABM from a physical model: Using-FABM-from-a-physical-model.md
     - List of standard variables: List-of-standard-variables.md
-
 - Support: Support.md
 - How to cite: How-to-cite.md
 - Acknowledgements: Acknowledgements.md
