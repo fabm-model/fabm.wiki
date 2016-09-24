@@ -13,7 +13,7 @@ pages:
     - Obtaining the source code: Obtaining-the-source-code.md
     - Building and installing: Building-and-installing.md 
     - Setting up a simulation: Setting-up-a-simulation.md
-    -
+    - Specific hosts:
         - GOTM: GOTM.md
         - GETM: GETM.md
 - Developers guide:
