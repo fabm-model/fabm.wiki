@@ -1,9 +1,11 @@
 site_name: FABM
 site_url: http://www.fabm.net
-site_description: Project documentation OF FABM.
+site_description: Project documentation of FABM.
 site_author: Jorn Bruggeman, Bolding and Bruggeman
 
 repo_url: https://github.com/fabm-model/fabm.wiki/
+
+docs_dir: '.'
 
 pages:
 - Background:
@@ -13,9 +15,6 @@ pages:
     - Obtaining the source code: Obtaining-the-source-code.md
     - Building and installing: Building-and-installing.md 
     - Setting up a simulation: Setting-up-a-simulation.md
-    - Specific hosts:
-        - GOTM: GOTM.md
-        - GETM: GETM.md
 - Developers guide:
     - Developing a new biogeochemical model: Developing-a-new-biogeochemical-model.md
     - Using FABM from a physical model: Using-FABM-from-a-physical-model.md
