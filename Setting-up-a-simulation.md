@@ -8,12 +8,12 @@ FABM uses a single configuration file `fabm.yaml`, which describes what biogeoch
 instances:
   nut:
     long_name: nutrient
-    model: examples/npzd_nut
+    model: examples/npzd/nut
     initialization:
       c: 4.5                         # concentration (mmol m-3)
   phy:
     long_name: phytoplankton
-    model: examples/npzd_phy
+    model: examples/npzd/phy
     parameters:
       p0: 0.0225                     # background concentration (mmol m-3), default = 0.0225
       kc: 0.03                       # specific light extinction (m2 mmol-1), default = 0.03
@@ -32,7 +32,7 @@ instances:
       mortality_target: det/c        # sink for dead matter (mmol m-3)
   zoo:
     long_name: zooplankton
-    model: examples/npzd_zoo
+    model: examples/npzd/zoo
     parameters:
       z0: 0.0225                     # background concentration (mmol m-3), default = 0.0225
       gmax: 0.2                      # maximum specific grazing rate (d-1), default = 0.5
@@ -47,7 +47,7 @@ instances:
       mortality_target: det/c        # sink for dead matter (mmol m-3)
   det:
     long_name: detritus
-    model: examples/npzd_det
+    model: examples/npzd/det
     parameters:
       w_d: -5.0                      # vertical velocity (<0 for sinking) (m d-1), default = -5.0
       kc: 0.03                       # specific light extinction (m2 mmol-1), default = 0.03
@@ -58,7 +58,7 @@ instances:
       mineralisation_target: nut/c   # sink for remineralized matter (mmol m-3)
 ```
 
-At the top-level, the file contains a single `instances` element. Below this, active model instances appear. Each active model instance is given a short name, which is an arbitrary string that can consist of letter, digits and underscores only (e.g., nut, phy, zoo, det). This is followed by an indented block describing instance specifics, among which a descriptive name, the model type, parameter values, initial state variable values, and a list of couplings to other model instances:
+At the top-level, the file contains a single `instances` element. Below this, active model instances appear. Each active model instance is given a short name, which is an arbitrary string that can consist of letters, digits and underscores only (e.g., nut, phy, zoo, det). This is followed by an indented block describing instance specifics, among which a descriptive name, the model type, parameter values, initial state variable values, and a list of couplings to other model instances:
 
 |Attribute|Interpretation|Required|
 |---------|--------------|--------|
