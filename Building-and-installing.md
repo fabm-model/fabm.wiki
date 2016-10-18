@@ -111,13 +111,13 @@ cd && mkdir -p build/fabm && cd build/fabm
 When you are in the directory where you want FABM to build, you run `cmake` with two arguments:
 
 * The path to the FABM source code. This is the "src" directory in the root of the FABM repository.
-* The host to compile FABM for. This is specified by adding argument `-DFABM_HOST=<HOSTNAME>`, where `<HOSTNAME>` must match the name of one of the directories in src/drivers, e.g., gotm, 0d, python, mom4p1.
+* The host to compile FABM for. This is specified by adding argument `-DFABM_HOST=<HOSTNAME>`, where `<HOSTNAME>` must match the name of one of the directories in src/drivers, e.g., mom5, fvcom, roms.
 
 Thus, if you have created the build directory as above, you can do:
 
 ```bash
 # In the build directory:
-cmake $FAMBDIR/src -DFABM_HOST=gotm
+cmake $FAMBDIR/src -DFABM_HOST=mom5
 ```
 
 This creates a set of make files that can be used to build FABM. 
@@ -152,7 +152,7 @@ The default installation directory of FABM (e.g., `~/local/fabm/<HOSTNAME>`) doe
 
 If you want to provide simultaneous access to FABM versions built with different compilers (e.g., an ifort version and  gfortran version), this can be achieved by explicitly specifying the installation path by adding `-DCMAKE_INSTALL_PREFIX=<PATH>` in the call to cmake. Here, `<PATH>` is the directory where FABM should be installed. For instance, you could create separate build directories for ifort and gfortran builds, and run cmake with `-DCMAKE_INSTALL_PREFIX=~/local/fabm-gfortran/<HOSTNAME>` in the former, and cmake with `-DCMAKE_INSTALL_PREFIX=~/local/fabm-ifort/<HOSTNAME>` in the latter.
 
-A similar strategy can be used to provide simultaneous access to FABM versions with different build types, e.g., Release, Debug.
+A similar strategy can be used to provide simultaneous access to FABM versions with different build types, e.g., Release, Debug. In that case you would specify `DCMAKE_INSTALL_PREFIX` and `CMAKE_BUILD_TYPE`.
 
 ### Tips
 Below are two scripts that will configure and keep hosts 0d, gotm and python up to date for ifort and gfortran compilers. The script can very easy be modified according to other needs. Providing the command line argument 'clean' will not build but clean all targets.
