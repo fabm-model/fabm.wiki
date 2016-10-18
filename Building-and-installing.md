@@ -17,7 +17,7 @@ FABM has been compiled with the following compilers:
 |[Intel Fortran Compiler](http://software.intel.com/en-us/fortran-compilers/)|12.1 and up|
 |Cray Fortran Compiler|8.3.14 and up; lower versions might work but have not been tested|
 
-If you do not have a Fortran compiler yet: gfortran is freely available for most platforms. On Windows, it can be installed as part of [MinGW-w64](http://mingw-w64.sourceforge.net). On Linux, it can typically be installed from the package manager, often as part of GCC.  On Mac OS, it may be easiest to install it through a separate package management system such as [MacPorts](https://www.macports.org).
+If you do not have a Fortran compiler yet: gfortran is freely available for most platforms. On Windows, it can be installed as part of [MinGW-w64](http://mingw-w64.org). On Linux, it can typically be installed from the package manager, often as part of GCC.  On Mac OS, it may be easiest to install it through a separate package management system such as [MacPorts](https://www.macports.org).
 
 If you experience problems with any of the above compilers, or have found that FABM also compiles successfully with another compiler, please report this on [the FABM mailing list](Support).
 
