@@ -26,7 +26,7 @@ and `<COMPILER>` with the Fortran compiler that you will use to compile MOM5 (e.
 After `make install` completes, your FABM library will be located at `$HOME/local/fabm/mom5/lib/libfabm.a`, and
 the FABM module files will be located at `$HOME/local/fabm/mom5/include`.
 
-# MOM
+## MOM
 
 Now get the MOM source code including the FABM coupler from its git repository:
 
