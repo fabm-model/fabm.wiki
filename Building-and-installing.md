@@ -104,7 +104,6 @@ A build configuration is placed in a separate directory. The location of this di
 CMake advocates for 'out of source' builds. Here we create a FABM specific build directory in $HOME:
 
 ```bash
-# In the user's home directory:
 cd
 mkdir -p build/fabm
 cd build/fabm
