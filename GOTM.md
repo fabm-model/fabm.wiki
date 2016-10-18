@@ -109,7 +109,7 @@ For instance, an initial nutrient profile can be imposed for the NPZD model by a
        file = 'nut.dat'
     /
 
-Here, "nut/c" references [state variable "c" (concentration) defined by the "nut" model instance](Setting_up_a_simulation); "nut.dat" is the name of the file containing the observations (format described below). 
+Here, "nut/c" references [state variable "c" (concentration) defined by the "nut" model instance](Setting-up-a-simulation); "nut.dat" is the name of the file containing the observations (format described below). 
 
 If an observations file contains multiple variables, the namelist may also specify the index of the variable in the file, like so: 
     
