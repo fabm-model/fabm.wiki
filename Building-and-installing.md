@@ -101,7 +101,7 @@ When using cmake, building happens in three phases: First you create a build con
 
 A build configuration is placed in a separate directory. The location of this directory is not relevant to either FABM or any host models that depend on FABM - it is your choice only. Whatever you choose, make sure that you create this configuration in a new, empty directory!
 
-As mentioned above CMake advocates for 'out of source' builds. Here we create a FABM specific build directory in $HOME:
+CMake advocates for 'out of source' builds. Here we create a FABM specific build directory in $HOME:
 
 ```bash
 # In the user's home directory:
@@ -126,7 +126,7 @@ The build configuration can be customized by providing additional arguments to c
 
 * CMake will do its best to detect a suitable Fortran compiler. If this fails, or if you want to manually specify another compiler, you can do so by adding `-DCMAKE_Fortran_COMPILER=<COMPILER>` in the call to cmake. Here, `<COMPILER>` is the Fortran compiler executable. We have found this to be necessary on Cray systems that use the `ftn` compiler wrapper scripts; specifying `-DCMAKE_Fortran_COMPILER=ftn` then assures the compiler is found.
 * By default, FABM is compiled as "release" version. That is, compiled code will be optimized to maximize performance and it will not contain debug information. If you instead want to compile a "debug" version, add argument `-DCMAKE_BUILD_TYPE=Debug`.
-* The build configuration defines where the compiled FABM files will be installed. By default, this is `~/local/fabm/<HOSTNAME>` (exception: when building for the "python" host, the default installation directory is the [user-specific site packages directory](http://legacy.python.org/dev/peps/pep-0370/)). If you want to change the installation directory, you can do so by adding `-DCMAKE_INSTALL_PREFIX=<PATH>` in the call to cmake. Here, `<PATH>` is the directory where the FABM files (include files, libraries) for the currently selected host should be installed.
+* The build configuration defines where the compiled FABM files will be installed. By default, this is `~/local/fabm/<HOSTNAME>`, under which `lib` and `include` subdirectories will be created. If you want to change the installation directory, you can do so by adding `-DCMAKE_INSTALL_PREFIX=<PATH>` in the call to cmake. Here, `<PATH>` is the directory where the FABM files (include files, libraries) for the currently selected host should be installed.
 
 #### Building
 
@@ -140,7 +140,7 @@ This builds the FABM libraries (and for some hosts, executables). These are plac
 
 #### Installing
 
-Installation copies all files associated with FABM (libraries, include files, executables, scripts) to their appropriate locations. This is done by executing:
+Installation copies all files associated with FABM (libraries, Fortran module files) to their appropriate locations. This is done by executing:
 
 ```bash
 make install
