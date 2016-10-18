@@ -22,62 +22,13 @@ FABM has been compiled with the following compilers:
 |[Intel Fortran Compiler](http://software.intel.com/en-us/fortran-compilers/)|12.1 and up|
 |Cray Fortran Compiler|8.3.14 and up; lower versions might work but have not been tested|
 
+If you do not have a Fortran compiler yet: gfortran is freely available for most platforms. On Windows, it can be installed as part of (Mingw-w64)[http://mingw-w64.sourceforge.net]. On Linux, it can typically be installed from the package manager, often as part of GCC.  On Mac OS, it may be easiest to install it through a separate package management system such as (MacPorts)[https://www.macports.org].
+
 If you experience problems with any of the above compilers, or have found that FABM also compiles successfully with another compiler, please report this on [the FABM mailing list](Support).
 
 ## Quick start
 
-This section provides instructions on how to compile FABM with specific host models. In all cases, you need [CMake](http://www.cmake.org) 2.8.8 or higher and a working Fortran compiler. `<FABMDIR>` will be used to refer to the directory with the FABM source code, `<GOTMDIR>` to refer to the directory with GOTM source code.
-
-### GOTM + FABM
-
-GOTM performs one-dimensional water column simulations.
-
-| CMake setting | value |
-|---|---|
-|Source directory|`<GOTMDIR>/src`|
-|Additional required arguments|`FABM_BASE=<FABMDIR>`|
-
-For instance, on Linux:
-
-```bash
-mkdir -p ~/build/gotm && cd ~/build/gotm
-cmake <GOTMDIR>/src -DFABM_BASE=<FABMDIR>
-make install
-```
-
-### FABM's 0D driver
-
-The 0d driver allows you to run FABM models in a "fully-mixed box", under arbitrary (time-varying) environmental forcing.
-
-| CMake setting | value |
-|---|---|
-|Source directory|`<FABMDIR>/src/drivers/0d`|
-|Additional required arguments|`GOTM_BASE=<GOTMDIR>`|
-|Optional arguments|`FABM_USE_NetCDF=OFF` to disable NetCDF support (`ON` by default)|
-
-For instance, on Linux:
-
-```bash
-mkdir -p ~/build/fabm-0d && cd ~/build/fabm-0d
-make <FABMDIR>/src/drivers/0d -DGOTM_BASE=<GOTMDIR>
-make install
-```
-
-### FABM's Python driver
-
-FABM's Python driver can be used for enumerating model metadata (e.g., variable information), to add documentation to fabm.yaml files, to retrieve sources-sinks and diagnostics while manipulating the environment, and to show a configuration GUI. Example Python scripts using the driver can be found under `<FABMDIR>/testcases/python`.
-
-| CMake setting | value |
-|---|---|
-|Source directory|`<FABMDIR>/src/drivers/python`|
-
-For instance, on Linux:
-
-```bash
-mkdir -p ~/build/fabm-python && cd ~/build/fabm-python
-cmake <FABMDIR>/src/drivers/python
-make install
-```
+Foremost, if the host you aim to use FABM with is listed in the right-hand panel under "User guide", "Specific hosts", then start there as custom installation instructions are usually available.
 
 ### The FABM library
 
@@ -98,7 +49,9 @@ cmake <FABMDIR>/src -DFABM_HOST=<HOSTNAME>
 make install
 ```
 
-## The details: CMake on Windows
+## Using CMake
+
+### Windows
 
 We regularly test two methods of compiling FABM on Windows. One is based on the GNU Fortran compiler through the freely available [MinGW-w64](http://mingw-w64.sourceforge.net) compiler suite. The other uses Intel Visual Fortran in combination with Visual Studio (both commercial software).
 
