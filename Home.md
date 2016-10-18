@@ -1,4 +1,4 @@
-![FABM](./FABM_1.jpg)
+![FABM](images/FABM_1.jpg)
 
 The Framework for Aquatic Biogeochemical Models (FABM): a Fortran 2003 programming framework for biogeochemical models of marine and freshwater systems.
 
