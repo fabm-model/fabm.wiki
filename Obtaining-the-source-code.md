@@ -10,15 +10,9 @@ On most Linux-like systems (UNIX/Linux/Mac OS X), a Git client is already instal
 git clone https://github.com/fabm-model/fabm.git
 ```
 
-This will create a new `fabm` directory in the current working directory, containing among others the following subdirectories: 
+This will create a new `fabm` directory in the current working directory, containing among others a subdirectory `src` with the Fortran source code and a subdirectory `testcases` with example biogeochemical configuration files.
 
-|Directory  |Contents                                       |
-|-----------|-----------------------------------------------|
-|`src`      |Fortran source code                            |
-|`include`  |include files used by the Fortran preprocessor |
-|`testcases`|test cases                                     |
-
-If you have successfully downloaded the FABM source code, you will at any later time be able to update to its latest version by executing `git pull` from the directory with the FABM source code. 
+After you have successfully downloaded the FABM source code, you can at any later time update to its latest version by executing `git pull` from anywhere within the `fabm` directory. 
 
 ## Windows
 
