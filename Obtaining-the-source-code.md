@@ -26,8 +26,8 @@ If you have successfully downloaded the FABM source code, you will at any later 
 
 In order to be able to compile FABM in any version the following three conditions must be met:
 
-1. CMake version 2.8 or later must be installed.
-2. A supported [Fortran 2003](Building-and-installing#supported-compilers) compliant compiler must be installed, working and in the user's `PATH`.
+1. CMake 2.8 or later must be installed.
+2. A [supported Fortran 2003 compiler](Building-and-installing#supported-compilers) must be installed, working and in the user's `PATH`.
 3. If you aim to use FABM with a host that uses [NetCDF](http://www.unidata.ucar.edu/software/netcdf) (most hosts, but not needed for the Python host, and optional for the 0d driver), you will need a version of the NetCDF library that was compiled with the same Fortran compiler you aim to use to compile FABM. For Visual Studio on Windows, pre-compiled NetCDF libraries are provided.
 
 Only if these conditions are met - [proceed](Building-and-installing). Any questions relating to getting the prerequisites in place do NOT belong on the [FABM mailing lists](Support).
