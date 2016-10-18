@@ -8,7 +8,7 @@ A FABM coupler for MOM5 is developed and maintained by Bolding & Bruggeman ApS. 
 
 ## FABM
 
-First download the FABM source from its git repository:
+First get the FABM source from its git repository:
 
     git clone https://github.com/fabm-model/fabm.git
 
@@ -21,14 +21,14 @@ To create the FABM library, run cmake and make:
     cmake <FABMDIR>/src -DFABM_HOST=mom5 -DCMAKE_Fortran_COMPILER=<COMPILER>
     make install
 
-In the above, replace `<FABMDIR>` with the path to the `fabm` directory with the downloaded source code,
+In the above, replace `<FABMDIR>` with the path to the `fabm` directory with source code,
 and `<COMPILER>` with the Fortran compiler that you will use to compile MOM5 (e.g., `mpif90`).
-After this command completes, your FABM library will be located at `$HOME/local/fabm/mom5/lib/libfabm.a`, and
+After `make install` completes, your FABM library will be located at `$HOME/local/fabm/mom5/lib/libfabm.a`, and
 the FABM module files will be located at `$HOME/local/fabm/mom5/include`.
 
 # MOM
 
-Now obtain the MOM source code including the FABM coupler from its git repository:
+Now get the MOM source code including the FABM coupler from its git repository:
 
     git clone https://github.com/BoldingBruggeman/mom.git -b 5.1.0-fabm
 
