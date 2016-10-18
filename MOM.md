@@ -2,6 +2,18 @@
 
 The [Modular Ocean Model](http://mom-ocean.org) is a 3D structured grid ocean model.
 
+A FABM coupler for MOM5 is developed and maintained by Bolding & Bruggeman ApS. (the authors of FABM).
+
+# Getting the code
+
+First obtain the MOM source code including the FABM coupler from its git repository:
+
+    git clone https://github.com/BoldingBruggeman/mom.git -b 5.1.0-fabm
+
+This will create a new `mom` directory with the MOM5 source code.
+
+Then follow the [MOM quickstart instructions](http://mom-ocean.org/web/docs/project/quickstart) to compile.
+
 # Activating FABM
 
 FABM support in a MOM simulation must be activated in the `field_table` configuration file. **Without this, FABM is not used and `fabm.yaml` is not read!** FABM is activated by adding the following lines to `field_table`: 
