@@ -34,7 +34,9 @@ Now obtain the MOM source code including the FABM coupler from its git repositor
 
 This will create a new `mom` directory with the MOM5 source code.
 
-Then follow the [MOM quickstart instructions](http://mom-ocean.org/web/docs/project/quickstart) to compile.
+Then follow the [MOM quickstart instructions](http://mom-ocean.org/web/docs/project/quickstart) to compile, with two changes to your template file (`<MOMDIR>/bin/mkmf.template.*`):
+* add the line `INCLUDE += -I$(HOME)/local/fabm/mom5/include`
+* add the line `LIBS += -L$(HOME)/local/fabm/mom5/lib -lfabm`
 
 # Activating FABM
 
