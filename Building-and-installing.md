@@ -105,7 +105,9 @@ CMake advocates for 'out of source' builds. Here we create a FABM specific build
 
 ```bash
 # In the user's home directory:
-cd && mkdir -p build/fabm && cd build/fabm
+cd
+mkdir -p build/fabm
+cd build/fabm
 ```
  
 When you are in the directory where you want FABM to build, you run `cmake` with two arguments:
