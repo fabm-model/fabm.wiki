@@ -96,7 +96,7 @@ Prescribed variable values are specified in `fabm_input.nml` in a single `observ
 
 |parameter|meaning|data type|default value|
 |---------|-------|---------|-------------|
-|`variable`|name of the prescribed variable in FABM. This name consists of the name of the model instance [defined in `fabm.yaml`](Setting_up_a_simulation), a slash (/), and the name of the variable|string| |
+|`variable`|name of the prescribed variable in FABM. This name consists of the name of the model instance [defined in `fabm.yaml`](Setting-up-a-simulation), a slash (/), and the name of the variable|string| |
 |`file`|path to the data file containing the observations. Cannot be used in combination with `constant_value`.|string| |
 |`index`|the index (column number) of the variable in the data file. Only used in combination with `file`.|integer|1|
 |`constant_value`|constant value to use. Cannot be used in combination with `file`.|real| |
