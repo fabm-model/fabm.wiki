@@ -48,7 +48,7 @@ cmake <FABMDIR>/src -DFABM_HOST=<HOSTNAME>
 make install
 ```
 
-## CMake on Windows
+## Step by step: Windows
 
 We regularly test two methods of compiling FABM on Windows. One is based on the GNU Fortran compiler through the freely available [MinGW-w64](http://mingw-w64.sourceforge.net) compiler suite. The other uses Intel Visual Fortran in combination with Visual Studio (both commercial software).
 
@@ -91,7 +91,7 @@ If you have [Intel Visual Fortran](https://software.intel.com/en-us/fortran-comp
 
 Whenever you update the FABM source code by pulling in the latest version from the git repository, we advise that you re-open CMake, select the original build directory, and click Configure, followed by Generate. After that, you can choose "Build" in Visual Studio, which should then recompile any updated files.
 
-## The details: CMake on Linux
+## Step by step: Linux and Mac OS
 
 To check whether you have [CMake](http://www.cmake.org) installed, try executing `cmake -v`. If cmake is available, this command will also show its version number. Check this; you need 2.8.8 or higher. If `cmake` returns "command not found", cmake will need to be [installed first](https://cmake.org/install/) - this is generally easy, as CMake has no external dependencies.
 
