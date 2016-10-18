@@ -7,11 +7,6 @@ In order to be able to build FABM, the following three conditions must be met:
 3. If you aim to use FABM with a host that uses [NetCDF](http://www.unidata.ucar.edu/software/netcdf) (most hosts, but not needed for the Python host, and optional for the 0d driver), you need a version of the NetCDF library that was compiled with the same Fortran compiler you will use to compile FABM. For Visual Studio on Windows, pre-compiled NetCDF libraries are provided.
 
 Make sure these conditions are met before continuing. Questions related to getting the prerequisites in place do NOT belong on the FABM mailing lists.
-
-# Building and installing
-
-FABM uses a build system based on [CMake](http://www.cmake.org). CMake in turn generates platform-specific build systems, for instance make files on Linux, and Visual Studio solutions on Windows.
-
 ## Supported compilers
 
 FABM has been compiled with the following compilers: 
@@ -22,9 +17,13 @@ FABM has been compiled with the following compilers:
 |[Intel Fortran Compiler](http://software.intel.com/en-us/fortran-compilers/)|12.1 and up|
 |Cray Fortran Compiler|8.3.14 and up; lower versions might work but have not been tested|
 
-If you do not have a Fortran compiler yet: gfortran is freely available for most platforms. On Windows, it can be installed as part of (Mingw-w64)[http://mingw-w64.sourceforge.net]. On Linux, it can typically be installed from the package manager, often as part of GCC.  On Mac OS, it may be easiest to install it through a separate package management system such as (MacPorts)[https://www.macports.org].
+If you do not have a Fortran compiler yet: gfortran is freely available for most platforms. On Windows, it can be installed as part of [Mingw-w64](http://mingw-w64.sourceforge.net). On Linux, it can typically be installed from the package manager, often as part of GCC.  On Mac OS, it may be easiest to install it through a separate package management system such as [MacPorts](https://www.macports.org).
 
 If you experience problems with any of the above compilers, or have found that FABM also compiles successfully with another compiler, please report this on [the FABM mailing list](Support).
+
+# Building and installing
+
+FABM uses a build system based on [CMake](http://www.cmake.org). CMake in turn generates platform-specific build systems, for instance make files on Linux, and Visual Studio solutions on Windows.
 
 ## Quick start
 
@@ -49,9 +48,7 @@ cmake <FABMDIR>/src -DFABM_HOST=<HOSTNAME>
 make install
 ```
 
-## Using CMake
-
-### Windows
+## CMake on Windows
 
 We regularly test two methods of compiling FABM on Windows. One is based on the GNU Fortran compiler through the freely available [MinGW-w64](http://mingw-w64.sourceforge.net) compiler suite. The other uses Intel Visual Fortran in combination with Visual Studio (both commercial software).
 
