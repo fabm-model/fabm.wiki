@@ -2,7 +2,7 @@
 
 In order to be able to build FABM, the following three conditions must be met:
 
-1. [CMake](https://cmake.org) 2.8 or later must be installed.
+1. [CMake](https://cmake.org) 2.8.8 or later must be installed.
 2. A [supported Fortran 2003 compiler](#supported-compilers) must be installed, working and in the user's `PATH`.
 3. If you aim to use FABM with a host that uses [NetCDF](http://www.unidata.ucar.edu/software/netcdf) (most hosts, but not needed for the Python host, and optional for the 0d driver), you need a version of the NetCDF library that was compiled with the same Fortran compiler you will use to compile FABM. For Visual Studio on Windows, pre-compiled NetCDF libraries are provided.
 
