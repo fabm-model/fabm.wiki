@@ -24,7 +24,7 @@ Developer guide
 2. [Using FABM from a physical model](Using-FABM-from-a-physical-model)
 3. [List of standard variables](List-of-standard-variables)
 
-[Support](Support)
-[How to cite](How-to-cite)
-[Licensing and copyright](Licensing-and-copyright)
+[Support](Support)  
+[How to cite](How-to-cite)  
+[Licensing and copyright](Licensing-and-copyright)  
 [Acknowledgements](Acknowledgements)
