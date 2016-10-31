@@ -99,7 +99,7 @@ External fields can be used to provide FABM with necessary external dependencies
 MOM allows external fields to be specified in the configuration file `data_table`. This file contains a list of variables (one per line) that should be retrieved from auxiliary, user-provided NetCDF files. Each line contains the following comma-separated items: 
 
   * the name of target grid (for FABM, this is always the ocean, i.e., `"OCN"`) 
-  * the name of the target variable in the model. For FABM, this corresponds to the name of the FABM variable, prefixed with “fabm_” The name of the FABM variable can either be the name of a specific model variable, or the name of a [standard variable](List_of_standard_variables). 
+  * the name of the target variable in the model. For FABM, this corresponds to the name of the FABM variable, prefixed with “fabm_” The name of the FABM variable can either be the name of a specific model variable, or the name of a [standard variable](List-of-standard-variables). 
   * the name of the source variable in the NetCDF file 
   * the path to the NetCDF file 
   * an “ongrid” flag specifying whether the grids of the model and the NetCDF file match (`.true.` or `.false.`) 
