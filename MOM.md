@@ -62,7 +62,10 @@ This will cause MOM5 to read FABM-specific settings from `fabm.yaml` (see [secti
 
 MOM defines tracer concentrations as tracer quantity per seawater *mass*. This is different from FABM and many other hydrodynamic models, which express tracer as quantity per seawater *volume*. The MOM-FABM coupler takes care of the transformation between tracer quantity per mass (MOM) and tracer quantity per volume (FABM) by dividing or multiplying with seawater density whenever needed - no changes are needed in FABM's biogeochemical models (which should always use tracer quantity per volume).
 
-The result of this, however, is that whenever MOM reads or writes the values of FABM's pelagic tracers, they will have units equal to (FABM units)*m3 kg-1 - the original FABM units divided by seawater density (approximately 1025 kg m-3). This affects restart files as well as the MOM output - therefore, care needs to be taken when writing restart files (divide values in original FABM units by density!) or interpreting pelagic variable outputs (multiply with density to get original FABM units!)
+The result of this, however, is that whenever MOM reads or writes the values of FABM's pelagic tracers, they will have units equal to (FABM units)*m3 kg-1 - the original FABM units divided by seawater density (approximately 1025 kg m-3). This affects restart files as well as the MOM output - therefore, care needs to be taken when:
+
+* writing restart files: divide values in original FABM units by density!
+* interpreting pelagic variable outputs: multiply with density to get original FABM units!
 
 # Initial conditions
 
