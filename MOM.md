@@ -169,7 +169,7 @@ import subprocess
 try:
    import pyfabm
 except ImportError:
-   print 'Unable to load pyfabm. See https://github.com/fabm-model/code/wiki/python.'
+   print 'Unable to load pyfabm. See https://github.com/fabm-model/fabm/wiki/python.'
    sys.exit(1)
 
 file_name = 'ocean_fabm'
