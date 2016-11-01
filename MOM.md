@@ -136,11 +136,10 @@ Strings need to be enclosed in double quotes. Optionally, the source path and va
 Thus, to impose a time-varying partial pressure of atmospheric CO2, the following line may be added to the `data_table` file: 
     
     "OCN", "fabm_mole_fraction_of_carbon_dioxide_in_air", "pco2a", "./INPUT/pco2a.nc", .false., 1.
-    
 
 This specifies that the `INPUT` directory of the experiment contains a NetCDF file `pco2a.nc`. This file contains a horizontal (x,y) variable "pco2a" that must contain the partial pressure of atmospheric CO2. It may be noted that MOM allows the source variable to be either time-variable or time-independent; in the latter case, a constant (but still spatially variable) pressure is imposed. In the above case, the (horizontal) grid of the pCO2 variable does not need to match that of the model (due to the one-but-last value of `.false.`). However, for performance reasons it is typically beneficial to regrid external variables to the model grid (using the regrid_2d preprocessing tool provided with MOM). 
 
-### Including FABM variables in output
+# Including FABM variables in output
 
 MOM includes variables in its NetCDF output only if explicitly requested by the user. To do so, the configuration file `diag_table` must be edited. This file defines which output files to generate, and which variables to include in them. The use of `diag_table` is described in the MOM manual, and in the comments within `diag_table` itself. 
 
@@ -150,6 +149,60 @@ For FABM variables, it is important to know that from the perspective of the MOM
     "ocean_model","gotm_npzd_phy","gotm_npzd_phy","ocean_month","all",.true.,"none",2
     "ocean_model","gotm_npzd_zoo","gotm_npzd_zoo","ocean_month","all",.true.,"none",2
     "ocean_model","gotm_npzd_det","gotm_npzd_det","ocean_month","all",.true.,"none",2
-    
 
-For the meaning of all elements on these lines, please see the MOM documentation or the comments in the `diag_table` files provided with the MOM test cases. 
+The FABM variables that can be mentioned here include all state variables (interior, bottom-attached, surface-attached) and all diagnostics (interior, horizontal), as well as the totals of conserved quantities across the domain. For the latter, use the name of the conserved quantity with postfix "_global_int", for instance, "total_nitrogen_global_int". The units of these variable will be the units of the conserved quantity defined in FABM, multiplied by m<sup>3</sup>.
+
+For the meaning of all elements on these lines, please see the MOM documentation or the comments in the `diag_table` files provided with the MOM test cases.
+
+As for the restart files, you can use the Python-FABM driver to generate the additional diag_table entries:
+
+```python
+#!/usr/bin/env python
+
+# This script reads a fabm.yaml file and writes out entries that can be pasted into MOM's diag_table.
+# It must be run from the root directory of a MOM setup.
+# Requirements:
+# - the FABM-Python driver (pyfabm) must have been built and installed.
+
+import subprocess
+
+try:
+   import pyfabm
+except ImportError:
+   print 'Unable to load pyfabm. See https://github.com/fabm-model/code/wiki/python.'
+   sys.exit(1)
+
+file_name = 'ocean_fabm'
+average = True
+precision = 2 # 1: double precision, 2: float, 4: packed 16-bit integers
+
+model = pyfabm.Model('fabm.yaml')
+
+print('#')
+print('## FABM')
+print('# (variables that are not part of FABM\'s default output are commented out)')
+print('#')
+print('"ocean_model","geolat_t","geolat_t","%s","all",.false.,"none",%i' % (file_name,precision))
+print('"ocean_model","geolon_t","geolon_t","%s","all",.false.,"none",%i' % (file_name,precision))
+
+def writeVariable(variable,output=None,name=None):
+    if output is None: output = variable.output
+    if name is None:   name = variable.output_name
+    if not output: return
+    prefix = ''
+    if not output: prefix = '#'
+    print('%s"ocean_model","%s","%s","%s","all",%s,"none",%i' % (prefix,name,name,file_name,'.true.' if average else '.false.',precision))
+
+print('#')
+print('# State variables')
+print('#')
+for variable in model.state_variables: writeVariable(variable)
+print('#')
+print('# Diagnostic variables')
+print('#')
+for variable in model.diagnostic_variables: writeVariable(variable)
+print('#')
+print('# Conserved quantities')
+print('#')
+for variable in model.conserved_quantities: writeVariable(variable,name=variable.name+'_global_int',output=True)
+```
