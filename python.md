@@ -9,7 +9,8 @@ The Python driver is built using [CMake](http://www.cmake.org), version 2.8.8 or
 On Linux-like systems, building is typically achieved by creating a new directory for building the code, executing cmake with the path to the FABM-Python source code, and then running "make install". For instance:
 
 ```bash
-mkdir -p ~/build/python-fabm && cd ~/build/python-fabm
+mkdir -p ~/build/python-fabm
+cd ~/build/python-fabm
 cmake <FABMDIR>/src/drivers/python
 make install
 ```
