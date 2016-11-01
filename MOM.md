@@ -73,7 +73,7 @@ Initial conditions in MOM are specified in “restart files”, which use the [N
 
 MOM-FABM uses two restart files:
 
-* `INPUT/ocean_fabm.res.nc` contains restart values for all of FABM's pelagic state variables. The units of these variables are equal to those specified in FABM, *divided by the seawater density in kg m<sup>-3</sup>*.
+* `INPUT/ocean_fabm.res.nc` contains restart values for all of FABM's pelagic state variables. The units of these variables are equal to those specified in FABM, [divided by the seawater density in kg m<sup>-3</sup>](#units-of-pelagic-variables).
 * `INPUT/ocean_fabm_2d.res.nc` contains restart values for all of FABM's horizontal state variables, that is, state variables associated with the water surface or the bottom. The units of these variables are equal to those specified in FABM.
 
 The names of variables in these files must match the names of the target variables in FABM, e.g., “gotm_npzd_nut” for the nutrient variable in the NPZD model. 
