@@ -89,11 +89,19 @@ The restart file for an arbitrary FABM setup (fabm.yaml file) can be created aut
 ```python
 import pyfabm,subprocess
 model = pyfabm.Model('../fabm.yaml')
-with open('fabm_init.nco','w') as f:
+with open('fabm_init.nco','w') as f,open('fabm_init_2d.nco','w') as f_2d:
     for variable in model.interior_state_variables:
-        f.write('%s=temp*0+%s;\n' % (variable.output_name,variable.value))
+        # NB the initial value of interior state variable by a reference density 1025 kg m-3,
+        # as MOM tracks tracer per seawater mass, rather than tracer per seawater volume as in FABM.
+        f.write('%s=temp*0+%s/1025.;\n' % (variable.output_name,variable.value))
+    for variable in model.bottom_state_variables:
+        f_2d.write('%s=sea_lev*0+%s;\n' % (variable.output_name,variable.value))
+    for variable in model.surface_state_variables:
+        f_2d.write('%s=sea_lev*0+%s;\n' % (variable.output_name,variable.value))
 subprocess.call(['ncap2','ocean_temp_salt.res.nc','ocean_fabm.res.nc','-S','fabm_init.nco','-O','-v'])
 subprocess.call(['ncatted','-a','long_name,,d,,','-a','checksum,,d,,','ocean_fabm.res.nc'])
+subprocess.call(['ncap2','ocean_sbc.res.nc','ocean_fabm_2d.res.nc','-S','fabm_init_2d.nco','-O','-v'])
+subprocess.call(['ncatted','-a','long_name,,d,,','-a','checksum,,d,,','ocean_fabm_2d.res.nc'])
 ```
 
 Note that the above code is expected to be executed from the `INPUT` directory of your MOM setup.
