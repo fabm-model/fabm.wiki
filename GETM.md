@@ -4,7 +4,7 @@ The [General Estuarine Transport Model](http://www.getm.eu) is a 3D structured g
 
 ## Using GETM with FABM
 
-GETM implements support for FABM on top of GOTM. Thus, settings provided through [`gotm_fabm.nml`](GOTM_FABM) apply to GETM as well. Additionally, GETM reads the file `getm_fabm.nml` with GETM-specific settings. This file typically contains: 
+GETM implements support for FABM on top of GOTM. Thus, settings provided through [`gotm_fabm.nml`](GOTM#setting-up-a-simulation-with-fabm-support) apply to GETM as well. Additionally, GETM reads the file `getm_fabm.nml` with GETM-specific settings. This file typically contains: 
     
     &getm_fabm_nml
        fabm_init_method=1,
