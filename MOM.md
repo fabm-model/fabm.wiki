@@ -76,7 +76,7 @@ MOM-FABM uses two restart files:
 * `INPUT/ocean_fabm.res.nc` contains restart values for all of FABM's pelagic state variables. The units of these variables are equal to those specified in FABM, *divided by the seawater density in kg m<sup>-3</sup>*.
 * `INPUT/ocean_fabm_2d.res.nc` contains restart values for all of FABM's horizontal state variables, that is, state variables associated with the water surface or the bottom. The units of these variables are equal to those specified in FABM.
 
-The names of variables in these file must match the names of the target variables in FABM, e.g., “gotm_npzd_nut” for the nutrient variable in the NPZD model. 
+The names of variables in these files must match the names of the target variables in FABM, e.g., “gotm_npzd_nut” for the nutrient variable in the NPZD model. 
 
 To generate simple, spatially homogenous initial conditions for FABM state variables, one can use the [netCDF Operators (NCO)](http://nco.sourceforge.net/). This set of utilities allows you to create biogeochemical initial conditions from existing restarts for e.g. temperature, and overwrite these with a constant value. To achieve this, the following command can be used within the `INPUT` directory: 
     
