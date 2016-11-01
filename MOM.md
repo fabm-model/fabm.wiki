@@ -60,7 +60,12 @@ This will cause MOM5 to read FABM-specific settings from `fabm.yaml` (see [secti
 
 Initial conditions in MOM are specified in “restart files”, which use the [NetCDF format](http://www.unidata.ucar.edu/software/netcdf/). Examples of restart files can be found in every MOM experiment, in the file `INPUT/ocean_temp_salt.res.nc`, which contain initial values for temperature and salinity. The MOM documentation contains additional information on how restart files may be created by regridding existing data in NetCDF format. Therefore, this section only describes issues that are specific to FABM. 
 
-The restart values for FABM variables are collected in a single file `INPUT/ocean_fabm.res.nc`. The names of variables in this file must match the names of the target variables in FABM, e.g., “gotm_npzd_nut” for the nutrient variable in the NPZD model. 
+MOM-FABM uses two restart files:
+
+* `INPUT/ocean_fabm.res.nc` contains restart values for all of FABM's pelagic state variables.
+* `INPUT/ocean_fabm_2d.res.nc` contains restart values for all of FABM's horizontal state variables, that is, state variables associated with the water surface of the bottom.
+
+The names of variables in these file must match the names of the target variables in FABM, e.g., “gotm_npzd_nut” for the nutrient variable in the NPZD model. 
 
 To generate simple, spatially homogenous initial conditions for FABM state variables, one can use the [netCDF Operators (NCO)](http://nco.sourceforge.net/). This set of utilities allows you to create biogeochemical initial conditions from existing restarts for e.g. temperature, and overwrite these with a constant value. To achieve this, the following command can be used within the `INPUT` directory: 
     
