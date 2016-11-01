@@ -56,14 +56,20 @@ FABM support in a MOM simulation must be activated in the `field_table` configur
 
 This will cause MOM5 to read FABM-specific settings from `fabm.yaml` (see [section “Setting up a simulation”](Setting-up-a-simulation)). 
 
+# Units of pelagic variables
+
+MOM defines tracer concentrations as tracer quantity per seawater *mass*. This is different from FABM and many other hydrodynamic models, which express tracer as quantity per seawater *volume*. The MOM-FABM coupler takes care of the transformation between tracer quantity per mass (MOM) and tracer quantity per volume (FABM) by diving or multiplying with seawater density whenever needed - no changes are needed in FABM's biogeochemical models (which should always use tracer quantity per volume).
+
+The result of this, however, is that whenever MOM reads or writes the values of FABM's pelagic tracers, they will have units equal to (FABM units)*m3 kg-1 - the original FABM units divided by seawater density (approximately 1025 kg m-3). This affects restart files as well as the MOM output - therefore, care needs to be taken when writing restart files (divide values in original FABM units by density!) or interpreting pelagic variable outputs (multiply with density to get original FABM units!)
+
 # Initial conditions
 
 Initial conditions in MOM are specified in “restart files”, which use the [NetCDF format](http://www.unidata.ucar.edu/software/netcdf/). Examples of restart files can be found in every MOM experiment, in the file `INPUT/ocean_temp_salt.res.nc`, which contain initial values for temperature and salinity. The MOM documentation contains additional information on how restart files may be created by regridding existing data in NetCDF format. Therefore, this section only describes issues that are specific to FABM. 
 
 MOM-FABM uses two restart files:
 
-* `INPUT/ocean_fabm.res.nc` contains restart values for all of FABM's pelagic state variables.
-* `INPUT/ocean_fabm_2d.res.nc` contains restart values for all of FABM's horizontal state variables, that is, state variables associated with the water surface of the bottom.
+* `INPUT/ocean_fabm.res.nc` contains restart values for all of FABM's pelagic state variables. The units of these variables are equal to those specified in FABM, *multiplied by the seawater density in kg m-3*.
+* `INPUT/ocean_fabm_2d.res.nc` contains restart values for all of FABM's horizontal state variables, that is, state variables associated with the water surface or the bottom. The units of these variables are equal to those specified in FABM.
 
 The names of variables in these file must match the names of the target variables in FABM, e.g., “gotm_npzd_nut” for the nutrient variable in the NPZD model. 
 
