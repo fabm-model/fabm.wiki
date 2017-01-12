@@ -243,7 +243,7 @@ In general, adding a variable thus involves:
 
 ### State variables
 
-State variables are quantities for which the model specifies the rate of change. They are initialized at the start of the simulation and time-integrated by the host model using the model-provided instantaneous rates of change. Rates of change include local source and sink terms, but _not_ transport (advection, diffusion, sinking or floating, etc.), which is handled by the host model. 
+State variables are quantities for which the model specifies the rate of change. They are initialized at the start of the simulation and time-integrated by the host model using your instantaneous rates of change. Rates of change include local source and sink terms, but _not_ transport (advection, diffusion, sinking or floating, etc.), which is handled by the host model. 
 
 FABM uses a _state variable identifier_ to retrieve or modify the state variable's values. The data type of this identifier defines the variable's spatial domain:
 
