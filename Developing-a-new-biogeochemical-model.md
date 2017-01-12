@@ -216,7 +216,7 @@ The model source file is added here with the line "MODELNAME.F90". Note that pat
 
 ### Testing the empty model
 
-At this point, FABM should compile with the new (empty) model (see the [Building-and-installing](cmake)). The new model may be activated in a FABM simulation by creating a [`fabm.yaml` file](Setting_up_a_simulation) that references your new model, e.g.,
+At this point, FABM should compile with the new (empty) model (see [Building and installing](Building-and-installing)). The new model may be activated in a FABM simulation by creating a [`fabm.yaml` file](Setting-up-a-simulation) that references your new model, e.g.,
 
 ```YAML
 instances:
