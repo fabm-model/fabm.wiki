@@ -164,11 +164,10 @@ contains
 end module
 ```
 
-A functional model will be constructed by modifiying three sections in this code: 
+This model wil, compile but does nothing. You can now:
 
-  * Model data (parameters, variable identifiers, references to model procedures) are added to the model's derived type `type_INSTITUTE_MODELNAME`. 
-  * Variables and parameters are described in the body of the `initialize` subroutine. 
-  * Additional model subroutines are added to the module body after the `initialize` subroutine. 
+* Add parameters and variables: declare them as part of the model's derived type, register them in the `initialize` subroutine.
+* Add subroutines to provide sink and source terms, surface fluxes, bottom fluxes, vertical movement, etc.: add each subroutine to the module body after the `initialize` subroutine, then declare it as part of the model's derived type (similar to `initialize`).
 
 ### Making the model available
 
