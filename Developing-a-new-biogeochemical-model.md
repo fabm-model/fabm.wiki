@@ -28,15 +28,21 @@ Variables that represent real numbers are declared with `real` or `double precis
 Biogeochemical model code is independent of the spatial domain that the model will run in. This domain may be 0D (a well mixed box), 1D (e.g., a water column), 2D (e.g., a depth-averaged model) or 3D. To make this possible without hurting computational performance (e.g., we still want to support vectorization of spatial operations), preprocessor macros are used whenever spatial data is read (e.g., `_GET_`) or written (e.g., `_SET_ODE_`, `_SET_DIAGNOSTIC_`, `SET_`). The use of these macros is documented below and is for the most part intuitive: they can be used without having to know how they are implemented (i.e., what they resolve to at compile time). Two things are worth keeping in mind though:
 
 * Preprocessor macros cannot be broken over multiple lines: everything that you put between the parentheses following the macro name must appear on the same line. This is needed for some Fortran compilers.
-* Preprocessor macros cannot appear as the statement in a logical IF. For instance, do not use `if (CONDITION) _SET_ODE_(...)`. If you want to use such conditional assignment, use a block IF instead:
+* Preprocessor macros cannot appear as the statement in a "logical if". For instance, do not use
 
-```FORTRAN
-if (CONDITION) then
-   _SET_ODE_(...)
-end if
-```
+    ```FORTRAN
+    if (CONDITION) _SET_ODE_(...)
+    ```
 
-This is needed because preprocessor macros may be translated into multiple statements at compile time. In this case, the logical IF would apply to the first statement only; the subsequent ones would be executed independent of `CONDITION`.
+    If you want to use such conditional assignment, use a "block if" instead:
+
+    ```FORTRAN
+    if (CONDITION) then
+       _SET_ODE_(...)
+    end if
+    ```
+
+    This is needed because preprocessor macros may translate into multiple statements at compile time. In this case, the logical if would apply to the first statement only; the subsequent ones would be executed independent of `CONDITION`.
 
 ## Create an institute directory for your model
 
