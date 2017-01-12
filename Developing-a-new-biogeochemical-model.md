@@ -34,7 +34,7 @@ Biogeochemical model code is independent of the spatial domain that the model wi
     if (CONDITION) _SET_ODE_(...)
     ```
 
-    If you want to use such conditional assignment, use a "block if" instead:
+    If you want such conditional assignment, use a "block if" instead:
 
     ```FORTRAN
     if (CONDITION) then
