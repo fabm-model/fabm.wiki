@@ -164,7 +164,7 @@ contains
 end module
 ```
 
-This model wil, compile but does nothing. You can now:
+This model will compile but does nothing. You can now:
 
 * Add parameters and variables: declare them as part of the model's derived type, register them in the `initialize` subroutine.
 * Add subroutines to provide sink and source terms, surface fluxes, bottom fluxes, vertical movement, etc.: add each subroutine to the module body after the `initialize` subroutine, then declare it as part of the model's derived type (similar to `initialize`).
