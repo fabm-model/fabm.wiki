@@ -221,9 +221,10 @@ At this point, FABM should compile with the new (empty) model (see the [compilat
 ```YAML
 instances:
   mymodel:
-    long_name: my new model
     model: INSTITUTE/MODELNAME 
 ```
+
+Here, `mymodel` is an arbitrary identifier for your model that you can choose yourself. It will be used as prefix for your model's variable names.
 
 ## Adding variables
 
