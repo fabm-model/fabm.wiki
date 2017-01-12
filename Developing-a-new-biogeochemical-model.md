@@ -42,7 +42,7 @@ Biogeochemical model code is independent of the spatial domain that the model wi
     end if
     ```
 
-    This is needed because preprocessor macros may translate into multiple statements at compile time. In this case, the logical if would apply to the first statement only; subsequent statements would be executed independent of `CONDITION`.
+    This is needed because preprocessor macros may translate into multiple statements at compile time. In this case, a logical if would apply to the first statement only; subsequent statements would be executed independent of `CONDITION`.
 
 ## Create an institute directory for your model
 
