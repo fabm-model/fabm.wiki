@@ -166,12 +166,12 @@ end module
 
 This model will compile but does nothing. You can now:
 
-* Add parameters and variables: declare them as part of the model's derived type, register them in the `initialize` subroutine.
-* Add subroutines to provide sink and source terms, surface fluxes, bottom fluxes, vertical movement, etc.: add each subroutine to the module body after the `initialize` subroutine, then declare it as part of the model's derived type (similar to `initialize`).
+* Add parameters and variables: declare them as part of your model's derived type, register them from the `initialize` subroutine.
+* Add subroutines to provide sink and source terms, surface fluxes, bottom fluxes, vertical movement, etc.: add each subroutine to the module body below the `initialize` subroutine, then make it part of your model's derived type with a `procedure` statement as is doen for `initialize`.
 
 ### Making the model available
 
-To make FABM aware of your new model, two lines must be added to your institute-specific model library, `src/models/INSTITUTE/model_library.F90`: 
+To make FABM aware of your new model, two lines must be added to your library, `src/models/INSTITUTE/model_library.F90`: 
 
 ```FORTRAN
 module INSTITUTE_model_library
