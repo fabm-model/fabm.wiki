@@ -25,7 +25,7 @@ Variables that represent real numbers are declared with `real` or `double precis
 
 ### Preprocessor macros
 
-Biogeochemical model code is independent of the spatial domain that the model will run in. This domain may be 0D (a well mixed box), 1D (e.g., a water column), 2D (e.g., a depth-averaged model) or 3D. To make this possible without hurting computational performance (e.g., we still want to support vectorization of spatial operations), preprocessor macros are used whenever spatial data is read (e.g., `_GET_`) or written (e.g., `_SET_ODE_`, `_SET_DIAGNOSTIC_`, `SET_`). The use of these macros is documented below and is for the most part intuitive: they can be used without having to know how they are implemented. Two things are worth keeping in mind though:
+Biogeochemical model code is independent of the spatial domain that the model will run in. This domain may be 0D (a well mixed box), 1D (e.g., a water column), 2D (e.g., a depth-averaged model) or 3D. To make this possible without hurting computational performance (e.g., we still want to support vectorization of spatial operations), preprocessor macros are used whenever spatial data is read (e.g., `_GET_`) or written (e.g., `_SET_ODE_`, `_SET_DIAGNOSTIC_`, `_SET_`). The use of these macros is documented below and is for the most part intuitive: they can be used without having to know how they are implemented. Two things are worth keeping in mind though:
 
 * Preprocessor macros cannot be broken over multiple lines: everything that you put between the parentheses following the macro name must appear on the same line. This is needed for some Fortran compilers.
 * Preprocessor macros cannot appear as the statement in a "logical if". For instance, do not use
