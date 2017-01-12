@@ -203,7 +203,7 @@ Note the two newly added lines above, both of which mention INSTITUTE_MODELNAME.
 
 ### Including the model during compilation
 
-The institute-specific CMakeLists.txt, located at `src/models/INSTITUTE/CMakeLists.txt`, specifies which source files need to be compiled. Your model source file(s) must be added as part of the add_library command, for instance:
+Your own CMakeLists.txt file, `src/models/INSTITUTE/CMakeLists.txt`, specifies the Fortran source files that need to be compiled. Your model source file(s) must be added as part of the add_library command, for instance:
 
 ```CMake
 add_library(fabm_models_INSTITUTE OBJECT
