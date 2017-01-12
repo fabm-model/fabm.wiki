@@ -23,6 +23,21 @@ The main thing to keep in mind is that this means _the model cannot store any in
 
 Variables that represent real numbers are declared with `real` or `double precision` in Fortran. The numerical precision of the resulting variables is platform and compiler dependent. To reduce these dependencies and to be able to match the floating point precision of its host models, FABM requires floating point variables to be declared with type `real(rk)`. `rk` is an integer constant defined in module `fabm_types`. This module is used by every biogeochemical model, which means `rk` is universally available. Floating point constants can be declared with the same precision by appending `_rk` to their value, e.g., `1.0_rk`, `2.0e-9_rk`. 
 
+### Preprocessor macros
+
+Biogeochemical model code is independent of the spatial domain that the model will run in. This domain may be zero-dimensional (a well mixed box), one-dimensional (e.g., a water column), two-dimensional (e.g., a depth-averaged model) or three-dimensional. To make this possible without hurting computational performance (e.g., we still want to support vectorization of spatial operations), preprocessor macros are used whenever spatial data is read (e.g., `_GET_`) or written (e.g., `_SET_ODE_`, `_SET_DIAGNOSTIC_`, `SET_`). Their use is documented below and is for the most part intuitive: the macros can be used without having to know how they are implemented (i.e., what they resolve to at compile time). Two things are worth keeping in mind though:
+
+* Preprocessor macros cannot be broken over multiple lines: everything that you put between the parentheses following the macro name must appear on the same line. This is needed for some Fortran compilers.
+* Preprocessor macros cannot appear as the statement in a logical IF. For instance, do not use `if (CONDITION) _SET_ODE_(...)`. If you want to use such conditional assignment, use a block IF instead:
+
+```FORTRAN
+if (CONDITION) then
+   _SET_ODE_(...)
+end if
+```
+
+This is needed because preprocessor macros may be translated into multiple statements at compile time. In this case, the logical IF would apply to the first statement only; the subsequent ones would be executed independent of `CONDITION`.
+
 ## Create an institute directory for your model
 
 In FABM, `src/models` contains subdirectories for each institute or individual contributing one or more biogeochemical models. The first time you add a model, you will have to create this "institute directory". To do so, first choose a short, descriptive identifier that describes your institute, or alternatively, yourself. This identifier can consist of lower-case letters only (no underscores). For an institute, the chosen name is usually its accepted acronym. For individuals, the convention is to use the initials followed by the last name (lower case letters only, no periods). In this document, the chosen institute (or individual) name will be referred to by `INSTITUTE`. 
