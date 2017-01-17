@@ -1,4 +1,6 @@
-FABM consists of two parts: the framework itself (everything except the `src/models` directory), and a collection of third-party biogeochemical models (the `src/models` directory).
+FABM consists of two parts:
+* the framework itself (everything except the `src/models` directory)
+* a collection of third-party biogeochemical models (the `src/models` directory).
 
 The copyright of *the framework itself* resides with Bolding & Bruggeman ApS., whole are the sole authors of the underlying source code. The copyright of *the individual biogeochemical models* remains with the original authors of those modules, that is, with the responsible institutes or scientists.
 
