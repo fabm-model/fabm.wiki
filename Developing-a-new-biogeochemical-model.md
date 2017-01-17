@@ -50,7 +50,7 @@ In FABM, `src/models` contains subdirectories for each institute or individual c
 
 ### Adding necessary files
 
-The institute directory will at minimum need to contain two files. First, it needs to contain a file with the name `INSTITUTE_model_library.F90`. This file is the starting point for FABM when it wants to create a new model. Initially, it should contain the following:
+The institute directory at minimum needs to contain two files. First, it needs to contain a file with the name `INSTITUTE_model_library.F90`. This file is the starting point for FABM when it wants to create a new model. Initially, it should contain the following:
 
 ```FORTRAN
 module INSTITUTE_model_library
@@ -167,7 +167,7 @@ end module
 This model will compile but does nothing. You can now:
 
 * Add parameters and variables: declare them as part of your model's derived type, register them from the `initialize` subroutine.
-* Add subroutines to provide sink and source terms, surface fluxes, bottom fluxes, vertical movement, etc.: add each subroutine to the module body below the `initialize` subroutine, then make it part of your model's derived type with a `procedure` statement as is doen for `initialize`.
+* Add subroutines to provide sink and source terms, surface fluxes, bottom fluxes, vertical movement, etc.: add each subroutine to the module body below the `initialize` subroutine, then make it part of your model's derived type with a `procedure` statement as is done for `initialize`.
 
 ### Making the model available
 
