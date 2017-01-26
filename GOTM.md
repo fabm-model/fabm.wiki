@@ -14,7 +14,7 @@ git clone https://github.com/gotm-model/code.git gotm
 
 This will create a new `gotm` directory with the GOTM source code. For details see [the GOTM website](http://www.gotm.net).
 
-Note that if you intend to use gotm-lake, that is, GOTM with support for inflows, outflows and hypsograph, you will need to switch to the "lake" branch after cloning to GOTM repository. To do so, execute `git checkout lake` from within the gotm directory.
+Note that if you intend to use gotm-lake, that is, GOTM with support for inflows, outflows and hypsograph, you will need to switch to the "lake" branch after cloning the GOTM repository. To do so, execute `git checkout lake` from within the gotm directory.
 
 Now download the FABM code. If you are using a stable GOTM release, take note of the corresponding FABM version (mentioned in [the GOTM release notes](https://github.com/gotm-model/code/releases)). Then [download the required stable FABM release as a zip or tar.gz file](../releases). Otherwise, if you are using the developer's version of the GOTM code, check out the latest FABM code from its git repository:
 
