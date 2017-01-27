@@ -29,7 +29,7 @@ FABM comes with a number of example Python scripts that shows how to access FABM
 import pyfabm
 model = pyfabm.Model('fabm.yaml')
 for variable in model.state_variables:
-   print '  %s = %s (%s)' % (variable.name,variable.long_name,variable.units)
+   print '  %s = %s (%s)' % (variable.name, variable.long_name, variable.units)
 ```
 ## Run a simulation
 
@@ -50,17 +50,17 @@ model.findDependency('downwelling_photosynthetic_radiative_flux').value = 25.
 assert model.checkReady(), 'One or more model dependencies have not been fulfilled.'
 
 # Time derivative
-def dy(y,t0):
+def dy(y, t0):
     model.state[:] = y
     return model.getRates()
 
 # Time-integrate over 200 days (note: FABM's internal time unit is seconds!)
-t = numpy.linspace(0,200.,100)
-y = scipy.integrate.odeint(dy,model.state,t*86400)
+t = numpy.linspace(0, 200., 100)
+y = scipy.integrate.odeint(dy, model.state, t*86400)
 
 # Plot results
 import pylab
-pylab.plot(t,y)
+pylab.plot(t, y)
 pylab.legend([variable.path for variable in model.state_variables])
 pylab.show()
 ```
