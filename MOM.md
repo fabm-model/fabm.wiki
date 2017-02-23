@@ -84,28 +84,7 @@ To generate simple, spatially homogenous initial conditions for FABM state varia
 
 This creates new variables `gotm_npzd_nut`, `gotm_npzd_phy`, `gotm_npzd_zoo`, `gotm_npzd_det` in `ocean_fabm.res.nc`, with the spatial extents of the temperature variable, but with a constant value across the entire domain (resp. 4.5, 1e-15, 1e-15, 4.5).
 
-The restart file for an arbitrary FABM setup (fabm.yaml file) can be created automatically by a simple Python script in combination with [the FABM-Python driver](python):
-
-```python
-import subprocess
-import pyfabm
-model = pyfabm.Model('../fabm.yaml')
-with open('fabm_init.nco', 'w') as f, open('fabm_init_2d.nco', 'w') as f_2d:
-    for variable in model.interior_state_variables:
-        # NB the initial value of interior state variable by a reference density 1025 kg m-3,
-        # as MOM tracks tracer per seawater mass, rather than tracer per seawater volume as in FABM.
-        f.write('%s=temp*0+%s/1025.;\n' % (variable.output_name, variable.value))
-    for variable in model.bottom_state_variables:
-        f_2d.write('%s=sea_lev*0+%s;\n' % (variable.output_name, variable.value))
-    for variable in model.surface_state_variables:
-        f_2d.write('%s=sea_lev*0+%s;\n' % (variable.output_name, variable.value))
-subprocess.call(['ncap2', 'ocean_temp_salt.res.nc', 'ocean_fabm.res.nc', '-S', 'fabm_init.nco', '-O', '-v'])
-subprocess.call(['ncatted', '-a', 'long_name,,d,,', '-a', 'checksum,,d,,', 'ocean_fabm.res.nc'])
-subprocess.call(['ncap2', 'ocean_sbc.res.nc', 'ocean_fabm_2d.res.nc', '-S', 'fabm_init_2d.nco', '-O', '-v'])
-subprocess.call(['ncatted', '-a', 'long_name,,d,,', '-a', 'checksum,,d,,', 'ocean_fabm_2d.res.nc'])
-```
-
-Note that the above code is expected to be executed from the `INPUT` directory of your MOM setup.
+The restart file for an arbitrary FABM setup (fabm.yaml file) can be created automatically by a simple Python script in combination with [the FABM-Python driver](python). This script is located at `<MOMDIR>/exp/FABM_create_initial_condition.py`, and needs to be run with the path to your experiment directory as first argument.
 
 The MOM-FABM coupler also requires restart files to be present for chlorophyll and irradiance fields. These can be created with: 
     
@@ -155,55 +134,4 @@ The FABM variables that can be mentioned here include all state variables (inter
 
 For the meaning of all elements on these lines, please see the MOM documentation or the comments in the `diag_table` files provided with the MOM test cases.
 
-As for the restart files, you can use the Python-FABM driver to generate the additional diag_table entries:
-
-```python
-#!/usr/bin/env python
-
-# This script reads a fabm.yaml file and writes out entries that can be pasted into MOM's diag_table.
-# It must be run from the root directory of a MOM setup.
-# Requirements:
-# - the FABM-Python driver (pyfabm) must have been built and installed.
-
-import subprocess
-
-try:
-   import pyfabm
-except ImportError:
-   print 'Unable to load pyfabm. See https://github.com/fabm-model/fabm/wiki/python.'
-   sys.exit(1)
-
-file_name = 'ocean_fabm'
-average = True
-precision = 2 # 1: double precision, 2: float, 4: packed 16-bit integers
-
-model = pyfabm.Model('fabm.yaml')
-
-print('#')
-print('## FABM')
-print('# (variables that are not part of FABM\'s default output are commented out)')
-print('#')
-print('"ocean_model","geolat_t","geolat_t","%s","all",.false.,"none",%i' % (file_name,precision))
-print('"ocean_model","geolon_t","geolon_t","%s","all",.false.,"none",%i' % (file_name,precision))
-
-def writeVariable(variable,output=None,name=None):
-    if output is None: output = variable.output
-    if name is None:   name = variable.output_name
-    if not output: return
-    prefix = ''
-    if not output: prefix = '#'
-    print('%s"ocean_model","%s","%s","%s","all",%s,"none",%i' % (prefix,name,name,file_name,'.true.' if average else '.false.',precision))
-
-print('#')
-print('# State variables')
-print('#')
-for variable in model.state_variables: writeVariable(variable)
-print('#')
-print('# Diagnostic variables')
-print('#')
-for variable in model.diagnostic_variables: writeVariable(variable)
-print('#')
-print('# Conserved quantities')
-print('#')
-for variable in model.conserved_quantities: writeVariable(variable,name=variable.name+'_global_int',output=True)
-```
+As for the restart files, you can use the Python-FABM driver to generate the additional diag_table entries. A script that does so is located at `<MOMDIR>/exp/FABM_create_diag_table.py`. It needs to be run with the path to your experiment directory as first argument, and will write lines for you `diag_table` to stdout. It supports additional command line arguments to configure ouytput settings in more detail; run the script with the `-h` switch to see these.
