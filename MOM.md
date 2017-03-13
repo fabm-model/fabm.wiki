@@ -69,6 +69,8 @@ The result of this, however, is that whenever MOM reads or writes the values of 
 
 # Initial conditions
 
+**Quick start**: use  `<MOMDIR>/exp/FABM_create_initial_condition.py` to generate initial conditions. Run this script with `-h` for more information.
+
 Initial conditions in MOM are specified in “restart files”, which use the [NetCDF format](http://www.unidata.ucar.edu/software/netcdf/). Examples of restart files can be found in every MOM experiment, in the file `INPUT/ocean_temp_salt.res.nc`, which contain initial values for temperature and salinity. The MOM documentation contains additional information on how restart files may be created by regridding existing data in NetCDF format. Therefore, this section only describes issues that are specific to FABM. 
 
 MOM-FABM uses two restart files:
@@ -120,6 +122,8 @@ Thus, to impose a time-varying partial pressure of atmospheric CO2, the followin
 This specifies that the `INPUT` directory of the experiment contains a NetCDF file `pco2a.nc`. This file contains a horizontal (x,y) variable "pco2a" that must contain the partial pressure of atmospheric CO2. It may be noted that MOM allows the source variable to be either time-variable or time-independent; in the latter case, a constant (but still spatially variable) pressure is imposed. In the above case, the (horizontal) grid of the pCO2 variable does not need to match that of the model (due to the one-but-last value of `.false.`). However, for performance reasons it is typically beneficial to regrid external variables to the model grid (using the regrid_2d preprocessing tool provided with MOM). 
 
 # Including FABM variables in output
+
+**Quick start**: use  `<MOMDIR>/exp/FABM_create_diag_table.py` to generate lines to go into `diag_table`. Run this script with `-h` for more information.
 
 MOM includes variables in its NetCDF output only if explicitly requested by the user. To do so, the configuration file `diag_table` must be edited. This file defines which output files to generate, and which variables to include in them. The use of `diag_table` is described in the MOM manual, and in the comments within `diag_table` itself. 
 
