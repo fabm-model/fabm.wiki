@@ -93,7 +93,7 @@ Whenever you update the FABM source code by pulling in the latest version from t
 
 ## Step by step: Linux and Mac OS
 
-To check whether you have [CMake](http://www.cmake.org) installed, try executing `cmake -v`. If cmake is available, this command will also show its version number. Check this; you need 2.8.8 or higher. If `cmake` returns "command not found", cmake will need to be [installed first](https://cmake.org/install/) - this is generally easy, as CMake has no external dependencies.
+To check whether you have [CMake](http://www.cmake.org) installed, try executing `cmake --version`. If cmake is available, this command will also show its version number. Check this; you need 2.8.8 or higher. If `cmake` returns "command not found", cmake will need to be [installed first](https://cmake.org/install/) - this is generally easy, as CMake has no external dependencies.
 
 When using cmake, building happens in three phases: First you create a build configuration, then you build the source code, and finally you install it.
 
