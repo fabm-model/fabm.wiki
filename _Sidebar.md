@@ -15,6 +15,7 @@ User guide
    * [MOM](MOM)
    * [NEMO](NEMO)
    * [FVCOM](FVCOM)
+   * [SCHISM](SCHISM)
    * [BROM-transport](BROM-transport)
    * [Python](python)
 
