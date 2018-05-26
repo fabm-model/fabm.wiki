@@ -36,8 +36,12 @@ to
 
 As soon as the model object is created (by calling `fabm_create_model`), access to FABM APIs should happen by calling methods associated with the model object. Typically, this means that calls such as `call fabm_set_domain(model, ...)` need to be replaced by `call model%set_domain(model, ...)`.
 
-| Old name                            | New name                            |
-| ----------------------------------- | ----------------------------------- |
-| fabm_initialize(model, ...)         | model%initialize(...)               |
-| fabm_set_domain(model, ...)         | model%set_domain(...)               |
+| Old name                                  | New name                             |
+| ----------------------------------------- | ------------------------------------ |
+| fabm_initialize(model, ...)               | model%initialize(...)                |
+| fabm_set_domain(model, ...)               | model%set_domain(...)                |
+| fabm_check_ready(model, ...)              | model%start(...)                     |
+| fabm_initialize_state(model, ...)         | model%initialize_interior_state(...) |
+| fabm_initialize_surface_state(model, ...) | model%initialize_surface_state(...)  |
+| fabm_initialize_bottom_state(model, ...)  | model%initialize_bottom_state(...)   |
 
