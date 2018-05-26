@@ -6,13 +6,16 @@ This is the first update in preparation for the 1.0 release of FABM. It includes
 
 ## Renamed public methods and types
 
-To ensure that `use fabm` does not import names that might already exist in the host namespace, all public FABM types are prefixed with `type_fabm_`, just like public methods are prefixed with `fabm_`.
+To ensure that `use fabm` does not import names that might already exist in the host namespace, all public FABM types are prefixed with `type_fabm_`, just like public methods are prefixed with `fabm_`. Additional name changes are implemented for consistency (`type_bulk_variable_id`) and simplicity (`type_external_variable`, `type_horizontal_state_variable_info`).
 
-|---|---|
-| old name | new name |
-|---|---|
-| type_model | type_fabm_model |
-|---|---|
+| Old name                            | New name                            |
+| ----------------------------------- | ----------------------------------- |
+| type_model                          | type_fabm_model                     |
+| type_external_variable              | type_fabm_variable                  |
+| type_horizontal_state_variable_info | type_fabm_horizontal_state_variable |
+| type_bulk_variable_id               | type_fabm_interior_variable_id      |
+| type_horizontal_variable_id         | type_fabm_horizontal_variable_id    |
+| type_scalar_variable_id             | type_fabm_scalar_variable_id        |
 
 ## Access API methods through the model object
 
