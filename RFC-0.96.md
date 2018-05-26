@@ -20,7 +20,7 @@ To ensure that `use fabm` does not import names that might already exist in the 
 
 ## Model creation
 
-To improve the performance of object-oriented access to a FABM model, it needs to be declared as class pointer:
+To improve the performance of object-oriented access to a FABM model, it needs to be declared as class pointer, for instance:
 
 `class (type_fabm_model), pointer :: model`
 
@@ -34,6 +34,5 @@ to
 
 ## Access API methods through the model object
 
-As soon as the model object is created (by calling `fabm_create_model_from_yaml_file`), access to FABM APIs should happen by calling methods associated with the model object. Typically, this means that calls such as `call fabm_set_domain(model, ...)` need to be replaced by `call model%set_domain(model, ...)`. To do this efficiently, it is best to declare the model object with `class` rather than `type`, for instance
+As soon as the model object is created (by calling `fabm_create_model_from_yaml_file`), access to FABM APIs should happen by calling methods associated with the model object. Typically, this means that calls such as `call fabm_set_domain(model, ...)` need to be replaced by `call model%set_domain(model, ...)`.
 
-   class (type_fabm_model), pointer, public :: model
