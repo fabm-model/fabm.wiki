@@ -25,6 +25,10 @@ Developer guide
 2. [Using FABM from a physical model](Using-FABM-from-a-physical-model)
 3. [List of standard variables](List-of-standard-variables)
 
+Updates
+
+   * [Request For Comments: FABM API 0.99](RFC-0.99)
+
 [Support](Support)  
 [How to cite](How-to-cite)  
 [Licensing and copyright](Licensing-and-copyright)  
