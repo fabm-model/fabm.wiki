@@ -34,5 +34,10 @@ to
 
 ## Access API methods through the model object
 
-As soon as the model object is created (by calling `fabm_create_model_from_yaml_file`), access to FABM APIs should happen by calling methods associated with the model object. Typically, this means that calls such as `call fabm_set_domain(model, ...)` need to be replaced by `call model%set_domain(model, ...)`.
+As soon as the model object is created (by calling `fabm_create_model`), access to FABM APIs should happen by calling methods associated with the model object. Typically, this means that calls such as `call fabm_set_domain(model, ...)` need to be replaced by `call model%set_domain(model, ...)`.
+
+| Old name                            | New name                            |
+| ----------------------------------- | ----------------------------------- |
+| fabm_initialize(model, ...)         | model%initialize(...)               |
+| fabm_set_domain(model, ...)         | model%set_domain(...)               |
 
