@@ -9,9 +9,9 @@ This is the first update in preparation for the 1.0 release of FABM. It includes
 To ensure that `use fabm` does not import names that might already exist in the host namespace, all public FABM types are prefixed with `type_fabm_`, just like public methods are prefixed with `fabm_`.
 
 |---|---|
-|old name|new name|
+| old name | new name |
 |---|---|
-|type_model|type_fabm_model|
+| type_model | type_fabm_model |
 |---|---|
 
 ## Access API methods through the model object
