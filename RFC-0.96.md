@@ -16,6 +16,21 @@ To ensure that `use fabm` does not import names that might already exist in the 
 | type_bulk_variable_id               | type_fabm_interior_variable_id      |
 | type_horizontal_variable_id         | type_fabm_horizontal_variable_id    |
 | type_scalar_variable_id             | type_fabm_scalar_variable_id        |
+| type_scalar_variable_id             | type_fabm_scalar_variable_id        |
+
+## Model creation
+
+To improve the performance of object-oriented access to a FABM model, it needs to be declared as class pointer:
+
+`class (type_fabm_model), pointer, public :: model`
+
+At the same time, the name and syntax of the model creation function is changed from
+
+`call fabm_create_model_from_yaml_file(model, path, do_not_initialize, parameters, unit)`
+
+to
+
+`model => fabm_create_model(path, do_not_initialize, parameters, unit)`
 
 ## Access API methods through the model object
 
