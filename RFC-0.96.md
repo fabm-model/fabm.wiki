@@ -1,0 +1,15 @@
+[this RFC is under development and subject to change]
+
+# Request For Comments: FABM API 0.96
+
+This is the first update in preparation for the 1.0 release of FABM. It includes changes to FABM's host API, that is, the set of interfaces that link FABM and its hosts (hydrodynamic models);these changes are designed to simplify the API, eliminate inconsistencies, and at the same time make the API more powerful. **The FABM couplers developed for most hydrodynamic models will require small changes to become compatible with FABM 0.96.** As the 0.96 update does not change FABM's biogeochemical API, biogeochemical models included in/linked to FABM will not require any change.
+
+## All public methods and types include `fabm`
+
+To ensure that `use fabm` does not import names that might already exist in the host namespace, all public FABM types are prefixed with `type_fabm_`, just like public methods are prefixed with `fabm_`.
+
+## Access API methods through the model object
+
+As soon as the model object is created (by calling `fabm_create_model_from_yaml_file`), access to FABM APIs should happen by calling methods associated with the model object. Typically, this means that calls such as `call fabm_set_domain(model, ...)` need to be replaced by `call model%set_domain(model, ...)`. To do this efficiently, it is best to declare the model object with `class` rather than `type`, for instance
+
+   class (type_fabm_model), pointer, public :: model
