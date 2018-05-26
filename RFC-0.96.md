@@ -22,7 +22,7 @@ To ensure that `use fabm` does not import names that might already exist in the 
 
 To improve the performance of object-oriented access to a FABM model, it needs to be declared as class pointer:
 
-`class (type_fabm_model), pointer, public :: model`
+`class (type_fabm_model), pointer :: model`
 
 At the same time, the name and syntax of the model creation function is changed from
 
