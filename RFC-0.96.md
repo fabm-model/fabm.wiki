@@ -44,4 +44,19 @@ As soon as the model object is created (by calling `fabm_create_model`), access 
 | fabm_initialize_state(model, ...)         | model%initialize_interior_state(...) |
 | fabm_initialize_surface_state(model, ...) | model%initialize_surface_state(...)  |
 | fabm_initialize_bottom_state(model, ...)  | model%initialize_bottom_state(...)   |
+| fabm_do(model, ...)                       | model%get_interior_sources(...)      |
+| fabm_do_surface(model, ...)               | model%get_surface_sources(...)       |
+| fabm_do_bottom(model, ...)                | model%get_bottom_sources(...)        |
+| fabm_get_vertical_movement(model, ...)    | model%get_vertical_movement(...)     |
+| fabm_check_state(model, ...)              | model%check_interior_state(...)      |
+| fabm_check_surface_state(model, ...)      | model%check_surface_state(...)       |
+| fabm_check_bottom_state(model, ...)       | model%check_bottom_state(...)        |
+| fabm_get_conserved_quantities(model, ...) | model%get_interior_conserved_quantities(...) |
+| fabm_get_horizontal_conserved_quantities(model, ...) | model%get_horizontal_conserved_quantities(...) |
 
+The following are removed altogether:
+
+fabm_get_light_extinction
+fabm_get_albedo
+fabm_get_drag
+fabm_get_light
