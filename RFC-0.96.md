@@ -4,9 +4,15 @@
 
 This is the first update in preparation for the 1.0 release of FABM. It includes changes to FABM's host API, that is, the set of interfaces that link FABM and its hosts (hydrodynamic models);these changes are designed to simplify the API, eliminate inconsistencies, and at the same time make the API more powerful. **The FABM couplers developed for most hydrodynamic models will require small changes to become compatible with FABM 0.96.** As the 0.96 update does not change FABM's biogeochemical API, biogeochemical models included in/linked to FABM will not require any change.
 
-## All public methods and types include `fabm`
+## Renamed public methods and types
 
 To ensure that `use fabm` does not import names that might already exist in the host namespace, all public FABM types are prefixed with `type_fabm_`, just like public methods are prefixed with `fabm_`.
+
+|---|---|
+|old name|new name|
+|---|---|
+|type_model|type_fabm_model|
+|---|---|
 
 ## Access API methods through the model object
 
