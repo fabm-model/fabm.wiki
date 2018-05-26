@@ -16,7 +16,6 @@ To ensure that `use fabm` does not import names that might already exist in the 
 | type_bulk_variable_id               | type_fabm_interior_variable_id      |
 | type_horizontal_variable_id         | type_fabm_horizontal_variable_id    |
 | type_scalar_variable_id             | type_fabm_scalar_variable_id        |
-| type_scalar_variable_id             | type_fabm_scalar_variable_id        |
 
 ## Model creation
 
