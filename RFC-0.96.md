@@ -25,11 +25,11 @@ To improve the performance of object-oriented access to a FABM model, it needs t
 
 At the same time, the name and syntax of the model creation function is changed from
 
-`call fabm_create_model_from_yaml_file(model, path, do_not_initialize, parameters, unit)`
+`call fabm_create_model_from_yaml_file(model, ...)`
 
 to
 
-`model => fabm_create_model(path, do_not_initialize, parameters, unit)`
+`model => fabm_create_model(...)`
 
 ## Access API methods through the model object
 
