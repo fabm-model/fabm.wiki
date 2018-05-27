@@ -1,4 +1,4 @@
-[this RFC is under development and subject to change]
+[this RFC is under development and subject to change; please do not comment on it until announced on fabm-devel]
 
 # Request For Comments: FABM API 0.96
 
