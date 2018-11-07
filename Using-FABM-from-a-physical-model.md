@@ -51,7 +51,7 @@ call model%set_bottom_index(nz)
 
 ! Send pointers to state variable data to FABM
 do ivar=1,size(model%state_variables)
-   call fabm_link_interior_state_data(model,ivar,interior_state(:,ivar))
+   call model%link_interior_state_data(ivar,interior_state(:,ivar))
 end do
 
 ! Transfer pointer to environmental data
@@ -136,7 +136,7 @@ call model%set_bottom_index(nz)
 
 ! Send pointers to state variable data to FABM
 do ivar=1,size(model%state_variables)
-   call fabm_link_interior_state_data(model,ivar,interior_state(:,:,:,ivar))
+   call model%link_interior_state_data(ivar,interior_state(:,:,:,ivar))
 end do
 
 ! Transfer pointer to environmental data
