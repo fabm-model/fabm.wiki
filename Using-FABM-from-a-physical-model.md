@@ -49,12 +49,12 @@ call model%set_bottom_index(nz)
 ! Below, we assume all state variable values are combined in an array interior_state with
 ! shape nz,size(model%state_variables).
 
-! Send pointers to state variable data to FABM
+! Point FABM to your state variable data
 do ivar = 1, size(model%state_variables)
    call model%link_interior_state_data(ivar, interior_state(:,ivar))
 end do
 
-! Transfer pointer to environmental data
+! Point FABM to environmental data, here shown for temperature
 ! Array temp(1:nz) is assumed to be allocated.
 ! Do this for all variables on FABM's standard variable list that the model can provide.
 ! For this list, visit http://fabm.net/standard_variables
@@ -135,12 +135,12 @@ call model%set_bottom_index(nz)
 ! Below, we assume all state variable values are combined in an array interior_state with
 ! shape nx, ny, nz, size(model%state_variables).
 
-! Send pointers to state variable data to FABM
+! Point FABM to your state variable data
 do ivar=1, size(model%state_variables)
    call model%link_interior_state_data(ivar, interior_state(:,:,:,ivar))
 end do
 
-! Transfer pointer to environmental data
+! Point FABM to environmental data, here shown for temperature
 ! Array temp with extents nx,ny,nz is assumed to be allocated.
 ! Do this for all variables on FABM's standard variable list that the model can provide.
 ! For this list, visit http://fabm.net/standard_variables
