@@ -327,6 +327,8 @@ else
 end if
 ```
 
+If horizontal or scalar variables have fewer dimensions than interior variables, you will need to allocate node%data for those with one or more dimensions having length 1, and slice out those additional dimensions when providing `node%data` to `link_horizonal_data` and `link_scalar`.
+
 ## Who does what? Requirements on the physical host model
 
 The physical host is responsible for maintaining (declaring and allocating) spatially explicit arrays for all state variables exported by FABM, and all external variables required by FABM. In the case of state variables, the host must also handle advection and diffusion (if modelled), as well as temporal integration. 
