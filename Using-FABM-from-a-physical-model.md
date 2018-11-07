@@ -50,15 +50,15 @@ call model%set_bottom_index(nz)
 ! shape nz,size(model%state_variables).
 
 ! Send pointers to state variable data to FABM
-do ivar=1,size(model%state_variables)
-   call model%link_interior_state_data(ivar,interior_state(:,ivar))
+do ivar=1, size(model%state_variables)
+   call model%link_interior_state_data(ivar, interior_state(:,ivar))
 end do
 
 ! Transfer pointer to environmental data
-! Array temp(1:nz) is assumed to be declared and accessible.
+! Array temp(1:nz) is assumed to be allocated.
 ! Do this for all variables on FABM's standard variable list that the model can provide.
 ! For this list, visit http://fabm.net/standard_variables
-call model%link_interior_data(standard_variables%temperature,temp)
+call model%link_interior_data(standard_variables%temperature, temp)
 
 ! Check whether FABM has all dependencies fulfilled
 ! (i.e., whether all required calls for fabm_link_*_data have been made)
@@ -66,19 +66,19 @@ call fabm_check_ready(model)
 
 ! Initialize the tracers
 ! This sets the values of arrays sent to fabm_link_interior_state_data, in this case interior_state.
-call fabm_initialize_state(model,1,nz)
+call fabm_initialize_state(model, 1, nz)
 
 ! At this point, initialization is complete.
 ! Routines below would typically be called every time step.
 
 ! Retrieve tracer source terms (tracer units s-1).
-! Array dy(1:nz,1:size(model%state_variables)) is assumed to be declared.
+! Array dy(1:nz,1:size(model%state_variables)) is assumed to be allocated.
 dy = 0
-call fabm_do(model,1,nz,dy)
+call fabm_do(model, 1, nz, dy)
 
 ! Retrieve vertical velocities (sinking, floating, active movement) in m s-1.
-! Array w(1:nz,1:size(model%state_variables)) is assumed to be declared.
-call fabm_get_vertical_movement(model,1,nz,w)
+! Array w(1:nz, 1:size(model%state_variables)) is assumed to be allocated.
+call fabm_get_vertical_movement(model, 1, nz, w)
 
 ! Here you would time-integrate the advection-diffusion-reaction equations
 ! of all tracers, combining the transport terms with the biogeochemical source
@@ -122,7 +122,7 @@ type (type_model) :: model
 call fabm_create_model_from_yaml_file(model)
 
 ! Provide extents of the spatial domain.
-call fabm_set_domain(model,nx,ny,nz)
+call fabm_set_domain(model, nx, ny, nz)
 
 ! Specify vertical index of surface and bottom
 call model%set_surface_index(1)
@@ -132,18 +132,18 @@ call model%set_bottom_index(nz)
 ! allocated to hold the values of all size(model%state_variables) state variables.
 ! Where this memory resides and how it is laid out is typically host-specific.
 ! Below, we assume all state variable values are combined in an array interior_state with
-! shape nx,ny,nz,size(model%state_variables).
+! shape nx, ny, nz, size(model%state_variables).
 
 ! Send pointers to state variable data to FABM
-do ivar=1,size(model%state_variables)
-   call model%link_interior_state_data(ivar,interior_state(:,:,:,ivar))
+do ivar=1, size(model%state_variables)
+   call model%link_interior_state_data(ivar, interior_state(:,:,:,ivar))
 end do
 
 ! Transfer pointer to environmental data
-! Array temp with extents nx,ny,nz is assumed to be declared and accessible.
+! Array temp with extents nx,ny,nz is assumed to be allocated.
 ! Do this for all variables on FABM's standard variable list that the model can provide.
 ! For this list, visit http://fabm.net/standard_variables
-call model%link_interior_data(standard_variables%temperature,temp)
+call model%link_interior_data(standard_variables%temperature, temp)
 
 ! Check whether FABM has all dependencies fulfilled
 ! (i.e., whether all required calls for fabm_link_*_data have been made)
@@ -151,9 +151,9 @@ call fabm_check_ready(model)
 
 ! Initialize the tracers
 ! This sets the values of arrays sent to fabm_link_interior_state_data, in this case interior_state.
-do k=1,nz
-   do j=1,ny
-      call fabm_initialize_state(model,1,nx,j,k)
+do k = 1, nz
+   do j = 1, ny
+      call fabm_initialize_state(model, 1, nx, j, k)
    end do
 end do
 
@@ -163,13 +163,13 @@ end do
 ! You would typically surround this logic with loops over all j and k.
 
 ! Retrieve tracer source terms (tracer units s-1).
-! Array dy(1:nx,1:size(model%state_variables)) is assumed to be declared.
+! Array dy(1:nx, 1:size(model%state_variables)) is assumed to be allocated.
 dy = 0
-call fabm_do(model,1,nx,j,k,dy)
+call fabm_do(model, 1, nx, j, k, dy)
 
 ! Retrieve vertical velocities (sinking, floating, active movement) in m s-1.
-! Array w(1:nx,1:size(model%state_variables)) is assumed to be declared.
-call fabm_get_vertical_movement(model,1,nx,j,k,w)
+! Array w(1:nx,1:size(model%state_variables)) is assumed to be allocated.
+call fabm_get_vertical_movement(model, 1, nx, j, k, w)
 
 ! Here you would time-integrate the advection-diffusion-reaction equations
 ! of all tracers, combining the transport terms with the biogeochemical source
