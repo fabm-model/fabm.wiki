@@ -23,7 +23,7 @@ make install
 
 This will build the FABM library and place it at `~/local/fabm/<HOSTNAME>/lib`. The corresponding include and module files are placed in `~/local/fabm/<HOSTNAME>/include`.
 
-The following code demonstrates how to initialize and use FABM in the case whether you only have tracers in the interior domain (no surface- or bottom attached state variables), and you are not interested in resolving surface or bottom fluxes. For more advanced applications, please resort to the detailed documentation below.
+The following code demonstrates how to initialize and use FABM in the case where you only have tracers in the interior domain (no surface- or bottom attached state variables), and you are not interested in resolving surface or bottom fluxes. For more advanced applications, please resort to the detailed documentation below.
 
 ```fortran
 use fabm
