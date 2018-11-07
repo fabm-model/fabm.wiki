@@ -136,7 +136,7 @@ call model%set_bottom_index(nz)
 ! shape nx, ny, nz, size(model%state_variables).
 
 ! Point FABM to your state variable data
-do ivar=1, size(model%state_variables)
+do ivar = 1, size(model%state_variables)
    call model%link_interior_state_data(ivar, interior_state(:,:,:,ivar))
 end do
 
