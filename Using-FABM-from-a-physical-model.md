@@ -255,7 +255,7 @@ else
       scalar_id = model%get_scalar_variable_id(name)
       if (fabm_is_variable_used(scalar_id)) then
          ! Ensure you have a real to hold the value for this additional scalar forcing variable
-         call model%link_horizontal_data(horizontal_id, horizontal_data)
+         call model%link_scalar(scalar_id, horizontal_data)
       else
          stop 'variable not found'
       end if
@@ -264,7 +264,7 @@ end if
 ```
 
 Typically, you will want to allow the user to provide any number of such additional forcing variables.
-That typically means it is easiest to create a linked list of such variables. A single element of this
+That means it is easiest to create a linked list of such variables. A single element of this
 list could be defined by a type such as:
 
 ```fortran
@@ -277,7 +277,7 @@ type type_node
 end type
 ```
 
-For the `data` member above, the number of dimensions should match that of an interior variable. When used for horizontal or scalar variables, it should be allocated with one or more of its dimensions having length 1.
+For the `data` member above, the number of dimensions should match that of an interior variable. When used for horizontal or scalar variables, it should then be allocated with one or more of its dimensions having length 1.
 
 At this point, the list could be started by declaring its head node as follows:
 
@@ -292,6 +292,39 @@ type (type_node), pointer :: node
 allocate(node)
 node%next => first_node
 first_node => node
+```
+
+Here is the above example with use of a linked list:
+
+```fortran
+! Loop over additional named forcing fields that the user provides
+! Below, the current variable is identified by `name`
+
+type (type_node), pointer :: node
+
+allocate(node)
+node%next => first_node
+first_node => node
+
+node%interior_id = model%get_bulk_variable_id(name)
+if (fabm_is_variable_used(node%interior_id)) then
+   ! Allocate node%data to hold the data for this additional interior forcing variable
+   call model%link_interior_data(node%horizontal_id, node%data)
+else
+   node%horizontal_id = model%get_horizontal_variable_id(name)
+   if (fabm_is_variable_used(node%horizontal_id)) then
+      ! Allocate node%data to hold the data for this additional horizontal forcing variable
+      call model%link_horizontal_data(node%horizontal_id, node%data)
+   else
+      node%scalar_id = model%get_scalar_variable_id(name)
+      if (fabm_is_variable_used(node%scalar_id)) then
+         ! Allocate node%data to hold the data for  single real (this additional scalar forcing variable)
+         call model%link_scalar(node%scalar_id, node%data)
+      else
+         stop 'variable not found'
+      end if
+   end if
+end if
 ```
 
 ## Who does what? Requirements on the physical host model
