@@ -245,7 +245,7 @@ type (type_scalar_variable_id)     :: scalar_id
 interior_id = model%get_bulk_variable_id(name)
 if (fabm_is_variable_used(interior_id)) then
    ! Allocate an array to hold the data for this additional interior forcing variable
-   call model%link_interior_data(horizontal_id, data)
+   call model%link_interior_data(interior_id, data)
 else
    horizontal_id = model%get_horizontal_variable_id(name)
    if (fabm_is_variable_used(horizontal_id)) then
@@ -309,7 +309,7 @@ first_node => node
 node%interior_id = model%get_bulk_variable_id(name)
 if (fabm_is_variable_used(node%interior_id)) then
    ! Allocate node%data to hold the data for this additional interior forcing variable
-   call model%link_interior_data(node%horizontal_id, node%data)
+   call model%link_interior_data(node%interior_id, node%data)
 else
    node%horizontal_id = model%get_horizontal_variable_id(name)
    if (fabm_is_variable_used(node%horizontal_id)) then
