@@ -255,7 +255,7 @@ else
       scalar_id = model%get_scalar_variable_id(name)
       if (fabm_is_variable_used(scalar_id)) then
          ! Ensure you have a real to hold the value for this additional scalar forcing variable
-         call model%link_scalar(scalar_id, horizontal_data)
+         call model%link_scalar(scalar_id, value)
       else
          stop 'variable not found'
       end if
@@ -277,7 +277,7 @@ type type_node
 end type
 ```
 
-For the `data` member above, the number of dimensions should match that of an interior variable. When used for horizontal or scalar variables, it should then be allocated with one or more of its dimensions having length 1.
+For the `data` member above, the number of dimensions should match that of an interior variable. When used for horizontal or scalar variables, it would then typically be allocated with one or more of its dimensions having length 1. You could add additional members to this type to hold host-specific information on how to access and/or update the externally provided field. Such members could for instance include NetCDF file or variable identifiers, or units of open Fortran files.
 
 At this point, the list could be started by declaring its head node as follows:
 
@@ -285,7 +285,7 @@ At this point, the list could be started by declaring its head node as follows:
 type (type_node), pointer :: first_node => null()
 ```
 
-While looping over additional forcing variables, You could create new nodes and prepend them to that list with
+While looping over additional forcing variables, you could create new nodes and prepend them to that list with
 
 ```fortran
 type (type_node), pointer :: node
