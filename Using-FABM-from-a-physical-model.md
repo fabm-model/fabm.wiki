@@ -37,7 +37,7 @@ type (type_model) :: model
 call fabm_create_model_from_yaml_file(model)
 
 ! Provide extents of the spatial domain (number of layers nz for a 1D column)
-call fabm_set_domain(model,nz)
+call fabm_set_domain(model, nz)
 
 ! Specify vertical index of surface and bottom
 call model%set_surface_index(1)
@@ -50,7 +50,7 @@ call model%set_bottom_index(nz)
 ! shape nz,size(model%state_variables).
 
 ! Send pointers to state variable data to FABM
-do ivar=1, size(model%state_variables)
+do ivar = 1, size(model%state_variables)
    call model%link_interior_state_data(ivar, interior_state(:,ivar))
 end do
 
