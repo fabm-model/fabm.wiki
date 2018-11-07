@@ -65,7 +65,8 @@ call model%link_interior_data(standard_variables%temperature, temp)
 call fabm_check_ready(model)
 
 ! Initialize the tracers
-! This sets the values of arrays sent to fabm_link_interior_state_data, in this case interior_state.
+! This sets the values of arrays sent to model%link_interior_state_data,
+! in this case those contained in interior_state.
 call fabm_initialize_state(model, 1, nz)
 
 ! At this point, initialization is complete.
@@ -150,7 +151,8 @@ call model%link_interior_data(standard_variables%temperature, temp)
 call fabm_check_ready(model)
 
 ! Initialize the tracers
-! This sets the values of arrays sent to fabm_link_interior_state_data, in this case interior_state.
+! This sets the values of arrays sent to model%link_interior_state_data,
+! in this case those in interior_state.
 do k = 1, nz
    do j = 1, ny
       call fabm_initialize_state(model, 1, nx, j, k)
