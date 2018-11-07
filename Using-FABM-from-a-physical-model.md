@@ -515,7 +515,7 @@ should provide it to FABM by calling
 call model%link_scalar(standard_variables%number_of_days_since_start_of_the_year,yearday)
 ```
 
-Subroutines `link_interior_data`, `link_horizontal_data` and `link_scalar` may be called at any time during program execution, and that they may be called repeatedly with the same variable identifier. Thus, it is possible to redirect FABM to another in-memory array slice during simulation. If this is desired, however, it is for performance reasons strongly recommended that you first obtain a runtime variable identifier, once, at the start of the simulation, by calling `model%get_bulk_variable_id`, `model%get_horizontal_variable_id` or `model%get_scalar_variable_id`. This identifier can subsequently be substituted for the standard variable object in calls to `link_interior_data`, `link_horizontal_data` and `link_scalar`. For instance,
+Subroutines `link_interior_data`, `link_horizontal_data` and `link_scalar` may be called at any time during program execution, and they may be called repeatedly with the same variable identifier. Thus, it is possible to redirect FABM to another in-memory array slice during simulation. If this is desired, however, it is for performance reasons strongly recommended that you first obtain a runtime variable identifier, once, at the start of the simulation, by calling `model%get_bulk_variable_id`, `model%get_horizontal_variable_id` or `model%get_scalar_variable_id`. This identifier can subsequently be substituted for the standard variable object in calls to `link_interior_data`, `link_horizontal_data` and `link_scalar`. For instance,
 
 ```fortran
 type (type_bulk_variable_id) :: id_temp
@@ -565,21 +565,21 @@ allocate(surface_state(nx,ny,   size(model%surface_state_variables))
 
 A 1D model would not include the x and y dimensions, but otherwise could do it the same way. 
 
-After defining and allocating the arrays, they must linked to FABM by calling subroutines `fabm_link_interior_state_data`, `fabm_link_bottom_state_data` and `fabm_link_surface_state_data`, for pelagic, bottom-bound and surface-bound state variables, respectively. Data must be provided individually for each variable. If arrays are defined as in the above example, these could be transferred as follows: 
+After defining and allocating the arrays, they must linked to FABM by calling subroutines `model%link_interior_state_data`, `model%link_bottom_state_data` and `model%link_surface_state_data`, for pelagic, bottom-bound and surface-bound state variables, respectively. Data must be provided individually for each variable. If arrays are defined as in the above example, these could be transferred as follows: 
 
 ```fortran
 do ivar=1,size(model%state_variables)
-   call fabm_link_interior_state_data(model,ivar,state(:,:,:,ivar))
+   call model%link_interior_state_data(ivar,state(:,:,:,ivar))
 end do
 do ivar=1,size(model%bottom_state_variables)
-   call fabm_link_bottom_state_data(model,ivar,bottom_state(:,:,ivar))
+   call model%link_bottom_state_data(ivar,bottom_state(:,:,ivar))
 end do
 do ivar=1,size(model%surface_state_variables)
-   call fabm_link_surface_state_data(model,ivar,surface_state(:,:,ivar))
+   call model%link_surface_state_data(ivar,surface_state(:,:,ivar))
 end do
 ```
 
-It is worth noting that `fabm_link_interior_state_data`, `fabm_link_bottom_state_data` and `fabm_link_surface_state_data` may be called at any time during program execution, and that they may be called repeatedly with the same variable index. Thus, it is possible to redirect FABM to another in-memory array slice during simulation, if needed. 
+It is worth noting that `model%link_interior_state_data`, `model%link_bottom_state_data` and `model%link_surface_state_data` may be called at any time during program execution, and that they may be called repeatedly with the same variable index. Thus, it is possible to redirect FABM to another in-memory array slice during simulation, if needed. 
 
 ### Verify that FABM is ready
 
