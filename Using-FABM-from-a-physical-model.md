@@ -503,7 +503,7 @@ This should be provided to FABM as follows:
 call model%link_horizontal_data(standard_variables%wind_speed,wind)
 ```
 
-Finally, variables that are independent of the spatial domain are provided by calling subroutine `model%link_scalar_data`. A model that declares a variable that will hold the day of the year as 
+Finally, variables that are independent of the spatial domain are provided by calling subroutine `model%link_scalar`. A model that declares a variable that will hold the day of the year as 
 
 ```fortran
 real,target :: yearday
