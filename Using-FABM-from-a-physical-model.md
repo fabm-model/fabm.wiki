@@ -61,7 +61,7 @@ end do
 call model%link_interior_data(standard_variables%temperature, temp)
 
 ! Check whether FABM has all dependencies fulfilled
-! (i.e., whether all required calls for fabm_link_*_data have been made)
+! (i.e., whether all required calls to model%link_*_data have been made)
 call fabm_check_ready(model)
 
 ! Initialize the tracers
@@ -147,7 +147,7 @@ end do
 call model%link_interior_data(standard_variables%temperature, temp)
 
 ! Check whether FABM has all dependencies fulfilled
-! (i.e., whether all required calls for fabm_link_*_data have been made)
+! (i.e., whether all required calls to model%link_*_data have been made)
 call fabm_check_ready(model)
 
 ! Initialize the tracers
