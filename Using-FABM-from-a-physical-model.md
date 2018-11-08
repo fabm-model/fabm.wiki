@@ -236,7 +236,7 @@ Biogeochemical models may depend on variables that the physical host model canno
 
 ```fortran
 ! Loop over additional named forcing fields that the user provides
-! Below, the current variable is identified by `name`
+! Below, the current variable is identified by "name"
 
 type (type_bulk_variable_id)       :: interior_id
 type (type_horizontal_variable_id) :: horizontal_id
@@ -277,7 +277,7 @@ type type_node
 end type
 ```
 
-For the `data` member above, the number of dimensions should match that of an interior variable. When used for horizontal or scalar variables, it would then typically be allocated with one or more of its dimensions having length 1. You could add additional members to this type to hold host-specific information on how to access and/or update the externally provided field. Such members could for instance include NetCDF file or variable identifiers, or units of open Fortran files.
+The dimensionality of the `data` member should match that of an interior variable (e.g., `data(:,:,:)` in a 3D model). When used for horizontal or scalar variables, it would then typically be allocated with one or more of its dimensions having length 1. You could add additional members to this type to hold host-specific information on how to access and/or update the externally provided field. Such members could include NetCDF file or variable identifiers, or unit numbers of open Fortran files.
 
 At this point, the list could be started by declaring its head node as follows:
 
@@ -297,9 +297,6 @@ first_node => node
 Here is the above example with use of a linked list:
 
 ```fortran
-! Loop over additional named forcing fields that the user provides
-! Below, the current variable is identified by `name`
-
 type (type_node), pointer :: node
 
 allocate(node)
