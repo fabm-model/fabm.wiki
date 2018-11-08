@@ -277,7 +277,7 @@ type type_node
 end type
 ```
 
-The dimensionality of the `data` member should match that of an interior variable (e.g., `data(:,:,:)` in a 3D model). When used for horizontal or scalar variables, it would then typically be allocated with one or more of its dimensions having length 1. You could add additional members to this type to hold host-specific information on how to access and/or update the externally provided field. Such members could include NetCDF file or variable identifiers, or unit numbers of open Fortran files.
+The dimensionality of the `data` member should match that of an interior variable (e.g., `data(:,:,:)` in a 3D model). When used for horizontal or scalar variables, it would then typically be allocated with one or more of its dimensions having length 1. You could add additional members to this type to hold host-specific information on how to access and/or update the externally provided field. Such members could include NetCDF file or variable identifiers, or unit numbers of open files.
 
 At this point, the list could be started by declaring its head node as follows:
 
