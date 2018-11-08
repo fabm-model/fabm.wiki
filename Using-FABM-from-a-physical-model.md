@@ -324,7 +324,7 @@ else
 end if
 ```
 
-If horizontal or scalar variables have fewer dimensions than interior variables, you will need to allocate node%data for those with one or more dimensions having length 1, and slice out those additional dimensions when providing `node%data` to `link_horizonal_data` and `link_scalar`.
+If horizontal or scalar variables have fewer dimensions than interior variables, you will need to allocate `node%data` for those with one or more dimensions having length 1, and slice out those additional dimensions when providing `node%data` to `link_horizonal_data` and `link_scalar`.
 
 ## Who does what? Requirements on the physical host model
 
