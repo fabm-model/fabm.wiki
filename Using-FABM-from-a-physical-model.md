@@ -230,102 +230,6 @@ When sending data to FABM, the last dimension can be ignored by providing slices
 
 If one or more environmental or biotic variables are not stored in the required manner, it will be upon the coupling layer between FABM and its physical host to create arrays of the required structure for these variables, and make sure that the contained values are current upon each call to FABM. It may be clear that this is feasible for variables that have one or more dimensions fewer than the main grid, such as bottom/surface layers, but it will be (very!) expensive if it is to be done for many variables that exist on the full grid. 
 
-## Providing additional forcing variables
-
-Biogeochemical models may depend on variables that the physical host model cannot provide. In this case, the call to `fabm_check_ready` will fail due to missing dependencies. It is often desirable to provide the user with a mechanism to fulfil these missing dependencies by providing additional forcing files, for instance, text files or NetCDF with the (time and/or space-varying) values of the required variable. Most physical models already include routines for reading such time and/or space-varying fields. FABM therefore does not provide its own routines, but allows you to leverage the host's routines for this purpose. The implementation of this functionality is highly host specific, but an example could look like this:
-
-```fortran
-! Loop over additional named forcing fields that the user provides
-! Below, the current variable is identified by "name"
-
-type (type_bulk_variable_id)       :: interior_id
-type (type_horizontal_variable_id) :: horizontal_id
-type (type_scalar_variable_id)     :: scalar_id
-
-interior_id = model%get_bulk_variable_id(name)
-if (fabm_is_variable_used(interior_id)) then
-   ! Allocate an array to hold the data for this additional interior forcing variable
-   call model%link_interior_data(interior_id, data)
-else
-   horizontal_id = model%get_horizontal_variable_id(name)
-   if (fabm_is_variable_used(horizontal_id)) then
-      ! Allocate an array to hold the data for this additional horizontal forcing variable
-      call model%link_horizontal_data(horizontal_id, horizontal_data)
-   else
-      scalar_id = model%get_scalar_variable_id(name)
-      if (fabm_is_variable_used(scalar_id)) then
-         ! Ensure you have a real to hold the value for this additional scalar forcing variable
-         call model%link_scalar(scalar_id, value)
-      else
-         stop 'variable not found'
-      end if
-   end if
-end if
-```
-
-Typically, you will want to allow the user to provide any number of such additional forcing variables.
-That means it is easiest to create a linked list of such variables. A single element of this
-list could be defined by a type such as:
-
-```fortran
-type type_node
-   type (type_bulk_variable_id)       :: interior_id
-   type (type_horizontal_variable_id) :: horizontal_id
-   type (type_scalar_variable_id)     :: scalar_id
-   real(rk), allocatable :: data(...)
-   type (type_node), pointer :: next => null()
-end type
-```
-
-The dimensionality of the `data` member should match that of an interior variable (e.g., `data(:,:,:)` in a 3D model). When used for horizontal or scalar variables, it would then typically be allocated with one or more of its dimensions having length 1. You could add additional members to this type to hold host-specific information on how to access and/or update the externally provided field. Such members could include NetCDF file or variable identifiers, or unit numbers of open files.
-
-At this point, the list could be started by declaring its head node as follows:
-
-```fortran
-type (type_node), pointer :: first_node => null()
-```
-
-While looping over additional forcing variables, you could create new nodes and prepend them to that list with
-
-```fortran
-type (type_node), pointer :: node
-allocate(node)
-node%next => first_node
-first_node => node
-```
-
-Here is the above example with use of a linked list:
-
-```fortran
-type (type_node), pointer :: node
-
-allocate(node)
-node%next => first_node
-first_node => node
-
-node%interior_id = model%get_bulk_variable_id(name)
-if (fabm_is_variable_used(node%interior_id)) then
-   ! Allocate node%data to hold the data for this additional interior forcing variable
-   call model%link_interior_data(node%interior_id, node%data)
-else
-   node%horizontal_id = model%get_horizontal_variable_id(name)
-   if (fabm_is_variable_used(node%horizontal_id)) then
-      ! Allocate node%data to hold the data for this additional horizontal forcing variable
-      call model%link_horizontal_data(node%horizontal_id, node%data)
-   else
-      node%scalar_id = model%get_scalar_variable_id(name)
-      if (fabm_is_variable_used(node%scalar_id)) then
-         ! Allocate node%data to hold the data for  single real (this additional scalar forcing variable)
-         call model%link_scalar(node%scalar_id, node%data)
-      else
-         stop 'variable not found'
-      end if
-   end if
-end if
-```
-
-If horizontal or scalar variables have fewer dimensions than interior variables, you will need to allocate `node%data` for those with one or more dimensions having length 1, and slice out those additional dimensions when providing `node%data` to `link_horizonal_data` and `link_scalar`.
-
 ## Who does what? Requirements on the physical host model
 
 The physical host is responsible for maintaining (declaring and allocating) spatially explicit arrays for all state variables exported by FABM, and all external variables required by FABM. In the case of state variables, the host must also handle advection and diffusion (if modelled), as well as temporal integration. 
@@ -444,6 +348,102 @@ To provide FABM with the custom logging and error handling routines, make sure t
 ```fortran
 allocate(type_<HOSTNAME>_driver::driver)
 ```
+
+## Providing additional forcing variables
+
+Biogeochemical models may depend on variables that the physical host model cannot provide. In this case, the call to `fabm_check_ready` will fail due to missing dependencies. It is often desirable to provide the user with a mechanism to fulfil these missing dependencies by providing additional forcing files, for instance, text files or NetCDF with the (time and/or space-varying) values of the required variable. Most physical models already include routines for reading such time and/or space-varying fields. FABM therefore does not provide its own routines, but allows you to leverage the host's routines for this purpose. The implementation of this functionality is highly host specific, but an example could look like this:
+
+```fortran
+! Loop over additional named forcing fields that the user provides
+! Below, the current variable is identified by "name"
+
+type (type_bulk_variable_id)       :: interior_id
+type (type_horizontal_variable_id) :: horizontal_id
+type (type_scalar_variable_id)     :: scalar_id
+
+interior_id = model%get_bulk_variable_id(name)
+if (fabm_is_variable_used(interior_id)) then
+   ! Allocate an array to hold the data for this additional interior forcing variable
+   call model%link_interior_data(interior_id, data)
+else
+   horizontal_id = model%get_horizontal_variable_id(name)
+   if (fabm_is_variable_used(horizontal_id)) then
+      ! Allocate an array to hold the data for this additional horizontal forcing variable
+      call model%link_horizontal_data(horizontal_id, horizontal_data)
+   else
+      scalar_id = model%get_scalar_variable_id(name)
+      if (fabm_is_variable_used(scalar_id)) then
+         ! Ensure you have a real to hold the value for this additional scalar forcing variable
+         call model%link_scalar(scalar_id, value)
+      else
+         stop 'variable not found'
+      end if
+   end if
+end if
+```
+
+Typically, you will want to allow the user to provide any number of such additional forcing variables.
+That means it is easiest to create a linked list of such variables. A single element of this
+list could be defined by a type such as:
+
+```fortran
+type type_node
+   type (type_bulk_variable_id)       :: interior_id
+   type (type_horizontal_variable_id) :: horizontal_id
+   type (type_scalar_variable_id)     :: scalar_id
+   real(rk), allocatable :: data(...)
+   type (type_node), pointer :: next => null()
+end type
+```
+
+The dimensionality of the `data` member should match that of an interior variable (e.g., `data(:,:,:)` in a 3D model). When used for horizontal or scalar variables, it would then typically be allocated with one or more of its dimensions having length 1. You could add additional members to this type to hold host-specific information on how to access and/or update the externally provided field. Such members could include NetCDF file or variable identifiers, or unit numbers of open files.
+
+At this point, the list could be started by declaring its head node as follows:
+
+```fortran
+type (type_node), pointer :: first_node => null()
+```
+
+While looping over additional forcing variables, you could create new nodes and prepend them to that list with
+
+```fortran
+type (type_node), pointer :: node
+allocate(node)
+node%next => first_node
+first_node => node
+```
+
+Here is the above example with use of a linked list:
+
+```fortran
+type (type_node), pointer :: node
+
+allocate(node)
+node%next => first_node
+first_node => node
+
+node%interior_id = model%get_bulk_variable_id(name)
+if (fabm_is_variable_used(node%interior_id)) then
+   ! Allocate node%data to hold the data for this additional interior forcing variable
+   call model%link_interior_data(node%interior_id, node%data)
+else
+   node%horizontal_id = model%get_horizontal_variable_id(name)
+   if (fabm_is_variable_used(node%horizontal_id)) then
+      ! Allocate node%data to hold the data for this additional horizontal forcing variable
+      call model%link_horizontal_data(node%horizontal_id, node%data)
+   else
+      node%scalar_id = model%get_scalar_variable_id(name)
+      if (fabm_is_variable_used(node%scalar_id)) then
+         ! Allocate node%data to hold the data for  single real (this additional scalar forcing variable)
+         call model%link_scalar(node%scalar_id, node%data)
+      else
+         stop 'variable not found'
+      end if
+   end if
+end if
+```
+
+If horizontal or scalar variables have fewer dimensions than interior variables, you will need to allocate `node%data` for those with one or more dimensions having length 1, and slice out those additional dimensions when providing `node%data` to `link_horizonal_data` and `link_scalar`.
 
 ## Integrating FABM in the build process of the host model
 
