@@ -15,7 +15,9 @@ cmake <FABMDIR>/src/drivers/python
 make install
 ```
 
-CMake will try to locate your default Python interpreter to determine where to install the pyfabm package. This should be a directory that Python searches for packages (default: the [per user site-packages directory](https://www.python.org/dev/peps/pep-0370/)). If CMake does not select the correct Python interpreter, you will need to set the `PYTHON_EXECUTABLE` variable to the full path of your Python interpreter. To do so when using cmake on the command line, add `-DPYTHON_EXECUTABLE=<PYTHONPATH>`; when using cmake-gui or ccmake, edit this variable in the user interface, then configure and generate.
+The above `make install` creates the pyfabm package within the build directory, packs in in [wheel format]<https://www.python.org/dev/peps/pep-0427/>, and then calls pip to install it (default install location: the [per user site-packages directory](https://www.python.org/dev/peps/pep-0370/)). To skip the last step, use `make all` instead. If desired, you can then still import pyfabm from a Python script if you add the build directory to your Python path (`sys.path.insert(0, '<BUILDDIR>')`.
+
+CMake will try to locate your default Python interpreter to create the pyfabm wheel and call pip. If CMake does not select the correct Python interpreter, you will need to set the `PYTHON_EXECUTABLE` variable to the full path of your Python interpreter. To do so when using cmake on the command line, add `-DPYTHON_EXECUTABLE=<PYTHONPATH>`; when using cmake-gui or ccmake, edit this variable in the user interface, then configure and generate.
 
 After the pyfabm package has been built and installed, you can access it from python by typing `import pyfabm`. Please try this before continuing.
 
