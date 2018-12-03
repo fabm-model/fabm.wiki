@@ -10,7 +10,7 @@ You will need:
 * [pip](https://pip.pypa.io) (installed by default with Python 2 >=2.7.9 or Python 3 >= 3.4)
 * [wheel](https://pypi.org/project/wheel/)
 
-On Linux-like systems, building is typically achieved by creating a new directory for building the code, executing cmake with the path to the FABM-Python source code, and then running "make install". For instance:
+On Linux-like systems, pyfabm is built and installed by creating a new directory for building the code, executing cmake with the path to the FABM-Python source code, and then running "make install". For instance:
 
 ```bash
 mkdir -p ~/build/python-fabm
