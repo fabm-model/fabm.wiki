@@ -5,7 +5,7 @@ FABM comes with a "pyfabm" package for [the Python programming language](http://
 First, obtain the FABM code from GitHub. You can either [download the latest official release of the source code as a zip or tar.gz file](../releases), or [check out the current developer's version of the code from its git repository](..) (recommended!)
 
 You will need:
-* [CMake](http://www.cmake.org), version 2.8.12 or later
+* [CMake](http://www.cmake.org), version 2.8.11 or later
 * Python 2.7 or Python 3.4 or later
 * [pip](https://pip.pypa.io) (installed by default with Python 2 >= 2.7.9 or Python 3 >= 3.4)
 * [wheel](https://pypi.org/project/wheel/) (install with `pip install wheel`)
@@ -19,7 +19,7 @@ cmake <FABMDIR>/src/drivers/python
 make install
 ```
 
-The above `make install` creates the pyfabm package within the build directory, packs it in [wheel format](https://www.python.org/dev/peps/pep-0427/), and then calls pip to install it (default install location: the [per user site-packages directory](https://www.python.org/dev/peps/pep-0370/)). To skip the last step, use `make all` instead of `make install`. You can then still import pyfabm if you first add the build directory to your Python path (`sys.path.insert(0, '<BUILDDIR>')`.
+The above `make install` creates the pyfabm package within the build directory, packs it in [wheel format](https://www.python.org/dev/peps/pep-0427/), and then calls pip to install it (default install location: the [per user site-packages directory](https://www.python.org/dev/peps/pep-0370/)). To skip the installation step, use `make all` instead of `make install`. You can then still import pyfabm if you first add the build directory to your Python path (`sys.path.insert(0, '<BUILDDIR>')`.
 
 CMake will try to locate your default Python interpreter to create the pyfabm wheel and call pip. If CMake does not select the correct Python interpreter, you will need to set the `PYTHON_EXECUTABLE` variable to the full path of your Python interpreter. To do so when using cmake on the command line, add `-DPYTHON_EXECUTABLE=<PYTHONPATH>`; when using cmake-gui or ccmake, edit this variable in the user interface, then configure and generate.
 
