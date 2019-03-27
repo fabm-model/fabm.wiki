@@ -40,6 +40,8 @@ Each of the utilities can be run on the command line with `-h` as argument; this
 
 Should you wan to use these scripts as example of how to use pyfabm: they can be found at `<FABMDIR>/src/drivers/python/pyfabm/util`. 
 
+# Examples
+
 ## Enumerating variables
 
 ```python
