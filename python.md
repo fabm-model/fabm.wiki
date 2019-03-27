@@ -34,6 +34,8 @@ pyfabm comes with a number of utilities:
 * **fabm_evaluate.py** evaluates a FABM configuration (fabm.yaml) for a particular set of inputs (state variables, environmental dependencies). The values of these inputs can be provided in a YAML file with key: value pairs, a NetCDF file or on the command line with `-v`/`--values`. This script can be used to diagnose model behaviour under circumstances that are known to cause problems, e.g., they crash 3D simulations.
 * **fabm_stress_test.py** takes a FABM configuration (fabm.yaml) and verifies that the resulting biogeochemical model returns valid derivatives under a wide variety of inputs (state variables, environmental dependencies). Different tests can be run, using either random values or extremes for inputs, and running randomized or exhaustive tests.
 
+When you call `pip install` with `--user`, all above utilities will be installed in [the user-specific binary directory associated with your Python installation](https://packaging.python.org/tutorials/installing-packages/#id21). This directory may be already in your PATH: try running `fabm_complete_yaml.py` (Linux, Mac) or `fabm_complete_yaml` (Windows) on the command line. If this fails, you will need to [add the binary directory to your path](https://packaging.python.org/tutorials/installing-packages/#id21). Typically, it is `~/.local/bin` on Linux and Mac, and `%APPDATA%\Python\<PYTHON_VERSION>\Scripts` on Windows.
+
 Each of these scripts can be run on the command line with `-h` as argument; this will list information about the script and its command line arguments.
 
 Should you wan to use these scripts as example of how to use pyfabm: they can be found at `<FABMDIR>/src/drivers/python/pyfabm/util`. 
