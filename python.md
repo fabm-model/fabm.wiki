@@ -25,9 +25,18 @@ CMake will try to locate your default Python interpreter to create the pyfabm wh
 
 After the pyfabm package has been built and installed, you can access it from python by typing `import pyfabm`. Please try this before continuing.
 
-# Examples
+# Included utilities
 
-FABM comes with a number of example Python scripts that shows how to access FABM. These are located at `<FABMDIR>/testcases/python`. Each of these scripts can be run on the command line with `-h` as argument; this will list information about the script and its command line arguments.
+pyfabm comes with a number of utilities:
+
+* fabm_complete_yaml.py takes a FABM configuration (fabm.yaml) and creates a copy with description of all parameters and variables in the comments
+* fabm_describe_model.py takes a FABM configuration (fabm.yaml) and writes out a list of all variables contained in the resulting model
+* fabm_evaluate.py evaluates a FABM configuration (fabm.yaml) for a particular set of inputs (state variables, environmental dependencies). The values of these inputs can be provided in a YAML file with key: value pairs, a NetCDF file or on the command line with `-v`/`--values`. This script can be used to diagnose model behaviour under circumstances that are known to cause problems, e.g., they crash 3D simulations.
+* fabm_stress_test.py takes a FABM configuration (fabm.yaml) and verifies that the resulting biogeochemical model returns valid derivatives under a wide variety of inputs (state variables, environmental dependencies). Different tests can be run, using either random values or extremes for inputs, and running randomized or exhaustive tests.
+
+Each of these scripts can be run on the command line with `-h` as argument; this will list information about the script and its command line arguments.
+
+Should you wan to sue these scripts as example of how to use pyfabm: they can be found at `<FABMDIR>/src/drivers/python/pyfabm/util`. 
 
 ## Enumerating variables
 
