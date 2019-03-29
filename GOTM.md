@@ -185,3 +185,10 @@ Depth-independent variables use the GOTM “observations” file format, which d
 GOTM _requires_ that the observations span the entire simulated period: the time of the first observation must precede the start time of the simulation, and the time of the last observation must lie beyond the end time of the simulation. GOTM uses linear interpolation in time. 
 
 *Note on profile and scalar file formats: Comments (lines starting with ! or #) + empty lines are allowed in the files.*
+
+# Mass conservation
+
+GOTM will conserve biogeochemical quantities (e.g., totals of chemical elements), provided the biogeochemical model does so itself. If the model includes non-conservative fluxes over the water surface (e.g., air-sea gas exchange) or the bottom (e.g., burial), the totals of conserved quantities will predictably show drift over time. However, even if your model is designed to conserve mass, you will need to pay attention to a few GOTM settings in order to ensure that mass conservation is achieved during the simulation:
+
+* make sure that the surface elevation is constant (set zeta_method=0 in obs.nml). With variable surface elevation, GOTM will pull in/push out water horizontally to allow the layers to compress or inflate. These horizontal fluxes also import/export biogeochemical variables, which means the column is no longer closed for mass.
+* make sure that precipitation does not dilute biogeochemical tracers (set no_precipitation_dilution=.true. in gotm_fabm.nml) Otherwise, precipitation will dilute biogeochemical variables in the surface layer, but since this does not go combined with an increase in elevation (GOTM does not include the effect of precipitation on water level), you will experience loss of biogeochemical variables in the long run.
