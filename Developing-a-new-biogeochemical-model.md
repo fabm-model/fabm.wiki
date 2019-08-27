@@ -371,7 +371,7 @@ Biogeochemical processes often depend on the physical environment, i.e., on ligh
 FABM offer two means to define dependencies: 
 
   * by a known ["standard variable"](List_of_standard_variables) with well-defined meaning. For instance: temperature, salinity, pressure, photosynthetically active radiation, wind speed, bottom stress. 
-  * by custom variable name, units, and long name. At run-time, the user must link this dependency to a variable provided by the physical host model or by other biogeochemical model. This is specified in [`fabm.yaml`](Setting_up_a_simulation), in the coupling section of the biogeochemical model that owns the dependency.
+  * by custom variable name, units, and long name. At run-time, the user must link this dependency to a variable provided by the physical host model or by other biogeochemical model. This is specified in [`fabm.yaml`](Setting-up-a-simulation), in the coupling section of the biogeochemical model that owns the dependency.
 
 It is recommended to use references to standard variables whenever possible. 
 
@@ -415,9 +415,9 @@ end subroutine initialize
 The first form of `register_dependency` defines its dependency by a "standard variable identity". This enables implicit coupling: if another biogeochemical model or the physical host registers a state variable or diagnostic with the same identity, your dependency will be automatically coupled to it. This form takes two required arguments: 
 
   1. `id`: the variable identifier added to the model's derived type in the previous step. 
-  2. `standard_variable`: this is an object that describes a "standard variable". [A large number of objects representing standard variables are available as members of the `standard_variables` object, provided by the `fabm_types` module](List_of_standard_variables). Thus, a standard variable can be specified as `standard_variables%temperature`, `standard_variables%practical_salinity` and similar. If your desired variable is not present in this list, you can define a custom standard variable by providing `type_bulk_standard_variable(name='<NAME>',units='<UNITS>')` or `type_horizontal_standard_variable(name='<NAME>',units='<UNITS>')` for the standard variable argument. 
+  2. `standard_variable`: this is an object that describes a "standard variable". [A large number of objects representing standard variables are available as members of the `standard_variables` object, provided by the `fabm_types` module](List-of-standard-variables). Thus, a standard variable can be specified as `standard_variables%temperature`, `standard_variables%practical_salinity` and similar. If your desired variable is not present in this list, you can define a custom standard variable by providing `type_bulk_standard_variable(name='<NAME>',units='<UNITS>')` or `type_horizontal_standard_variable(name='<NAME>',units='<UNITS>')` for the standard variable argument. 
 
-The second form of `register_dependency` defines its dependency by its name, units and long name. This allows manual coupling: the user can [couple the dependency at run time](Setting_up_a_simulation) to a variable from another biogeochemical model. This form takes four required arguments: 
+The second form of `register_dependency` defines its dependency by its name, units and long name. This allows manual coupling: the user can [couple the dependency at run time](Setting-up-a-simulation) to a variable from another biogeochemical model. This form takes four required arguments: 
 
   1. `id`: the variable identifier added to the model's derived type in the previous step. 
   2. `name`: a short variable name (a string consisting of letters and underscores only).
