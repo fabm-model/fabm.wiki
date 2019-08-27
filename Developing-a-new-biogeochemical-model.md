@@ -472,7 +472,7 @@ call self%add_to_aggregate_variable(standard_variables%attenuation_coefficient_o
 
 ## Adding parameters
 
-Model parameters are variables that are set once, at the start of a simulation. They then remain unchanged for the duration of the simulation. Biogeochemical models in FABM store the value of their parameters in the model's derived type, `type_INSTITUTE_MODELNAME`. The values are set once in the subroutine `initialize`, which typically retrieves parameter values from file. 
+Model parameters are space- and time-independent variables that are set once, at the start of a simulation. They then remain unchanged for the duration of the simulation. Biogeochemical models in FABM store the value of their parameters in the model's derived type, `type_INSTITUTE_MODELNAME`. The values are set once in the subroutine `initialize`, which typically retrieves parameter values from file. 
 
 Adding a new parameter `NAME` first requires adding it to the model's derived type: 
 
@@ -490,7 +490,7 @@ contains
 end type
 ```
 
-In this case the data type of the parameter is `real(rk)`: a floating point number with precision specified by constant `rk`. In addition to `real(rk)`, the following data types may be used as well: `integer`, `logical`, `character`.
+In this case the data type of the parameter is `real(rk)`: a floating point number with precision specified by FABM-provided constant `rk`. In addition to `real(rk)`, the following data types may be used as well: `integer`, `logical`, `character`.
 
 Subsequently, the parameter value must be set by calling `get_parameter` from the `initialize` subroutine: 
 
