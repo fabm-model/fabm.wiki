@@ -355,6 +355,7 @@ In addition, `register_diagnostic_variable` takes the following optional argumen
 
 |Argument name|Description|Data type|Default value|
 |-------------|-----------|---------|-------------|
+|`source`|This tell FABM which model subroutine (e.g., `do`, `do_bottom`, `do_surface`) will set the value of the diagnostic. For interior diagnostics, it defaults to `source_do`, implying the `do` subroutine will set the value. For horizontal diagnostics this argument must be provided! It is then typically set to `source_do_bottom` or `source_do_surface`.|`integer`|`source_do` for interior diagnostics|
 |`missing_value`|Value that may be used to indicate missing data.|`real(rk)`|`-2e20_rk`|
 |`output`|How to include this variable in model output. Set it to `output_none` to exclude the variable from output. This settings specifies a _default_ only - many host models allow the user to select variables for output; this includes variables that have been registered with `output_none`.|`integer`|`output_instantaneous`|
 |`standard_variable`|An object that describes a "standard variable". If you provide this argument, you promise that this diagnostic has a well-defined meaning and units. Other models that request the same standard variable as dependency will then _automatically_ be coupled to your diagnostic. [Predefined standard variables](List_of_standard_variables) are available as members of the `standard_variables` object, provided by the `fabm_types` module.|`type_standard_variable`| |
