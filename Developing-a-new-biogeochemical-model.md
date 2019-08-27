@@ -448,7 +448,7 @@ call self%add_to_aggregate_variable(STANDARD_VARIABLE,self%id_VARNAME)
 
 This routine takes two required arguments:
 
-1. `standard_variable` is an object that describes a "standard variable". Typically, this is a member of [the `standard_variables` object provided by the `fabm_types` module, for instance, `standard_variables%total_carbon`](List_of_standard_variables#conserved-variables). You can also create your own custom aggregate quantity, by providing `type_bulk_standard_variable(name='<NAME>',units='<UNITS>',aggregate_variable=.true.)` for the standard variable argument.
+1. `standard_variable` is an object that describes a "standard variable". Typically, this is a member of [the `standard_variables` object provided by the `fabm_types` module, for instance, `standard_variables%total_carbon`](List-of-standard-variables#conserved-variables). You can also create your own custom aggregate quantity, by providing `type_bulk_standard_variable(name='<NAME>',units='<UNITS>',aggregate_variable=.true.)` for the standard variable argument.
 2. `id` is the identifier of the contributing variable. Typically, this is a [state variable identifier](#state-variables), but it may also be a [diagnostic variable identifier](#diagnostic-variables).
 
 The subroutine additionally takes an optional `scale_factor` argument, which specifies the value that the contributing variable must be multiplied with to arrive at the units of the aggregate quantity. For instance, if model variable with identifier `self%id_c` describes biomass carbon in mmol m<sup>-3</sup>, while the biomass also has a fixed molar nitrogen to carbon ratio of 0.15, you would use the following:
