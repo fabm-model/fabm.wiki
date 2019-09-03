@@ -182,7 +182,7 @@ Depth-independent variables use the GOTM “observations” file format, which d
     2004-01-01 00:00:00   377.50
     2005-01-01 00:00:00   379.78
 
-GOTM _requires_ that the observations span the entire simulated period: the time of the first observation must precede the start time of the simulation, and the time of the last observation must lie beyond the end time of the simulation. GOTM uses linear interpolation in time. 
+GOTM _requires_ that the observations span the entire simulated period: the time of the first observation must equal (or precede) the start time of the simulation, and the time of the last observation must exceed (not just equal!) the end time of the simulation. GOTM uses linear interpolation in time. 
 
 *Note on profile and scalar file formats: Comments (lines starting with ! or #) + empty lines are allowed in the files.*
 
