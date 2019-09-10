@@ -16,7 +16,7 @@ FABM has been compiled with the following compilers:
 |[gfortran](http://gcc.gnu.org/wiki/GFortran) (part of GCC)|4.7 and up|
 |[Intel Fortran](https://software.intel.com/en-us/fortran-compilers)|12.1 and up|
 |Cray Fortran|8.3.14 and up; earlier versions might work but have not been tested|
-|[PGI Fortran](https://www.pgroup.com/products/community.htm)|18.10 and up; earlier versions might work but have not been tested. For some versions (pre-19.0?) you may need to set `-DFABM_USE_DO_CONCURRENT=OFF`|
+|[PGI Fortran](https://www.pgroup.com/products/community.htm)|18.10 and up; earlier versions might work but have not been tested. For some versions (at least 18.10) you may need to set `-DFABM_USE_DO_CONCURRENT=OFF`|
 
 If you do not have a Fortran compiler yet: gfortran is freely available for most platforms. On Windows, it can be installed as part of [MinGW-w64](http://mingw-w64.org). On Linux, it can typically be installed from the package manager, often as part of GCC.  On Mac OS, it may be easiest to install it through a separate package management system such as [MacPorts](https://www.macports.org).
 
