@@ -75,51 +75,62 @@ In GOTM, you can prescribe values for biogeochemical variables by adding entries
 * To provide external dependencies to a biogeochemical model that requires these. For instance, to specify a time-varying partial pressure of atmospheric CO<sub>2</sub>, needed by the carbonate chemistry model to calculate air-sea exchange of CO<sub>2</sub>. 
 * To override the values of biogeochemical variables during simulation. For state variables, this can be achieved by relaxing variable values to prescribed values; for diagnostic variables, this is done by having prescribed values replace model-provided values. This option should be used with caution, as the combination of prescribed and modelled values in model calculations can cause unexpected behaviour, including severe violation of mass balances. 
 
-Prescribed variable values are specified in `fabm_input.nml` in a single `observations` namelist for each observed variable. This namelist can contain the following parameters: 
+Prescribed variable values each have their own section in `gotm.yaml` under `fabm/input`. Such a section looks as follows:
 
-|parameter|meaning|data type|default value|
-|---------|-------|---------|-------------|
-|`variable`|name of the prescribed variable in FABM. This name consists of the name of the model instance [defined in `fabm.yaml`](Setting-up-a-simulation), a slash (/), and the name of the variable|string| |
-|`file`|path to the data file containing the observations. Cannot be used in combination with `constant_value`.|string| |
-|`index`|the index (column number) of the variable in the data file. Only used in combination with `file`.|integer|1|
-|`constant_value`|constant value to use. Cannot be used in combination with `file`.|real| |
-|`relax_tau`|Time scale at which the model variable is relaxed towards the prescribed values, in seconds. This can be used only if `variable` is a model state variable.|real|10<sup>15</sup> s (no relaxation)|
+    <VARIABLE_NAME>:                               # name of the variable as known to FABM
+       method: 0                                   # method [0=constant, 2=from file; default=0]
+       constant_value: 0.0                         # value to use throughout the simulation [1e-6; default=0.0]
+       file:                                       # path to file with time series [default=]
+       column: 1                                   # index of column to read from [default=1]
+ 
+The variable is configured to either remain constant (`method: 0`), in which case `constant_value` will be used, or to be read from file (`method: 2`), in which case it will be read from `file`. In the later case, you can optionally also specify the column in the file to read from.
 
-For instance, an initial nutrient profile can be imposed for the NPZD model by adding: 
+If the variable should remain constant, this can also be specified more compactly with:
+
+    <VARIABLE_NAME>: <VALUE>
+
+If the variable in question is a state variable, the specified value will by default only be used at initialization. If you want to override the variable value during the simulation, you can relax modelled values towards the observations during the simulation (use with caution! it can easily lead to unstable models and/or loss of mass balance). Relaxation  is implemented by imposing an additional source term (_x<sub>obs</sub>_–_x_)/_&tau;_, with _x<sub>obs</sub>_ denoting the observed value, _x_ denoting the modelled value, and _&tau;_ denoting the relaxation time in seconds. Relaxation is enabled by specifying the relaxation time scale as `relax_tau` in the variable's section in `gotm.yaml`:
+
+    <VARIABLE_NAME>:                               # name of the variable as known to FABM
+       method: 0                                   # method [0=constant, 2=from file; default=0]
+       constant_value: 0.0                         # value to use throughout the simulation [1e-6; default=0.0]
+       file:                                       # path to file with time series [default=]
+       column: 1                                   # index of column to read from [default=1]
+       relax_tau: 864000                           # relaxation time scale [s; default=1e15]
+
+## Examples
     
-    &observations
-       variable = 'nut/c'
-       file = 'nut.dat'
-    /
+    nut/c:
+       method: 2
+       file: nut.dat
 
 Here, "nut/c" references [state variable "c" (concentration) defined by the "nut" model instance](Setting-up-a-simulation#fabmyaml); "nut.dat" is the name of the file containing the observations (format described below). 
 
 If an observations file contains multiple variables, the namelist may also specify the index of the variable in the file, like so: 
     
-    &observations
-       variable = 'nut/c'
-       file = 'obs.dat'
-       index = 2
-    /
+    nut/c
+       method: 2
+       file: obs.dat
+       column: 2
 
-Here, the `index` parameter indicates that "nut/c" is the second observed variable in "obs.dat". 
+Here, the `column` parameter indicates that "nut/c" is the second observed variable in "obs.dat". 
 
-For state variables, it is possible to relax modelled values towards the observations during the simulation (as noted above, this should be used with caution!). Internally, this is implemented by imposing an additional source term (_x<sub>obs</sub>_–_x_)/_&tau;_, with _x<sub>obs</sub>_ denoting the observed value, _x_ denoting the modelled value, and _&tau;_ denoting the relaxation time in seconds. Relaxation is enabled by specifying the relaxation time in the namelist, as variable `relax_tau`: 
+For state variables, it is possible to relax modelled values towards the observations during the simulation as described in the previous section: 
     
-    &observations
-       variable = 'nut/c'
-       file = 'nut.dat'
-       relax_tau = 864000.
-    /
+    nut/c:
+       method: 2
+       file: nut.dat
+       relax_tau: 864000.
 
-In this case, `relax_tau` specifies a relaxation time of 864000 seconds (10 days). Observations are prescribed in the same manner for all variables, whether they are depth-varying or depth-independent, and whether they are state variables, diagnostic variables, or external model dependencies. Thus, a time-varying partial pressure of atmospheric CO<sub>2</sub> (a depth-independent model dependency) could be imposed by adding: 
+In this case, `relax_tau` specifies a relaxation time of 864000 seconds (10 days).
+
+Observations are prescribed in the same manner for all variables, whether they are depth-varying or depth-independent, and whether they are state variables, diagnostic variables, or external model dependencies. Thus, a time-varying partial pressure of atmospheric CO<sub>2</sub> (a depth-independent model dependency) could be imposed by adding: 
     
-    &observations
-       variable = 'carbonate/mole_fraction_of_carbon_dioxide_in_air'
-       file = 'pco2a.dat'
-    /
+    mole_fraction_of_carbon_dioxide_in_air:
+       method: 2
+       file: pco2a.dat
 
-Here, "carbonate/mole_fraction_of_carbon_dioxide_in_air" specifies the name of the surface pCO<sub>2</sub> dependency declared by the "carbonate" model instance. 
+Here, "mole_fraction_of_carbon_dioxide_in_air" is FABM's standard name for surface pCO<sub>2</sub>. Note that thios works only if one or more models in FABM register a dependency on this variable.
 
 The actual format of an observations file depends on the variable type, which can be depth-varying (pelagic variables) or depth-independent (surface and bottom variables). These file formats are described in the following sections. 
 
