@@ -89,7 +89,7 @@ If the variable should remain constant, this can also be specified more compactl
 
     <VARIABLE_NAME>: <VALUE>
 
-If the variable in question is a state variable, the specified value will by default only be used at initialization. If you want to override the variable value during the simulation, you can relax modelled values towards the observations during the simulation (use with caution! it can easily lead to unstable models and/or loss of mass balance). Relaxation  is implemented by imposing an additional source term (_x<sub>obs</sub>_–_x_)/_&tau;_, with _x<sub>obs</sub>_ denoting the observed value, _x_ denoting the modelled value, and _&tau;_ denoting the relaxation time in seconds. Relaxation is enabled by specifying the relaxation time scale as `relax_tau` in the variable's section in `gotm.yaml`:
+If the variable in question is a state variable, the specified value will only be used for initialization. If you want to override the variable value during the simulation, you can relax modelled values towards the observations during the simulation (use with caution! it can easily lead to unstable models and/or loss of mass balance). Relaxation is implemented by imposing an additional source term (_x<sub>obs</sub>_–_x_)/_&tau;_, with _x<sub>obs</sub>_ denoting the observed value, _x_ denoting the modelled value, and _&tau;_ denoting the relaxation time in seconds. Relaxation is enabled by specifying the relaxation time scale _&tau;_ as `relax_tau` in the variable's section in `gotm.yaml`:
 
     <VARIABLE_NAME>:                               # name of the variable as known to FABM
        method: 0                                   # method [0=constant, 2=from file; default=0]
@@ -130,7 +130,7 @@ Observations are prescribed in the same manner for all variables, whether they a
        method: 2
        file: pco2a.dat
 
-Here, "mole_fraction_of_carbon_dioxide_in_air" is FABM's standard name for surface pCO<sub>2</sub>. Note that thios works only if one or more models in FABM register a dependency on this variable.
+Here, "mole_fraction_of_carbon_dioxide_in_air" is FABM's standard name for surface pCO<sub>2</sub>. Note that this works only if one or more models in FABM register a dependency on this variable.
 
 The actual format of an observations file depends on the variable type, which can be depth-varying (pelagic variables) or depth-independent (surface and bottom variables). These file formats are described in the following sections. 
 
@@ -180,7 +180,7 @@ GOTM _requires_ that the observations span the entire simulated period: the time
 
 # Mass conservation
 
-GOTM will conserve biogeochemical quantities (e.g., totals of chemical elements), provided the biogeochemical model does so itself (i.e., when the sources minus sinks of a conserved quantity within a single grid box sum to 0). If the model includes non-conservative fluxes over the water surface (e.g., air-sea gas exchange) or the bottom (e.g., burial), or non-conservative sinks or sources in the interior, the totals of conserved quantities will predictably show drift over time. However, _even if your FABM model is designed to conserve mass_, you will need to pay attention to a few GOTM settings in order to ensure that mass conservation is achieved during the simulation:
+GOTM will conserve biogeochemical quantities (e.g., totals of chemical elements), provided the biogeochemical model does so itself (i.e., when the sources minus sinks of a conserved quantity within a single grid box sum to 0). If the model includes non-conservative fluxes over the water surface (e.g., air-sea gas exchange) or the bottom (e.g., burial), or non-conservative sinks or sources in the interior, the totals of conserved quantities will predictably show drift over time. However, _even if your FABM model is designed to conserve mass_, you will need to pay attention to a few settings `gotm.yaml` in order to ensure that mass conservation is achieved during the simulation:
 
-* ensure that surface elevation is constant throughout the simulation (set `zeta_method=0` in `obs.nml`). With variable surface elevation, GOTM will pull in/push out water horizontally to allow the layers to inflate/deflate. These horizontal fluxes also import/export biogeochemical variables, which means the column is no longer closed for mass.
-* ensure that precipitation does not dilute biogeochemical variables (set `no_precipitation_dilution=.true.` in `gotm_fabm.nml`) Otherwise, precipitation will dilute biogeochemical variables in the surface layer, but since this does not go combined with an increase in elevation (GOTM does not include the effect of precipitation on water level), you will experience loss of mass in the long run.
+* ensure that surface elevation is constant throughout the simulation (set `mimic_3d/zeta/method` to `0`). With variable surface elevation, GOTM will pull in/push out water horizontally to allow the layers to inflate/deflate. These horizontal fluxes also import/export biogeochemical variables, which means the column is no longer closed for mass.
+* ensure that precipitation does not dilute biogeochemical variables (set `fabm/freshwater_impact` to `false`) Otherwise, precipitation will dilute biogeochemical variables in the surface layer, but since this does not go combined with an increase in elevation (GOTM does not include the effect of precipitation on water level), you will experience loss of mass in the long run.
