@@ -44,29 +44,30 @@ In addition, GOTM provides access to several settings that control the interacti
 
 An example of the this section is shown here: 
     
-   fabm:
-      use: true                             # enable FABM [default=false]
-      freshwater_impact: true               # enable dilution/concentration by precipitation/evaporation [default=true]
-      feedbacks:                            # feedbacks to physics
-         shade: false                       # interior light absorption [default=false]
-         albedo: false                      # surface albedo [default=false]
-         surface_drag: false                # surface drag [default=false]
-      repair_state: true                    # clip state to minimum/maximum boundaries [default=false]
-      numerics:
-         ode_method: 1                      # time integration scheme applied to source terms [1=Forward Euler, 2=Runge-Kutta 2, 3=Runge-Kutta 4, 4=first-order Patanker, 5=second-order Patanker, 7=first-order modified Patanker, 8=second-order modified Patanker, 10=first-order extended modified Patanker, 11=second-order extended modified Patankar; default=1]
-         split_factor: 1                    # number of substeps used for source integration [min=1; max=100; default=1]
-         w_adv_discr: 6                     # vertical advection scheme for settling/rising [1=first-order upstream, 3=third-order upstream-biased polynomial, 4=third-order TVD with Superbee limiter, 5=third-order TVD with MUSCL limiter, 6=third-order TVD with ULTIMATE QUICKEST limiter; default=6]
-         cnpar: 1.0                         # "implicitness" of diffusion scheme [fraction; min=0.0; default=1.0]
-      debug:
-         no_surface: false                  # disable surface processes [default=false]
-         save_inputs: false                 # include additional forcing fields in output [default=false]
-      input:
+    fabm:
+       use: true
+       freshwater_impact: true
+       feedbacks:                            # feedbacks to physics
+          shade: false                       # interior light absorption [default=false]
+          albedo: false                      # surface albedo [default=false]
+          surface_drag: false                # surface drag [default=false]
+       repair_state: true                    # clip state to minimum/maximum boundaries [default=false]
+       numerics:
+          ode_method: 1                      # time integration scheme applied to source terms [1=Forward Euler, 2=Runge-Kutta 2, 3=Runge-Kutta 4, 4=first-order Patanker, 5=second-order Patanker, 7=first-order modified Patanker, 8=second-order modified Patanker, 10=first-order extended modified Patanker, 11=second-order extended modified Patankar; default=1]
+          split_factor: 1                    # number of substeps used for source integration [min=1; max=100; default=1]
+          w_adv_discr: 6                     # vertical advection scheme for settling/rising [1=first-order upstream, 3=third-order upstream-biased polynomial, 4=third-order TVD with Superbee limiter, 5=third-order TVD with MUSCL limiter, 6=third-order TVD with ULTIMATE QUICKEST limiter; default=6]
+          cnpar: 1.0                         # "implicitness" of diffusion scheme [fraction; min=0.0; default=1.0]
+       debug:
+          no_surface: false                  # disable surface processes [default=false]
+          save_inputs: false                 # include additional forcing fields in output [default=false]
+       input:
   
 An overview of these settings is given in the following table: 
 
 |parameter|interpretation|default|
 |---------|--------------|-------|
 |`use`|Whether to use FABM (`true` or `false`). **If this is not set to `true`, FABM is not used and `fabm.yaml` is not read!**|`false`|
+|`freshwater_impact`|Whether to enable dilution/concentration of pelagic biogeochemical variables by precipitation/evaporation (`true` or `false`) This is only a default; biogeochemical models can separately exclude specific variables from being affected by freshwater fluxes. This option should be switched off to close the column for mass, in order to check the conservation properties of biogeochemical models.|`true`|
 |`cnpar`|“Implicitness” of numerical scheme used for diffusion. Typical values are: 0 = fully explicit (forward Euler), 1<sup>st</sup> order accurate in time; 0.5 = [Crank-Nicolson](http://en.wikipedia.org/wiki/Crank%E2%80%93Nicolson_method), 2<sup>nd</sup> order in time; 1 = fully implicit (backward Euler), 1<sup>st</sup> order in time. _Only a value of 1 preserves monotonicity, which prevents non-negative tracers from taking on negative values._|1|
 |`w_adv_discr`|Numerical scheme used to solve the advection equation that describe vertical movement of biogeochemical tracers _through_ the water (sinking, floating, active movement). Possible values: 1 = 1<sup>st</sup> order upwind, monotone, 3 = 3<sup>rd</sup> order upwind, non-monotone, 4 = 2<sup>nd</sup> order upwind with Superbee limiter, monotone, 5 = 2<sup>nd</sup> order upwind with MUSCL limiter, monotone, 6 = 3<sup>rd</sup> order upwind with ULTIMATE QUICKEST limiter, monotone. If needed, GOTM will used multiple iterations to satisfy the [CFL condition](http://en.wikipedia.org/wiki/Courant%E2%80%93Friedrichs%E2%80%93Lewy_condition).|6|
 |`ode_method`|Numerical method use to time-integrate local sink and source terms. Possible values: 1 = Forward Euler; 2 = Runge-Kutta 2; 3 = Runge-Kutta 4; 4 = 1<sup>st</sup> order Patankar, positivity-preserving, non-conservative; 2<sup>nd</sup> order Patankar, positivity-preserving, non-conservative; 7 = 1<sup>st</sup> order Modified Patankar, positivity-preserving<sup>1</sup>, conservative<sup>2</sup>; 8 = 2<sup>nd</sup> order Modified Patankar, positivity-preserving<sup>1</sup>, conservative<sup>2</sup>; 10 = 1<sup>st</sup> order Extended Modified Patankar, positivity-preserving, conservative; 11 = 2<sup>nd</sup> order Extended Modified Patankar, positivity-preserving, conservative. |3|
@@ -75,7 +76,6 @@ An overview of these settings is given in the following table:
 |`bioalbedo_feedback`|Allow feedback from biogeochemistry to surface albedo.|`.true.`|
 |`biodrag_feedback`|Allow feedback from biogeochemistry to wind drag coefficient.|`.true.`|
 |`repair_state`|Whether to clip values of biogeochemical state variable to the nearest boundary when they lie outside their valid range. Out-of-range values usually indicate problems with the biogeochemical model or the selected numerical schemes. Clipping values will obscure this. It is therefore recommended to leave this parameter off. If you consider switching it on, it is recommended to verify first whether the true model solution respects the variable bounds, by increasing `split_factor`.|`.false.`|
-|`no_precipitation_dilution`|Whether to disable the effect of surface freshwater fluxes (precipitation, evaporation) on biogeochemical variables (NB: biogeochemical models can separately exclude specific variables from being affected by freshwater fluxes). This option can be activated to close the column for mass, in order to check the conservation properties of biogeochemical models.|`.false.`|
 |`salinity_relaxation_to_freshwater_flux`|Whether to translate the relaxation-induced change in column-integrated salt into a surface freshwater flux, and impose that (as precipitation or evaporation) on biogeochemical variables. Activating this ensures that the changes in total salt are mirrored by changes in the total of conserved biogeochemical quantities. However, this is non-physical and may perturb the depth-structure of variables. It should be used only if salinity relaxation is meant to represent precipitation/evaporation.|`.false.`|
 |`save_inputs`|Whether to include [prescribed biogeochemical variables](#prescribing-biogeochemical-variables) in GOTM output.|`.false.`|
 
