@@ -83,7 +83,7 @@ Prescribed variable values each have their own section in `gotm.yaml` under `fab
        file:                                       # path to file with time series [default=]
        column: 1                                   # index of column to read from [default=1]
  
-The variable is configured to either remain constant (`method: 0`), in which case `constant_value` will be used, or to be read from file (`method: 2`), in which case it will be read from `file`. In the later case, you can optionally also specify the column in the file to read from.
+The variable is configured to either remain constant (`method: 0`), in which case `constant_value` will be used, or to be read from file (`method: 2`), in which case it will be read from `file`. In the later case, you can optionally also specify the column in the file to read from. The format of these files is discussed further down.
 
 If the variable should remain constant, this can also be specified more compactly with:
 
