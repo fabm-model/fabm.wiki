@@ -152,7 +152,7 @@ module INSTITUTE_MODELNAME
 
 contains
 
-   subroutine initialize(self,configunit)
+   subroutine initialize(self, configunit)
       class (type_INSTITUTE_MODELNAME), intent(inout), target :: self
       integer,                          intent(in)            :: configunit
  
@@ -710,7 +710,7 @@ As in the `do` subroutine, all logic that calculates and sets the rate of moveme
 
   1. `_GET_` statements that retrieve the value of state variables and/or environmental dependencies 
   2. Expressions that calculate the rate of movement 
-  3. For each pelagic state variable that has a time- and/or space varying rate of vertical movement, a `_SET_VERTICAL_MOVEMENT_(VARIABLEID,RATE)` statement that provides the rate of movement. The target state variable is identified by its identifier `VARIABLEID`, which must be of type [`type_state_variable_id`](#state-variables). The rate of movement, `RATE`, must be given in m s<sup>-1</sup>, with negative values indicating movement towards the bottom (e.g., sinking), and positive values indicating movement towards the surface (e.g., floating). 
+  3. For each pelagic state variable that has a time- and/or space varying rate of vertical movement, a `_SET_VERTICAL_MOVEMENT_(VARIABLEID,VELOCITY)` statement that provides the rate of movement. The target state variable is identified by its identifier `VARIABLEID`, which must be of type [`type_state_variable_id`](#state-variables). The rate of movement, `VELOCITY`, must be given in m s<sup>-1</sup>, with negative values indicating movement towards the bottom (e.g., sinking), and positive values indicating movement towards the surface (e.g., floating). 
 
 Any local variables that are used need to be declared between `_DECLARE_ARGUMENTS_GET_VERTICAL_MOVEMENT_` and `_LOOP_BEGIN_`. 
 
