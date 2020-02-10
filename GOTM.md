@@ -63,9 +63,9 @@ Each setting is documented in the comments on the same line. The following is wo
 
 * `use` must be set to `true` for FABM to be used and `fabm.yaml` to be read. By default it is `false`!
 * `repair_state` clips biogeochemical state variable that lie outside their valid range to the nearest boundary. Out-of-range values usually indicate problems with the biogeochemical model or the selected numerical schemes. Clipping values will obscure this. It is therefore recommended to leave this setting to `false`. If you consider switching it on, it is recommended to verify first whether the true model solution respects the variable bounds, by decreasing the modle time step (`dt`)
-* `freshwater_impact` should be set to `false` to achieve perfect mass conservation. The reason for that is that non-lake versions of GOTM do not let precipitation/evaporation affect surface elevation (i.e., total water content); therefore any dilution or concentration of tracers would not be accompanied with the change in water volume necessary to achieve mass conservation. This restriction was lifted in the lake branch of GOTM.
+* `freshwater_impact` should be set to `false` to achieve perfect mass conservation. That is because non-lake versions of GOTM do not let precipitation/evaporation affect surface elevation (i.e., total water content); therefore any dilution or concentration of tracers would not be accompanied with the change in water volume necessary to achieve mass conservation. This restriction was lifted in the lake branch of GOTM.
 * `cnpar` must be set to 1 (the default) to guarantee monotonicity (non-negative values) during vertical mixing.
-* `w_adv_discr` should be any other value than 3 to guarantee monotonicity (non-negative values) during vertical movement through the water (sinking, floating, active movement) The use of higher order schemes (4,5,6) is recommended.
+* `w_adv_discr` should be any other value than 3 to guarantee monotonicity (non-negative values) during vertical movement through the water (sinking, floating, active movement). The use of higher order schemes (4,5,6) is recommended.
 
 # Prescribing biogeochemical variables
 
@@ -79,7 +79,7 @@ Prescribed variable values each have their own section in `gotm.yaml` under `fab
 
     <VARIABLE_NAME>:                               # name of the variable as known to FABM
        method: 0                                   # method [0=constant, 2=from file; default=0]
-       constant_value: 0.0                         # value to use throughout the simulation [1e-6; default=0.0]
+       constant_value: 0.0                         # value to use throughout the simulation [default=0.0]
        file:                                       # path to file with time series [default=]
        column: 1                                   # index of column to read from [default=1]
  
