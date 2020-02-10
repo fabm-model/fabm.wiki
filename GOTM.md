@@ -108,7 +108,7 @@ Here, "nut/c" references [state variable "c" (concentration) defined by the "nut
 
 If an observations file contains multiple variables, the namelist may also specify the index of the variable in the file, like so: 
     
-    nut/c
+    nut/c:
        method: 2
        file: obs.dat
        column: 2
