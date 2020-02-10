@@ -51,7 +51,7 @@ An example of the this section is shown here:
           shade: false                       # interior light absorption [default=false]
           albedo: true                       # surface albedo [default=false]
           surface_drag: true                 # surface drag [default=false]
-       repair_state: true                    # clip state to minimum/maximum boundaries [default=false]
+       repair_state: false                   # clip state to minimum/maximum boundaries [default=false]
        numerics:
           ode_method: 1                      # time integration scheme applied to source terms [1=Forward Euler, 2=Runge-Kutta 2, 3=Runge-Kutta 4, 4=first-order Patanker, 5=second-order Patanker, 7=first-order modified Patanker, 8=second-order modified Patanker, 10=first-order extended modified Patanker, 11=second-order extended modified Patankar; default=1]
           split_factor: 1                    # number of substeps used for source integration [min=1; max=100; default=1]
