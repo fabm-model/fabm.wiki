@@ -55,7 +55,7 @@ The institute directory at minimum needs to contain two files. First, it needs t
 ```FORTRAN
 module INSTITUTE_model_library
 
-   use fabm_types, only: type_base_model_factory,type_base_model
+   use fabm_types, only: type_base_model_factory, type_base_model
 
    ! Add use statements for new models here
 
@@ -63,20 +63,20 @@ module INSTITUTE_model_library
 
    private
 
-   type,extends(type_base_model_factory) :: type_factory
+   type, extends(type_base_model_factory) :: type_factory
    contains
       procedure :: create
    end type
 
-   type (type_factory),save,target,public :: INSTITUTE_model_factory
+   type (type_factory), save, target, public :: INSTITUTE_model_factory
 
 contains
 
-   subroutine create(self,name,model)
+   subroutine create(self, name, model)
 
-      class (type_factory),intent(in) :: self
-      character(*),        intent(in) :: name
-      class (type_base_model),pointer :: model
+      class (type_factory), intent(in) :: self
+      character(*),         intent(in) :: name
+      class (type_base_model), pointer :: model
 
       select case (name)
          ! Add case statements for new models here
@@ -176,7 +176,7 @@ To make FABM aware of your new model, two lines must be added to your library, `
 ```FORTRAN
 module INSTITUTE_model_library
 
-   use fabm_types, only: type_base_model_factory,type_base_model
+   use fabm_types, only: type_base_model_factory, type_base_model
 
    use INSTITUTE_MODELNAME
    ! Add use statements for new models here
@@ -185,7 +185,7 @@ module INSTITUTE_model_library
 
 contains
 
-   subroutine create(self,name,model)
+   subroutine create(self, name, model)
 
       ...
 
