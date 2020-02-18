@@ -4,9 +4,9 @@
 
 To build FABM, you need:
 
-1. The [FABM source code](../Obtaining-the-source-code)
-1. [CMake](https://cmake.org) 3.0 or later
-2. A [supported Fortran compiler](#supported-compilers)
+1. The [FABM source code](Obtaining-the-source-code)
+2. [CMake](https://cmake.org) 3.0 or later
+3. A [supported Fortran compiler](#supported-compilers)
 
 If you are embedding FABM in a hydrodynamic model, that host may have additional requirements of its own. Discussing these is beyond the scope of this guide. However, it is worth noting that if your host uses [NetCDF](http://www.unidata.ucar.edu/software/netcdf), you will need a version of the NetCDF library that was compiled with the same Fortran compiler you will use to compile FABM. For Intel Visual Fortran on Windows, pre-compiled NetCDF libraries are available [here](/BoldingBruggeman/netcdf3/releases).
 
