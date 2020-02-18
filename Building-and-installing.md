@@ -1,4 +1,6 @@
-# Prerequisites
+# Quick start
+
+## Prerequisites
 
 To build FABM, you need:
 
@@ -6,6 +8,34 @@ To build FABM, you need:
 2. A [supported Fortran compiler](#supported-compilers)
 
 If you are embedding FABM in a hydrodynamic model, that host may have additional requirements of its own. Discussing these is beyond the scope of this guide. However, it is worth noting that if your host uses [NetCDF](http://www.unidata.ucar.edu/software/netcdf), you will need a version of the NetCDF library that was compiled with the same Fortran compiler you will use to compile FABM. For Intel Visual Fortran on Windows, pre-compiled NetCDF libraries are available [here](/BoldingBruggeman/netcdf3/releases).
+
+# Building and installing
+
+*Before you begin:* if the host you aim to use FABM with is listed in the right-hand panel under "User guide", "Specific hosts", then start there as custom installation instructions are usually available. For hosts that do not use CMake, FABM must be built as a library. This library can then be linked against when building the host itself.
+
+FABM uses a build system based on [CMake](http://www.cmake.org). CMake in turn generates platform-specific build systems, for instance make files on Linux, and Visual Studio solutions on Windows.
+
+The typical build procedure on Linux is:
+
+```bash
+mkdir ~/build/fabm && cd ~/build/fabm
+cmake <FABMDIR> -DFABM_HOST=<HOSTNAME>
+make install
+```
+
+Here, `<HOSTNAME>` is the name of the host that FABM is built for; it must match the name of one of the subdirectories under `<FABMDIR>/src/drivers`.
+
+On Windows:
+* open CMake (cmake-gui)
+* set "Where is the source code" to <FABMDIR>
+* pick an empty directory for "Where to build the binaries"
+* Click "Generate"
+* Set `FABM_HOST` to the name of the host (hydrodynamic model) you want to build FABM for
+* Click "Configure"
+
+Further details can be found [below](#Step by step: Windows)
+
+# Further information
 
 ## Supported compilers
 
@@ -21,29 +51,6 @@ FABM needs a compiler that supports at least the Fortran 2003 standard. The foll
 If you do not have a Fortran compiler yet: gfortran is freely available for most platforms. On Windows, it can be installed as part of [MinGW-w64](http://mingw-w64.org). On Linux, it can typically be installed from the package manager, often as part of GCC.  On Mac OS, it may be easiest to install it through a separate package management system such as [MacPorts](https://www.macports.org).
 
 If you experience problems with any of the above compilers, or have found that FABM also compiles successfully with another compiler, please report this on [the FABM mailing list](Support).
-
-# Building and installing
-
-*Before you begin:* if the host you aim to use FABM with is listed in the right-hand panel under "User guide", "Specific hosts", then start there as custom installation instructions are usually available.
-
-FABM uses a build system based on [CMake](http://www.cmake.org). CMake in turn generates platform-specific build systems, for instance make files on Linux, and Visual Studio solutions on Windows.
-
-For hosts that do not use CMake, FABM must be built as a library. This library can then be linked against when building the host itself.
-
-| CMake setting | value |
-|---|---|
-|Source directory|`<FABMDIR>/src`|
-|Additional required arguments|`FABM_HOST=<HOSTNAME>`|
-
-Here, `<HOSTNAME>` is the name of the host that FABM is built for; it must match the name of one of the subdirectories under `<FABMDIR>/src/drivers`.
-
-For instance, on Linux:
-
-```bash
-mkdir ~/build/fabm && cd ~/build/fabm
-cmake <FABMDIR>/src -DFABM_HOST=<HOSTNAME>
-make install
-```
 
 ## Step by step: Windows
 
