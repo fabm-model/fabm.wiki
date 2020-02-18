@@ -38,9 +38,7 @@ In the above, `<HOSTNAME>` is the name of the host that FABM is built for; it mu
 
 Step-by-step instructions can be found [below](#step-by-step-windows).
 
-# Further information
-
-## Supported compilers
+# Supported compilers
 
 FABM needs a compiler that supports at least the Fortran 2003 standard. The following have been found to work: 
 
@@ -55,11 +53,11 @@ If you do not have a Fortran compiler yet: gfortran is freely available for most
 
 If you experience problems with any of the above compilers, or have found that FABM also compiles successfully with another compiler, please report this on [the FABM mailing list](Support).
 
-## Step by step: Windows
+# Step by step: Windows
 
 We regularly test two methods of compiling FABM on Windows. One is based on the GNU Fortran compiler through the freely available [MinGW-w64](http://mingw-w64.sourceforge.net) compiler suite. The other uses Intel Visual Fortran in combination with Visual Studio (both commercial software).
 
-### MinGW-w64: GNU Fortran on Windows
+## MinGW-w64: GNU Fortran on Windows
 
 A step by step procedure for downloading, installing and configuring MinGW-w64 to compile FABM on Windows:
 
@@ -81,7 +79,7 @@ A step by step procedure for downloading, installing and configuring MinGW-w64 t
 
 Whenever you update the FABM source code by pulling in the latest version from the git repository, you have to rerun "mingw32-make install" in all build directories. It is not needed to rerun CMake itself.
 
-### Intel Visual Fortran and Visual Studio
+## Intel Visual Fortran and Visual Studio
 
 If you have [Intel Visual Fortran](https://software.intel.com/en-us/fortran-compilers) with Visual Studio integration, you can use this to build FABM. Step by step:
 
@@ -98,13 +96,13 @@ If you have [Intel Visual Fortran](https://software.intel.com/en-us/fortran-comp
 
 Whenever you update the FABM source code by pulling in the latest version from the git repository, we advise that you re-open CMake, select the original build directory, and click Configure, followed by Generate. After that, you can choose "Build" in Visual Studio, which should then recompile any updated files.
 
-## Step by step: Linux and Mac OS
+# Step by step: Linux and Mac OS
 
 To check whether you have [CMake](http://www.cmake.org) installed, try executing `cmake --version`. If cmake is available, this command will also show its version number. Check this; you need 2.8.8 or higher. If `cmake` returns "command not found", cmake will need to be [installed first](https://cmake.org/install/) - this is generally easy, as CMake has no external dependencies.
 
 When using cmake, building happens in three phases: First you create a build configuration, then you build the source code, and finally you install it.
 
-#### Creating a build configuration
+## Creating a build configuration
 
 A build configuration is placed in a separate directory. The location of this directory is not relevant to either FABM or any host models that depend on FABM - it is your choice only. Whatever you choose, make sure that you create this configuration in a new, empty directory!
 
@@ -136,7 +134,7 @@ The build configuration can be customized by providing additional arguments to c
 * By default, FABM is compiled as "release" version. That is, compiled code will be optimized to maximize performance and it will not contain debug information. If you instead want to compile a "debug" version, add argument `-DCMAKE_BUILD_TYPE=Debug`.
 * The build configuration defines where the compiled FABM files will be installed. By default, this is `~/local/fabm/<HOSTNAME>`, under which `lib` and `include` subdirectories will be created. If you want to change the installation directory, you can do so by adding `-DCMAKE_INSTALL_PREFIX=<PATH>` in the call to cmake. Here, `<PATH>` is the directory where the FABM files (include files, libraries) for the currently selected host should be installed.
 
-#### Building
+## Building
 
 After cmake has created your build configuration, building the code is usually easy:
 
@@ -146,7 +144,7 @@ make
 
 This builds the FABM libraries (and for some hosts, executables). These are placed in the build configuration directory.
 
-#### Installing
+## Installing
 
 Installation copies all files associated with FABM (libraries, Fortran module files) to their appropriate locations. This is done by executing:
 
@@ -154,7 +152,7 @@ Installation copies all files associated with FABM (libraries, Fortran module fi
 make install
 ```
 
-### Building FABM with multiple compilers
+# Building FABM with multiple compilers
 
 The default installation directory of FABM (e.g., `~/local/fabm/<HOSTNAME>`) does not reference the name of the Fortran compiler used. Therefore, builds with different compilers will install in the same directory. If you consecutively build and install FABM with different Fortran compilers, only the final build/install will be left in the installation directory.
 
