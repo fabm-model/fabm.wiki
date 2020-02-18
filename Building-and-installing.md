@@ -4,6 +4,7 @@
 
 To build FABM, you need:
 
+1. The [FABM source code](../Obtaining-the-source-code)
 1. [CMake](https://cmake.org) 3.0 or later
 2. A [supported Fortran compiler](#supported-compilers)
 
