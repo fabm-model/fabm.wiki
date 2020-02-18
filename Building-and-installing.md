@@ -8,11 +8,11 @@ You will need:
 2. [CMake](https://cmake.org) 3.0 or later
 3. A [supported Fortran compiler](#supported-compilers)
 
-If you are embedding FABM in a hydrodynamic model, that host may have additional requirements of its own. Discussing these is beyond the scope of this guide. However, it is worth noting that if your host uses [NetCDF](http://www.unidata.ucar.edu/software/netcdf), you will need a version of the NetCDF library that was compiled with the same Fortran compiler you will use to compile FABM. For Intel Visual Fortran on Windows, pre-compiled NetCDF libraries are available [here](/BoldingBruggeman/netcdf3/releases).
+If you are embedding FABM in a hydrodynamic model, that may have additional requirements of its own. Discussing these is beyond the scope of this guide. However, it is worth noting that if your host uses [NetCDF](http://www.unidata.ucar.edu/software/netcdf), you will need a version of the NetCDF library that was compiled with the same Fortran compiler you will use to compile FABM. For Intel Visual Fortran on Windows, pre-compiled NetCDF libraries are available [here](/BoldingBruggeman/netcdf3/releases).
 
 ## Building and installing
 
-*Before you begin:* if the host you aim to use FABM with is listed in the right-hand panel under "User guide", "Specific hosts", then start there as custom installation instructions are usually available. The following instructions show how to build FABM as a library, which can then be linked against when building the host itself.
+*Before you begin:* if your target host is listed in the right-hand panel under "User guide", "Specific hosts", then start there as custom installation instructions are usually available. The following instructions show how to build FABM as a library, which can then be linked against when building the host itself.
 
 FABM uses a build system based on [CMake](http://www.cmake.org). CMake in turn generates platform-specific build systems, for instance make files on Linux, and Visual Studio solutions on Windows.
 
