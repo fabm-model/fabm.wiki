@@ -1,12 +1,12 @@
 # Prerequisites
 
-In order to be able to build FABM, the following three conditions must be met:
+In order to be able to build FABM, you need:
 
-1. [CMake](https://cmake.org) 2.8.8 or later must be installed.
-2. A [supported Fortran 2003 compiler](#supported-compilers) must be installed, working and in the user's `PATH`.
-3. If you aim to use FABM with a host that uses [NetCDF](http://www.unidata.ucar.edu/software/netcdf) (most hosts, but not needed for the Python host, and optional for the 0d driver), you need a version of the NetCDF library that was compiled with the same Fortran compiler you will use to compile FABM. For Intel Visual Fortran on Windows, pre-compiled NetCDF libraries are provided.
+1. [CMake](https://cmake.org) 3.0 or later
+2. A [supported Fortran 2003 compiler](#supported-compilers)
 
-Make sure these conditions are met before continuing. Questions related to getting the prerequisites in place do NOT belong on the FABM mailing lists.
+If you are embedding FABM in a hydrodynamic model, that host may have additional requirements of its own. Discussing these is beyond the scope of this guide. However, it is worth noting that if your host uses [NetCDF](http://www.unidata.ucar.edu/software/netcdf), you will need a version of the NetCDF library that was compiled with the same Fortran compiler you will use to compile FABM. For Intel Visual Fortran on Windows, pre-compiled NetCDF libraries are available [here](/BoldingBruggeman/netcdf3/releases).
+
 ## Supported compilers
 
 FABM has been compiled with the following compilers: 
