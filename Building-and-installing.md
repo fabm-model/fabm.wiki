@@ -1,15 +1,15 @@
 # Prerequisites
 
-In order to be able to build FABM, you need:
+To build FABM, you need:
 
 1. [CMake](https://cmake.org) 3.0 or later
-2. A [supported Fortran 2003 compiler](#supported-compilers)
+2. A [supported Fortran compiler](#supported-compilers)
 
 If you are embedding FABM in a hydrodynamic model, that host may have additional requirements of its own. Discussing these is beyond the scope of this guide. However, it is worth noting that if your host uses [NetCDF](http://www.unidata.ucar.edu/software/netcdf), you will need a version of the NetCDF library that was compiled with the same Fortran compiler you will use to compile FABM. For Intel Visual Fortran on Windows, pre-compiled NetCDF libraries are available [here](/BoldingBruggeman/netcdf3/releases).
 
 ## Supported compilers
 
-FABM has been compiled with the following compilers: 
+FABM needs a compiler that supports at least the Fortran 2003 standard. The following have been found to work: 
 
 |Compiler|Notes|
 |---|---|
@@ -24,15 +24,11 @@ If you experience problems with any of the above compilers, or have found that F
 
 # Building and installing
 
+*Before you begin:* if the host you aim to use FABM with is listed in the right-hand panel under "User guide", "Specific hosts", then start there as custom installation instructions are usually available.
+
 FABM uses a build system based on [CMake](http://www.cmake.org). CMake in turn generates platform-specific build systems, for instance make files on Linux, and Visual Studio solutions on Windows.
 
-## Quick start
-
-Foremost, if the host you aim to use FABM with is listed in the right-hand panel under "User guide", "Specific hosts", then start there as custom installation instructions are usually available.
-
-### The FABM library
-
-For host that do not use CMake, FABM must be built as a library. This library can then be linked against when building the host itself.
+For hosts that do not use CMake, FABM must be built as a library. This library can then be linked against when building the host itself.
 
 | CMake setting | value |
 |---|---|
