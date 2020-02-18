@@ -26,12 +26,12 @@ make install
 Here, `<HOSTNAME>` is the name of the host that FABM is built for; it must match the name of one of the subdirectories under `<FABMDIR>/src/drivers`.
 
 On Windows:
-* open CMake (cmake-gui)
-* set "Where is the source code" to <FABMDIR>
+* open "CMake (cmake-gui)"
+* set "Where is the source code" to `<FABMDIR>`
 * pick an empty directory for "Where to build the binaries"
-* Click "Generate"
-* Set `FABM_HOST` to the name of the host (hydrodynamic model) you want to build FABM for
 * Click "Configure"
+* Set `FABM_HOST` to the name of the host (hydrodynamic model) you want to build FABM for
+* Click "Generate"
 
 Further details can be found [below](#Step by step: Windows)
 
