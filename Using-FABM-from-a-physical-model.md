@@ -17,7 +17,7 @@ First, create the file [`<FABMDIR>/src/drivers/<HOSTNAME>/fabm_driver.h`](#speci
 Now build FABM by creating a directory to build in (typically outside the source tree), and within that, execute:
 
 ```bash
-cmake <FABMDIR>/src -DFABM_HOST=<HOSTNAME>
+cmake <FABMDIR> -DFABM_HOST=<HOSTNAME>
 make install
 ```
 
@@ -103,7 +103,7 @@ First, create the file [`<FABMDIR>/src/drivers/<HOSTNAME>/fabm_driver.h`](#speci
 Now build FABM by creating a directory to build in (typically outside the source tree), and within that, execute:
 
 ```bash
-cmake <FABMDIR>/src -DFABM_HOST=<HOSTNAME>
+cmake <FABMDIR> -DFABM_HOST=<HOSTNAME>
 make install
 ```
 
