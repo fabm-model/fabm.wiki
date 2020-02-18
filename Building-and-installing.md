@@ -23,7 +23,7 @@ cmake <FABMDIR> -DFABM_HOST=<HOSTNAME>
 make install
 ```
 
-Here, `<HOSTNAME>` is the name of the host that FABM is built for; it must match the name of one of the subdirectories under `<FABMDIR>/src/drivers`.
+Here, `<HOSTNAME>` is the name of the host that FABM is built for; it must match the name of one of the subdirectories under `<FABMDIR>/src/drivers`. Cmake will try to auto-detect your Fortran compiler and it will tell you which one it has selected. If this is not the right one, override it by adding `-DCMAKE_Fortran_COMPILER=<COMPILER_EXECUTABLE>` in the call to cmake.
 
 On Windows:
 * open "CMake (cmake-gui)"
@@ -33,7 +33,7 @@ On Windows:
 * Set `FABM_HOST` to the name of the host (hydrodynamic model) you want to build FABM for
 * Click "Generate"
 
-Further details can be found [below](#Step by step: Windows)
+Further details can be found [below](#step-by-step-windows).
 
 # Further information
 
