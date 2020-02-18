@@ -2,7 +2,7 @@
 
 ## Prerequisites
 
-To build FABM, you need:
+You will need:
 
 1. The [FABM source code](Obtaining-the-source-code)
 2. [CMake](https://cmake.org) 3.0 or later
