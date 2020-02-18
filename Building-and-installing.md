@@ -15,7 +15,7 @@ If you are embedding FABM in a hydrodynamic model, that host may have additional
 
 FABM uses a build system based on [CMake](http://www.cmake.org). CMake in turn generates platform-specific build systems, for instance make files on Linux, and Visual Studio solutions on Windows.
 
-###Linux
+### Linux
 
 ```bash
 mkdir ~/build/fabm && cd ~/build/fabm
@@ -23,11 +23,11 @@ cmake <FABMDIR> -DFABM_HOST=<HOSTNAME>
 make install
 ```
 
-This will create the FBAM lirbary and necessary include files at `~/local/fabm/<HOSTNAME>`.
+This will create the FABM library and necessary include files at `~/local/fabm/<HOSTNAME>`.
 
 In the above, `<HOSTNAME>` is the name of the host that FABM is built for; it must match the name of one of the subdirectories under `<FABMDIR>/src/drivers`. Cmake will try to auto-detect your Fortran compiler and tell you which one it has selected. If this is not the right one, override it by adding `-DCMAKE_Fortran_COMPILER=<COMPILER_EXECUTABLE>` in the call to cmake. Step-by-step instructions can be found [below](#step-by-step-linux-and-mac-os).
 
-###Windows
+### Windows
 
 * open "CMake (cmake-gui)"
 * set "Where is the source code" to `<FABMDIR>` and pick an empty directory for "Where to build the binaries"
