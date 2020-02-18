@@ -9,7 +9,7 @@ To build FABM, you need:
 
 If you are embedding FABM in a hydrodynamic model, that host may have additional requirements of its own. Discussing these is beyond the scope of this guide. However, it is worth noting that if your host uses [NetCDF](http://www.unidata.ucar.edu/software/netcdf), you will need a version of the NetCDF library that was compiled with the same Fortran compiler you will use to compile FABM. For Intel Visual Fortran on Windows, pre-compiled NetCDF libraries are available [here](/BoldingBruggeman/netcdf3/releases).
 
-# Building and installing
+## Building and installing
 
 *Before you begin:* if the host you aim to use FABM with is listed in the right-hand panel under "User guide", "Specific hosts", then start there as custom installation instructions are usually available. For hosts that do not use CMake, FABM must be built as a library. This library can then be linked against when building the host itself.
 
