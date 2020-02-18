@@ -29,7 +29,7 @@ On Windows:
 * open "CMake (cmake-gui)"
 * set "Where is the source code" to `<FABMDIR>`
 * pick an empty directory for "Where to build the binaries"
-* Click "Configure"
+* Click "Configure" and select a Fortran compiler
 * Set `FABM_HOST` to the name of the host (hydrodynamic model) you want to build FABM for
 * Click "Generate"
 
