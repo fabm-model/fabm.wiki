@@ -72,3 +72,11 @@ fabm_get_light_extinction
 fabm_get_albedo
 fabm_get_drag
 fabm_get_light
+
+## Call order when retrieving source terms
+
+1. Before you retrieve model source terms (`model%get_interior_sources`, `model%get_bottom_sources`, `model%get_surface_sources`), you must call `model%prepare_inputs`. This ensures that all variables that the source routines depend on are computed. This replaces calls to `fabm_update_time`, `fabm_get_light_extinction`, `fabm_get_light`, which together achieved the same in the past.
+2. The routines that return sources (`model%get_interior_sources`, `model%get_bottom_sources`, `model%get_surface_sources`) can be called in any order.
+3. After you retrieve model source terms, you must call `model%finalize_outputs`. This ensures that diagnostics unrelated to source routines are computed.
+
+Both `model%prepare_inputs` and `model%finalize_outputs` operate over the entire model domain. They do not take any arguments.
