@@ -38,8 +38,10 @@ As soon as the model object is created (by calling `fabm_create_model`), access 
 | Old syntax                                | New syntax                           |
 | ----------------------------------------- | ------------------------------------ |
 | fabm_initialize(model, ...)               | model%initialize(...)                |
+| fabm_finalize(model, ...)                 | model%finalize(...)                  |
 | fabm_set_domain(model, ...)               | model%set_domain(...)                |
-| fabm_check_ready(model, ...)              | model%start(...)                     |
+| fabm_set_mask(model, ...)                 | model%set_mask(...)                  |
+| fabm_check_ready(model, ...)              | *model%start(...)*                   |
 | fabm_initialize_state(model, ...)         | model%initialize_interior_state(...) |
 | fabm_initialize_surface_state(model, ...) | model%initialize_surface_state(...)  |
 | fabm_initialize_bottom_state(model, ...)  | model%initialize_bottom_state(...)   |
@@ -52,6 +54,17 @@ As soon as the model object is created (by calling `fabm_create_model`), access 
 | fabm_check_bottom_state(model, ...)       | model%check_bottom_state(...)        |
 | fabm_get_conserved_quantities(model, ...) | model%get_interior_conserved_quantities(...) |
 | fabm_get_horizontal_conserved_quantities(model, ...) | model%get_horizontal_conserved_quantities(...) |
+| fabm_link_interior_data(model, ...)       | model%link_interior_data(...)       |
+| fabm_link_horizontal_data(model, ...)     | model%link_horizontal_data(...)       |
+| fabm_link_scalar(model, ...)              | model%link_scalar(...)       |
+| fabm_link_interior_state_data(model, ...)       | model%link_interior_state_data(...)       |
+| fabm_link_bottom_state_data(model, ...)       | model%link_bottom_state_data(...)       |
+| fabm_link_surface_state_data(model, ...)       | model%link_surface_state_data(...)       |
+| fabm_get_interior_data(model, ...)      | model%get_interior_data(...)       |
+| fabm_get_horizontal_data(model, ...)      | model%get_horizontal_data(...)       |
+| fabm_get_scalar_data(model, ...)      | model%get_scalar_data(...)       |
+| fabm_get_interior_diagnostic_data(model, ...)      | model%get_interior_diagnostic_data(...)       |
+| fabm_get_horizontal_diagnostic_data(model, ...)      | model%get_horizontal_diagnostic_data(...)       |
 
 The following are removed altogether:
 
