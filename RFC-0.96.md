@@ -68,10 +68,10 @@ As soon as the model object is created (by calling `fabm_create_model`), access 
 
 The following are removed altogether:
 
-fabm_get_light_extinction
-fabm_get_albedo
-fabm_get_drag
-fabm_get_light
+* fabm_get_light_extinction
+* fabm_get_albedo
+* fabm_get_drag
+* fabm_get_light
 
 ## Call order when retrieving source terms
 
