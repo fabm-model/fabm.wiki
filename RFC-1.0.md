@@ -1,3 +1,5 @@
+[The changes below are currently implemented in a separate branch: `1.0rc1`]
+
 # Request For Comments: FABM 1.0
 
 FABM 1.0 includes changes to the host API, that is, the set of routines that link FABM and its host (typically a hydrodynamic model). These changes are designed to simplify the API, eliminate inconsistencies, and at the same time make the API more powerful. **The FABM couplers developed for most hydrodynamic models will require small changes to become compatible with FABM 1.0.** This update does not change FABM's biogeochemical API. Biogeochemical models included in/linked to FABM therefore do not require any change.
