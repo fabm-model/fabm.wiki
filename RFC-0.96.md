@@ -2,11 +2,7 @@
 
 # Request For Comments: FABM API 1.0
 
-This is the first update in preparation for the 1.0 release of FABM. It includes changes to FABM's host API, that is, the set of interfaces that link FABM and its host (typically a hydrodynamic model). These changes are designed to simplify the API, eliminate inconsistencies, and at the same time make the API more powerful. **The FABM couplers developed for most hydrodynamic models will require small changes to become compatible with FABM 0.96.** As the 0.96 update does not change FABM's biogeochemical API, biogeochemical models included in/linked to FABM do not require any change at this time.
-
-## Backward compatibility
-
-The biogeochemical APIs (the set of routines linking FABM and biogeochemistry) are not affected. Thus, existing biogeochemical code will function as before. ****However, changes to the host API (the set of routines for communication between FABM and a hydrodynamic model) are not backward compatible, as described below.****
+FABM 1.0 includes changes to FABM's host API, that is, the set of interfaces that link FABM and its host (typically a hydrodynamic model). These changes are designed to simplify the API, eliminate inconsistencies, and at the same time make the API more powerful. **The FABM couplers developed for most hydrodynamic models will require small changes to become compatible with FABM 0.96.** As the 1.0 update does not change FABM's biogeochemical API, biogeochemical models included in/linked to FABM do not require any change at this time.
 
 To facilitate migration to the new FABM version, a new `fabm_v0_compatibility` module has been created that makes many APIs available under their original names. By adding `use fabm_v0_compatibility` you can minimize the changes needed to get your host working with FABM 1.0. However, this is not a long term solution. This compatibility module will ultimately disappear and we therefore recommend you move to the new conventions outlined below.
 
