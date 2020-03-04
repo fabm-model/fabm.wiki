@@ -19,7 +19,7 @@ By placing that early in your source code, users with a pre-1.0 FABM version wil
 
 ## Renamed public methods and types
 
-To ensure that `use fabm` does not import names that might already exist in the host namespace, all public FABM types are prefixed with `type_fabm_`, just like public methods are prefixed with `fabm_`. Additional name changes are implemented for consistency (`type_bulk_variable_id`) and simplicity (`type_external_variable`, `type_horizontal_state_variable_info`).
+To guarantee that `use fabm` does not import names that already exist in the host namespace, all public FABM types are prefixed with `type_fabm_`, just like public methods are prefixed with `fabm_`. Additional name changes are implemented for consistency (`type_bulk_variable_id`) and simplicity (`type_external_variable`, `type_horizontal_state_variable_info`).
 
 | Old name                            | New name                            |
 | ----------------------------------- | ----------------------------------- |
