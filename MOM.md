@@ -42,7 +42,7 @@ git clone https://github.com/BoldingBruggeman/mom.git -b 5.1.0-fabm
 
 This will create a new `mom` directory with the MOM5 source code.
 
-Then follow the [MOM quickstart instructions](http://mom-ocean.org/web/docs/project/quickstart) to compile, with two changes to your template file (`<MOMDIR>/bin/mkmf.template.*`):
+Then follow the [MOM quickstart instructions](https://mom-ocean.github.io/docs/quick-start-guide/) to compile, with two changes to your template file (`<MOMDIR>/bin/mkmf.template.*`):
 * add the line `INCLUDE += -I$(HOME)/local/fabm/mom5/include` below the line that first sets the include directories (it starts with `INCLUDE =`)
 * add the line `LIBS += -L$(HOME)/local/fabm/mom5/lib -lfabm` below the lines that first set `LIB` (they start with `LIB :=`)
 
