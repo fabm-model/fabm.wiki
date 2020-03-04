@@ -2,7 +2,13 @@
 
 # Request For Comments: FABM 1.0
 
-FABM 1.0 includes changes to the host API, that is, the set of routines that link FABM and its host (typically a hydrodynamic model). These changes are designed to simplify the API, eliminate inconsistencies, and at the same time make the API more powerful. **The FABM couplers developed for most hydrodynamic models will require small changes to become compatible with FABM 1.0.** This update does not change FABM's biogeochemical API. Biogeochemical models included in/linked to FABM therefore do not require any change.
+FABM 1.0 includes changes to the host API, that is, the set of routines that link FABM and its host (typically a hydrodynamic model). These changes are designed to simplify the API, eliminate inconsistencies, and at the same time make the API more powerful. **The FABM couplers developed for most hydrodynamic models will require small changes to become compatible with FABM 1.0.**
+
+FABM's biogeochemical API stays the same, which means biogeochemical models included in/linked to FABM do not require changes. However, FABM 1.0 does finally drop support for reading its configuration from namelists (fabm.nml); this functionality has been superseded by a yaml-based system (fabm.yaml) in 2013. Biogeochemical models that exclusively support namelist-based configuration will need an update to use yaml.
+
+The remainder of this document describes the changes to the host API.
+
+## Host API: backward compatibility
 
 Almost all changes ([but not all](#call-order-when-retrieving-source-terms)) are name changes of existing variables and procedures. To facilitate migration to the new FABM version, a new `fabm_v0_compatibility` module has been created that makes many host APIs available under their original names. By adding `use fabm_v0_compatibility` you can minimize the changes needed to get your host working with FABM 1.0. However, this is not a long-term solution. The compatibility module will ultimately be removed. We therefore recommend you adopt the conventions outlined below as soon as possible.
 
