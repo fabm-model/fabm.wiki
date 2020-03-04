@@ -27,7 +27,7 @@ Developer guide
 
 Updates
 
-   * [Request For Comments: FABM API 0.96](RFC-0.96)
+   * [Request For Comments: FABM API 0.96](RFC-1.0)
 
 [Support](Support)  
 [How to cite](How-to-cite)  
