@@ -4,6 +4,23 @@
 
 This is the first update in preparation for the 1.0 release of FABM. It includes changes to FABM's host API, that is, the set of interfaces that link FABM and its host (typically a hydrodynamic model). These changes are designed to simplify the API, eliminate inconsistencies, and at the same time make the API more powerful. **The FABM couplers developed for most hydrodynamic models will require small changes to become compatible with FABM 0.96.** As the 0.96 update does not change FABM's biogeochemical API, biogeochemical models included in/linked to FABM do not require any change at this time.
 
+## Backward compatibility
+
+The biogeochemical APIs (the set of routines linking FABM and biogeochemistry) are not affected. Thus, existing biogeochemical code will function as before. However, changes to the host API (the set of routines for communication between FABM and a hydrodynamic model) are _not_ backward compatible, as describe below.
+
+To facilitate migration to the new FABM version, a new `fabm_v0_compatibility` module has been created that makes many APIs available under their original names. By adding `use fabm_v0_compatibility` you can minimize the changes needed to get your host working with FABM 1.0. However, this is not a long term solution. This compatibility module will ultimately disappear and we therefore recommend you move to the new conventions outlined below.
+
+You can detect which FABM version is used at compile time: preprocessor symbol `_FABM_API_VERSION_` will be 1 for FABM 1.0, and 0 for earlier versions. Thus, after migrating your coupler to FABM 1.0, you can add something like
+
+```
+#include fabm_version.h
+#if _FABM_API_VERSION_ < 1
+#  error You need FABM 1.0 or later
+#endif
+```
+
+By placing that early in your source code, the user will eb informed about the need for a recent FABM, instead of getting a large number of errors about undefined symbols.
+
 ## Renamed public methods and types
 
 To ensure that `use fabm` does not import names that might already exist in the host namespace, all public FABM types are prefixed with `type_fabm_`, just like public methods are prefixed with `fabm_`. Additional name changes are implemented for consistency (`type_bulk_variable_id`) and simplicity (`type_external_variable`, `type_horizontal_state_variable_info`).
