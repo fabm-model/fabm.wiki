@@ -5,7 +5,7 @@ FABM comes with a "pyfabm" package for [the Python programming language](http://
 First, obtain the FABM code from GitHub. You can either [download the latest official release of the source code as a zip or tar.gz file](../releases), or [check out the current developer's version of the code from its git repository](..) (recommended!)
 
 You will need:
-* [CMake](http://www.cmake.org), version 2.8.11 or later
+* [CMake](http://www.cmake.org), version 3.0 or later
 * Python 2.7 or Python 3.4 or later
 * [pip](https://pip.pypa.io) (installed by default with Python 2 >= 2.7.9 or Python 3 >= 3.4)
 * [wheel](https://pypi.org/project/wheel/) (install with `python -m pip install --user wheel`)
