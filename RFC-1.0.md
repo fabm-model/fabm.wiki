@@ -94,7 +94,7 @@ The following are removed altogether:
 
 ## Call order when retrieving source terms
 
-Calls to FABM for a single model time step must be encapsulated with a call to `prepare_inputs` at the start and a call to `finalize_outputs` at the end.
+Calls to FABM within a single model time step must be encapsulated between a call to `prepare_inputs` and a call to `finalize_outputs`.
 
 1. Before you retrieve model source terms (`model%get_interior_sources`, `model%get_bottom_sources`, `model%get_surface_sources`), you must call `model%prepare_inputs`. This ensures that all variables that the source routines depend on are computed. This replaces calls to `fabm_update_time`, `fabm_get_light_extinction`, `fabm_get_light`, which together achieved the same in the past. `model%prepare_inputs` optionally takes arguments for the current time, year, month, day, just like `fabm_update_time` did before.
 2. The routines that return sources (`model%get_interior_sources`, `model%get_bottom_sources`, `model%get_surface_sources`) can be called in any order.
