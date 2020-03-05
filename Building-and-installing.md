@@ -35,7 +35,7 @@ In the above, `<HOSTNAME>` is the name of the host that FABM is built for; it mu
 * Click "Configure" and select a Fortran compiler
 * Set `FABM_HOST` to the name of the host (hydrodynamic model) you want to build FABM for
 * Click "Generate"
-* Go yo your build directory and either open your solution file (if you picked Visual Studio as compiler) or run `make`
+* Go to your build directory and either open your solution file (if you picked Visual Studio as compiler) or run `make`
 
 Step-by-step instructions can be found [below](#step-by-step-windows).
 
