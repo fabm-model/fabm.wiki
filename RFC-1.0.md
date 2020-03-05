@@ -10,7 +10,7 @@ The remainder of this document describes the changes to the host API.
 
 ## Host API: backward compatibility
 
-Almost all changes ([but not all](#call-order-when-retrieving-source-terms)) are name changes of existing variables and procedures. To facilitate migration to the new FABM version, a new `fabm_v0_compatibility` module has been created that makes many host APIs available under their original names. By adding `use fabm_v0_compatibility` you can minimize the changes needed to get your host working with FABM 1.0. However, this is not a long-term solution. The compatibility module will ultimately be removed. We therefore recommend you adopt the conventions outlined below as soon as possible.
+Most changes are name changes of existing variables and procedures. To facilitate migration to the new FABM version, a new `fabm_v0_compatibility` module has been created that makes many host APIs available under their original names. By adding `use fabm_v0_compatibility` you can minimize the changes needed to get your host working with FABM 1.0. However, this is not a long-term solution. The compatibility module will ultimately be removed. We therefore recommend you adopt the conventions outlined below as soon as possible.
 
 You can detect which FABM version is used at compile time: preprocessor symbol `_FABM_API_VERSION_` will be 1 for FABM 1.0, and 0 for earlier versions. Thus, after migrating your coupler to FABM 1.0, you can include something like this:
 
