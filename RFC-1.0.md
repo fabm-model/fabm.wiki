@@ -4,7 +4,7 @@
 
 FABM 1.0 includes changes to the host API, that is, the set of routines that link FABM and its host (typically a hydrodynamic model). These changes are designed to simplify the API, eliminate inconsistencies, and at the same time make the API more powerful. **The FABM couplers developed for most hydrodynamic models will require small changes to become compatible with FABM 1.0.**
 
-FABM's biogeochemical API stays the same, which means **most biogeochemical models included in/linked to FABM do not require changes**. They will always compile. However, FABM 1.0 does finally drop support for reading its configuration from namelists (fabm.nml); this functionality has been superseded by a yaml-based system (fabm.yaml) already in 2014. Biogeochemical models that exclusively support namelist-based configuration will need an update to use yaml.
+FABM's biogeochemical API stays the same, which means **most biogeochemical models included in/linked to FABM do not require changes**. They will always compile. However, FABM 1.0 does finally drop support for reading its configuration from namelists (fabm.nml); this functionality has been superseded by a yaml-based system (fabm.yaml) already in 2014. Biogeochemical models that exclusively support namelist-based configuration will need an update to use yaml. Without this update they will compile but not be configurable.
 
 The remainder of this document describes the changes to the host API.
 
