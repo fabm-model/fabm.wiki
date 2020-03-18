@@ -10,7 +10,9 @@ FABM's biogeochemical API stays the same, which means **most biogeochemical mode
 
 The remainder of this document describes the changes to the host API.
 
-## Host API: backward compatibility
+## Host API
+
+### Backward compatibility
 
 Most changes are name changes of existing variables and procedures. To facilitate migration to the new FABM version, a new `fabm_v0_compatibility` module has been created that makes many host APIs available under their original names. By adding `use fabm_v0_compatibility` you can minimize the changes needed to get your host working with FABM 1.0. However, this is not a long-term solution. The compatibility module will ultimately be removed. We therefore recommend you adopt the conventions outlined below as soon as possible.
 
@@ -25,7 +27,7 @@ You can detect which FABM version is used at compile time: preprocessor symbol `
 
 By placing that early in your source code, users with a pre-1.0 FABM version will be told about the need to upgrade to a new version, instead of getting a large number of errors about undefined symbols.
 
-## Renamed public methods and types
+### Renamed public methods and types
 
 To guarantee that `use fabm` does not import names that already exist in the host namespace, all public FABM types are prefixed with `type_fabm_`, just like public methods and variables are prefixed with `fabm_`. Additional name changes are implemented for consistency (`type_bulk_variable_id`) and simplicity (`type_external_variable`, `type_horizontal_state_variable_info`).
 
@@ -39,7 +41,7 @@ To guarantee that `use fabm` does not import names that already exist in the hos
 | type_scalar_variable_id             | type_fabm_scalar_variable_id        |
 | standard_variables                  | fabm_standard_variables             |
 
-## Model creation
+### Model creation
 
 To improve the performance of object-oriented access to a FABM model, it needs to be declared as class pointer, for instance:
 
@@ -53,7 +55,7 @@ to
 
 `model => fabm_create_model(...)`
 
-## Access API methods through the model object
+### Access API methods through the model object
 
 As soon as the model object is created (by calling `fabm_create_model`), FABM APIs should be accessed through the model's type-bound procedures. Typically, this means that calls such as `call fabm_set_domain(model, ...)` need to be replaced by `call model%set_domain(...)`.
 
@@ -95,7 +97,7 @@ The following are removed altogether:
 * fabm_get_drag
 * fabm_get_light
 
-## Call order when retrieving source terms
+### Call order when retrieving source terms
 
 Calls to FABM within a single model time step must be encapsulated between a call to `prepare_inputs` and a call to `finalize_outputs`.
 
