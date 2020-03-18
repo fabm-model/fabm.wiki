@@ -2,13 +2,11 @@
 
 # Request For Comments: FABM 1.0
 
-FABM 1.0 is designed to become the first long-term stable release: it standardises the application programming interfaces (APIs) that have been developed over the past 11 years and eliminates any inconsistencies and duplication of functionality.
+FABM 1.0 is designed to become the first long-term stable release: it standardises the application programming interfaces (APIs) that have been developed over the past 11 years and eliminates any inconsistencies and duplication of functionality. This affects the host API, that is, the set of routines that link FABM and its host (typically a hydrodynamic model). **The FABM couplers developed for most hydrodynamic models will require small changes to become compatible with FABM 1.0.** *Biogeochemical models included in/linked to FABM do not require changes if they follow coding convention that have been in place since 2015**. However, some functionality that has been deprecated for a long time (e.g., namelists-based configuration) is now removed. Biogeochemical models that rely on that will need an update.
 
-This affects the host API, that is, the set of routines that link FABM and its host (typically a hydrodynamic model). **The FABM couplers developed for most hydrodynamic models will require small changes to become compatible with FABM 1.0.**
+## Biogeochemical API
 
-FABM's biogeochemical API stays the same, which means **most biogeochemical models included in/linked to FABM do not require changes**. However, FABM 1.0 does finally drop support for reading its configuration from namelists (fabm.nml); this functionality has been superseded by a yaml-based system (fabm.yaml) already in 2014. Biogeochemical models that exclusively support namelist-based configuration will need an update to use yaml. Without this update they will still compile but not be configurable (argument `configunit` will always be -1).
-
-The remainder of this document describes the changes to the host API.
+FABM 1.0 finally drops support for reading its configuration from namelists (fabm.nml); this functionality has been superseded by a yaml-based system (fabm.yaml) already in 2014. Biogeochemical models that exclusively support namelist-based configuration will need an update to use yaml. Without this update they will still compile but not be configurable (argument `configunit` will always be -1).
 
 ## Host API
 
