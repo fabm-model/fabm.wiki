@@ -55,7 +55,7 @@ to
 
 `model => fabm_create_model(...)`
 
-The `fabm_create_model` fucntion is available from the main `fabm` module. You no longer need to import `fabm-config`.
+The `fabm_create_model` fucntion is available from the main `fabm` module. You no longer need to import `fabm_config`.
 
 ### Access API methods through the model object
 
