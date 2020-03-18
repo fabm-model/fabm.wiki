@@ -2,7 +2,7 @@
 
 # Request For Comments: FABM 1.0
 
-FABM 1.0 is designed to become the first long-term stable release: it standardised the application programming interfaces (APIs) that have been developed over the past 11 years and eliminates any inconsistencies and duplication of functionality.
+FABM 1.0 is designed to become the first long-term stable release: it standardises the application programming interfaces (APIs) that have been developed over the past 11 years and eliminates any inconsistencies and duplication of functionality.
 
 This affects the host API, that is, the set of routines that link FABM and its host (typically a hydrodynamic model). **The FABM couplers developed for most hydrodynamic models will require small changes to become compatible with FABM 1.0.**
 
