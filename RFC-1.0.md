@@ -6,7 +6,7 @@ FABM 1.0 is designed to become the first long-term stable release: it standardis
 
 ## Biogeochemical API
 
-FABM 1.0 finally drops support for reading its configuration from namelists (fabm.nml); this functionality has been superseded by a yaml-based system (fabm.yaml) already in 2014. Biogeochemical models that exclusively support namelist-based configuration will need an update to use yaml. Without this update they will still compile but not be configurable (argument `configunit` will always be -1).
+FABM 1.0 finally drops support for reading its configuration from namelists (fabm.nml); this functionality has been superseded by a yaml-based system (fabm.yaml) already in 2014. Biogeochemical models that _exclusively_ support namelist-based configuration will need an update to use yaml. Without this update they will still compile but not be configurable (argument `configunit` will always be -1).
 
 In addition, FABM 1.0 drops a large number of aliases for preprocessor macros. This includes for instance `_SET_ODE_BEN_`, which has been replaced by `_SET_BOTTOM_ODE_` in 2013.
 
@@ -40,6 +40,8 @@ To guarantee that `use fabm` does not import names that already exist in the hos
 | type_horizontal_variable_id         | type_fabm_horizontal_variable_id    |
 | type_scalar_variable_id             | type_fabm_scalar_variable_id        |
 | standard_variables                  | fabm_standard_variables             |
+
+Note that `fabm_standard_variables` in the above is the object with all of FABM's predefined standard variables (e.g, `fabm_standard_variables%temperature`). `fabm_standard_variables` is _also_ the name of a module. However, all relevant variables in that module are exposed by the `fabm` and `fabm_types` modules, which means you should not need to `use fabm_standard_variables`. Thus there is not chance for name clashes.
 
 ### Model creation
 
