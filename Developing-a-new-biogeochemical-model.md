@@ -373,7 +373,7 @@ Biogeochemical processes often depend on the physical environment, i.e., on ligh
 FABM offer two means to define dependencies: 
 
   * by a known ["standard variable"](List_of_standard_variables) with well-defined meaning. For instance: temperature, salinity, pressure, photosynthetically active radiation, wind speed, bottom stress. 
-  * by custom variable name, units, and long name. At run-time, the user must link this dependency to a variable provided by the physical host model or by other biogeochemical model. This is specified in [`fabm.yaml`](Setting-up-a-simulation), in the coupling section of the biogeochemical model that owns the dependency.
+  * by custom variable name, units, and long name. At run-time, the user must link this dependency to a variable provided by the physical host model or by other biogeochemical model. This is specified in [`fabm.yaml`](Setting-up-a-simulation), in the coupling section of the biogeochemical model that has registered the dependency.
 
 It is recommended to use references to standard variables whenever possible. 
 
