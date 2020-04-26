@@ -100,6 +100,16 @@ The following are removed altogether:
 * fabm_get_albedo
 * fabm_get_drag
 * fabm_get_light
+* model%set_surface_index
+* model%set_bottom_index (unless `_FABM_BOTTOM_INDEX_` is -1)
+
+### Domain extents and set_bottom_index/set_surface_index
+
+As before, the extents of the spatial domain are set with `model%set_domain`. Optionally, you can now also set the active domain by calling `model%set_domain_start` with the first active index for each dimension (default: 1) and calling `model%set_domain_stop` with the last active index for each dimension (default: the dimension size provided to `set_domain`). The extents of the active domain also determines the index of the surface and bottom layers, which is why `model%set_surface_index` and `model%set_bottom_index` have been removed (the latter is removed only if `FABM_BOTTOM_INDEX_` is not -1).
+
+Note that the full domain extents provided to `set_domain` determine the shape of all arrays provided to the `link_data` family of routines, and the shape of all diagnostics provided by FABM. Conversely, the _active_ domain determines for which grid cells FABM will compute biogeochemical properties (e.g., sources). This distinction can be useful: for instance, the full domain may include halo zones that are excluded from the active domain, and thus, from computation.
+
+These APIs are deprecated, except 
 
 ### Call order when retrieving source terms
 
