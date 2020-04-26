@@ -117,4 +117,4 @@ Calls to FABM within a single model time step must be encapsulated between a cal
 2. The routines that return sources (`model%get_interior_sources`, `model%get_bottom_sources`, `model%get_surface_sources`) can be called in any order.
 3. After you retrieve model source terms, you must call `model%finalize_outputs`. This ensures that diagnostics unrelated to source routines are computed.
 
-Both `model%prepare_inputs` and `model%finalize_outputs` operate on the entire model domain. They therefore do not take spatial indices as argument.
+Both `model%prepare_inputs` and `model%finalize_outputs` operate on the entire active model domain. They therefore do not take spatial indices as argument.
