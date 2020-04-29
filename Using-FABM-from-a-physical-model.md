@@ -29,7 +29,6 @@ The following code demonstrates how to initialize and use FABM when you only hav
 
 ```fortran
 use fabm
-use fabm_config
 
 class (type_model), pointer :: model
 
@@ -117,7 +116,6 @@ The following code demonstrates how to initialize and use FABM when you only hav
 
 ```fortran
 use fabm
-use fabm_config
 
 class (type_model), pointer :: model
 
