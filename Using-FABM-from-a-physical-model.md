@@ -1,3 +1,5 @@
+**This page is currently being updated for the FABM 1.0 release**
+
 ## Getting started quickly
 
 ### 1D example
@@ -29,19 +31,15 @@ The following code demonstrates how to initialize and use FABM when you only hav
 use fabm
 use fabm_config
 
-type (type_model) :: model
+class (type_model), pointer :: model
 
 ! Initialize (reads FABM configuration from fabm.yaml)
 ! After this the number of set of biogeochemical variables is fixed.
 ! (access variable metadata in model%state_variables, model%diagnostic_variables)
-call fabm_create_model_from_yaml_file(model)
+model => fabm_create_model()
 
 ! Provide extents of the spatial domain (number of layers nz for a 1D column)
-call fabm_set_domain(model, nz)
-
-! Specify vertical index of surface and bottom
-call model%set_surface_index(1)
-call model%set_bottom_index(nz)
+call model%set_domain(model, nz)
 
 ! At this point (after the call to fabm_create_model_from_yaml_file), memory should be
 ! allocated to hold the values of all size(model%state_variables) state variables.
@@ -60,26 +58,32 @@ end do
 ! For this list, visit http://fabm.net/standard_variables
 call model%link_interior_data(standard_variables%temperature, temp)
 
-! Check whether FABM has all dependencies fulfilled
+! Complete initialization and check whether FABM has all dependencies fulfilled
 ! (i.e., whether all required calls to model%link_*_data have been made)
-call fabm_check_ready(model)
+call model%start()
 
 ! Initialize the tracers
 ! This sets the values of arrays sent to model%link_interior_state_data,
 ! in this case those contained in interior_state.
-call fabm_initialize_state(model, 1, nz)
+call model%initialize_interior_state(1, nz)
 
 ! At this point, initialization is complete.
 ! Routines below would typically be called every time step.
 
+! Prepare all fields FABM needs to compute source terms (e.g., light)
+call model%prepare_inputs()
+
 ! Retrieve tracer source terms (tracer units s-1).
 ! Array dy(1:nz,1:size(model%state_variables)) is assumed to be allocated.
 dy = 0
-call fabm_do(model, 1, nz, dy)
+call model%get_interior_sources(1, nz, dy)
 
 ! Retrieve vertical velocities (sinking, floating, active movement) in m s-1.
 ! Array w(1:nz, 1:size(model%state_variables)) is assumed to be allocated.
-call fabm_get_vertical_movement(model, 1, nz, w)
+call model%get_vertical_movement(1, nz, w)
+
+! Compute any remaining diagnostics
+call model%finalize_outputs()
 
 ! Here you would time-integrate the advection-diffusion-reaction equations
 ! of all tracers, combining the transport terms with the biogeochemical source
