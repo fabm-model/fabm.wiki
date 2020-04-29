@@ -30,7 +30,7 @@ The following code demonstrates how to initialize and use FABM when you only hav
 ```fortran
 use fabm
 
-class (type_model), pointer :: model
+class (type_fabm_model), pointer :: model
 
 ! Initialize (reads FABM configuration from fabm.yaml)
 ! After this the number of set of biogeochemical variables is fixed.
@@ -38,7 +38,7 @@ class (type_model), pointer :: model
 model => fabm_create_model()
 
 ! Provide extents of the spatial domain (number of layers nz for a 1D column)
-call model%set_domain(model, nz)
+call model%set_domain(nz)
 
 ! At this point (after the call to fabm_create_model), memory should be
 ! allocated to hold the values of all size(model%state_variables) state variables.
@@ -117,7 +117,7 @@ The following code demonstrates how to initialize and use FABM when you only hav
 ```fortran
 use fabm
 
-class (type_model), pointer :: model
+class (type_fabm_model), pointer :: model
 
 ! Initialize (reads FABM configuration from fabm.yaml)
 ! After this the number of set of biogeochemical variables is fixed.
@@ -163,16 +163,21 @@ end do
 ! Prepare all fields FABM needs to compute source terms (e.g., light)
 call model%prepare_inputs()
 
+! In the below, dy and w local to the j,k point being processed.
+! They would therefore need to be processed further within the loop to be included in
+! the host's advection-diffusion-reaction treatment.
+! Alternatively, the could be declared as (4D) global variables that are built up
+! in the loop and processed after.
 do k = 1, nz
    do j = 1, ny
       ! Retrieve tracer source terms (tracer units s-1).
       ! Array dy(1:nx, 1:size(model%state_variables)) is assumed to be allocated.
       dy = 0
-      call fabm_do(model, 1, nx, j, k, dy)
+      call model%get_interior_sources(1, nx, j, k, dy)
 
       ! Retrieve vertical velocities (sinking, floating, active movement) in m s-1.
       ! Array w(1:nx,1:size(model%state_variables)) is assumed to be allocated.
-      call fabm_get_vertical_movement(model, 1, nx, j, k, w)
+      call model%get_vertical_movement(1, nx, j, k, w)
    end do
 end do
 
