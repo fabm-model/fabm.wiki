@@ -368,22 +368,22 @@ Biogeochemical models may depend on variables that the physical host model canno
 ! Loop over additional named forcing fields that the user provides
 ! Below, the current variable is identified by "name"
 
-type (type_bulk_variable_id)       :: interior_id
+type (type_interior_variable_id)   :: interior_id
 type (type_horizontal_variable_id) :: horizontal_id
 type (type_scalar_variable_id)     :: scalar_id
 
-interior_id = model%get_bulk_variable_id(name)
-if (fabm_is_variable_used(interior_id)) then
+interior_id = model%get_interior_variable_id(name)
+if (model%is_variable_used(interior_id)) then
    ! Allocate an array to hold the data for this additional interior forcing variable
    call model%link_interior_data(interior_id, data)
 else
    horizontal_id = model%get_horizontal_variable_id(name)
-   if (fabm_is_variable_used(horizontal_id)) then
+   if (model%is_variable_used(horizontal_id)) then
       ! Allocate an array to hold the data for this additional horizontal forcing variable
       call model%link_horizontal_data(horizontal_id, horizontal_data)
    else
       scalar_id = model%get_scalar_variable_id(name)
-      if (fabm_is_variable_used(scalar_id)) then
+      if (model%is_variable_used(scalar_id)) then
          ! Ensure you have a real to hold the value for this additional scalar forcing variable
          call model%link_scalar(scalar_id, value)
       else
@@ -399,7 +399,7 @@ list could be defined by a type such as:
 
 ```fortran
 type type_node
-   type (type_bulk_variable_id)       :: interior_id
+   type (type_interior_variable_id)   :: interior_id
    type (type_horizontal_variable_id) :: horizontal_id
    type (type_scalar_variable_id)     :: scalar_id
    real(rk), allocatable :: data(...)
@@ -433,18 +433,18 @@ allocate(node)
 node%next => first_node
 first_node => node
 
-node%interior_id = model%get_bulk_variable_id(name)
-if (fabm_is_variable_used(node%interior_id)) then
+node%interior_id = model%get_interior_variable_id(name)
+if (model%is_variable_used(node%interior_id)) then
    ! Allocate node%data to hold the data for this additional interior forcing variable
    call model%link_interior_data(node%interior_id, node%data)
 else
    node%horizontal_id = model%get_horizontal_variable_id(name)
-   if (fabm_is_variable_used(node%horizontal_id)) then
+   if (model%is_variable_used(node%horizontal_id)) then
       ! Allocate node%data to hold the data for this additional horizontal forcing variable
       call model%link_horizontal_data(node%horizontal_id, node%data)
    else
       node%scalar_id = model%get_scalar_variable_id(name)
-      if (fabm_is_variable_used(node%scalar_id)) then
+      if (model%is_variable_used(node%scalar_id)) then
          ! Allocate node%data to hold the data for  single real (this additional scalar forcing variable)
          call model%link_scalar(node%scalar_id, node%data)
       else
@@ -491,19 +491,18 @@ After compiling and installing the FABM library, the FABM library, its include f
 
 ### Obtain access to relevant FABM modules
 
-Add `use` statements that reference the main FABM module, `fabm` (`src/fabm.F90`) and the module with support for run-time configuration, `fabm_config` (`src/config/fabm_config.F90`): 
+Add a `use` statements that reference the main FABM module, `fabm` (`src/fabm.F90`): 
 
 ```fortran
 use fabm
-use fabm_config
 ```
 
 ### Declare the model variable
 
-Declare a single model object, with derived type `type_model`: 
+Declare a single model object, with derived type `type_fabm_model`: 
 
 ```fortran
-type (type_model) :: model
+class (type_fabm_model), pointer :: model
 ```
 
 This instance will hold metadata on all biogeochemical models active within FABM. Metadata include information such as the name and units of state variables, diagnostic variables, conserved quantities and model parameters. 
@@ -520,15 +519,15 @@ Note that the `driver` variable is declared in module `fabm_driver`.
 
 ### Initialize the model
 
-Initialize the model by calling `fabm_create_model_from_yaml_file`: 
+Initialize the model by calling `fabm_create_model`: 
 
 ```fortran
-call fabm_create_model_from_yaml_file(model)
+model => fabm_create_model()
 ```
 
 This routine reads FABM's run-time configuration and stores it in the `model` object. After this call, the model structure is frozen, which means you can enumerate all model variables and parameters. You can still change the selection of diagnostics that FABM will compute and store, by modifying the attribute `save` (logical) of elements of `model%diagnostic_variables` and `model%horizontal_diagnostic_variables`.
 
-`fabm_create_model_from_yaml_file` takes two optional arguments:
+`fabm_create_model` takes two optional arguments:
 
 * `file` (a string). This argument specifies the path to the file from which the FABM configuration must be read (default: `fabm.yaml` in the current working directory). It is strongly recommended to use this default path, as users will expect this, but in special cases (e.g., a need to switch between different configuration files through command line arguments) you may want to explicitly set the path.
 * `unit` (an integer). If provided, the YAML configuration will be read directly from this unit; no file will be opened or closed. This is useful if host-specific routines for opening and closing the file need to be used.
@@ -538,23 +537,24 @@ This routine reads FABM's run-time configuration and stores it in the `model` ob
 Provide FABM with the extents of the spatial domain: 
 
 ```fortran
-call fabm_set_domain(model, <DOMAINSIZE>)
+call model%set_domain(<DOMAINSIZE>)
 ```
 
 Here, `<DOMAINSIZE>` is a placeholder for a comma-separated set of 0, 1 or more integers, one per spatial dimension; the number of integers must equal the value of [`_FABM_DIMENSION_COUNT_`](#specifying-the-spatial-context). For instance, in the 1D water column model GOTM, `<DOMAINSIZE>` is “`,nlev`”, with `nlev` specifying the number of layers in the water column. For the 3D model MOM4, `<DOMAINSIZE>` is “`,iec-isc+1,jec-jsc+1,nz`”, with `isc` and `jsc` specifying the start index of the x- and y dimensions of the computational domain, `iec` and `jec` specifying the end index of the x and y dimensions of the computational domain, and `nz` specifying the number of vertical layers.
 
 After this call, the selection of diagnostics that FABM will compute and store is frozen; modification of the `save` attribute of elements of `model%diagnostic_variables` and `model%horizontal_diagnostic_variables` no longer has any effect.
 
-### Set the location of surface and bottom
+### Set the index of the bottom layer
 
-If your model has a vertical dimension ( [`_FABM_DEPTH_DIMENSION_INDEX_`](#specifying-the-spatial-context) is defined), you need to tell FABM at which vertical indices it can find the surface and bottom values of interior variables:
+**Optional:** This needs to be done only if the host model has a vertical dimension ( [`_FABM_DEPTH_DIMENSION_INDEX_`](#specifying-the-spatial-context) is defined) and the index of the bottom layer varies in the horizontal [`_FABM_BOTTOM_INDEX_` is set to -1 in fabm_driver.h](#specifying-the-spatial-context). 
+
+You need to tell FABM at which vertical indices it can find the bottom values of interior variables:
 
 ```Fortran
-call model%set_surface_index(surface_index)
 call model%set_bottom_index(bottom_index)
 ```
 
-Here, `surface_index` is an integer. By default, `bottom_index` is also an integer. However, to accommodate models in which the bottom index varies horizontally (e.g., z coordinate models),  [`_FABM_BOTTOM_INDEX_` can be set to -1 in fabm_driver.h](#specifying-the-spatial-context) to make `bottom_index` an array of integers, with dimensionality matching that of horizontal fields, and extents matching the values provided to [`fabm_set_domain`](#tell-fabm-about-the-spatial-domain).
+Here, `bottom_index` is an array of integers, with dimensionality matching that of horizontal fields, and extents matching the values provided to [`set_domain`](#tell-fabm-about-the-spatial-domain).
 
 These routines can be called again at any time during the simulation to update the index of surface and bottom.
 
@@ -565,7 +565,7 @@ These routines can be called again at any time during the simulation to update t
 If needed, provide FABM with (a pointer to) the mask: 
 
 ```fortran
-call fabm_set_mask(model,mask)
+call model%set_mask(mask)
 ```
 
 Argument `mask` has the data type defined by preprocessor symbol [`_FABM_MASK_TYPE_`](#specifying-the-spatial-context). Its number of dimensions should equal those of the spatial domain, i.e., [`_FABM_DIMENSION_COUNT_`](#specifying-the-spatial-context), unless preprocessor symbol [`_FABM_HORIZONTAL_MASK_`](#specifying-the-spatial-context) is defined, in which case its number of dimensions must match that of horizontal-only fields (it excludes the depth dimension). The extents of the dimensions of the mask should match those provided to `fabm_set_domain`.
@@ -580,20 +580,20 @@ Provide FABM with pointers to arrays that will hold the current values of host-c
 
 Variables are provided by calling `model%link_interior_data`, `model%link_horizontal_data`, and `model%link_scalar`. These subroutines take two arguments: 
 
-* The variable identifier. This must be of type `type_bulk_standard_variable`, `type_horizontal_standard_variable`, or `type_global_standard_variable` for interior, horizontal and scalar variables respectively. [Many identifiers are predefined in module `fabm_standard_variables`.](List-of-standard-variables) If a suitable identifier does not exist yet, you can create one with `type_bulk_standard_variable(name=<NAME>,units=<UNITS>)` for variables in the domain interior, and `type_horizontal_standard_variable(name=<NAME>,units=<UNITS>)` for variables defined on a horizontal slice of the domain. In both cases, `<NAME>` is a short variable name (letters and underscores only), and `<UNITS>` is a unit specifier (both strings). Where possible, it is recommended to follow the [CF guidelines for constructing standard names](http://cfconventions.org/Data/cf-standard-names/docs/guidelines.html), along with the simplifications defined by FABM near the top of [`src/fabm_standard_variables.F90`](../tree/master/src/fabm_standard_variables.F90). This is the same approach taken by FABM, which means that when in time your custom standard variable is included in FABM's own list, the chance is high that its name will be the same, allowing code based on your custom standard variable to keep working.
+* The variable identifier. This must be of type `type_interior_standard_variable`, `type_horizontal_standard_variable`, or `type_global_standard_variable` for interior, horizontal and scalar variables respectively. [Many identifiers are predefined in module `fabm_standard_variables`.](List-of-standard-variables) If a suitable identifier does not exist yet, you can create one with `type_interior_standard_variable(name=<NAME>,units=<UNITS>)` for variables in the domain interior, and `type_horizontal_standard_variable(name=<NAME>,units=<UNITS>)` for variables defined on a horizontal slice of the domain. In both cases, `<NAME>` is a short variable name (letters and underscores only), and `<UNITS>` is a unit specifier (both strings). Where possible, it is recommended to follow the [CF guidelines for constructing standard names](http://cfconventions.org/Data/cf-standard-names/docs/guidelines.html), along with the simplifications defined by FABM near the top of [`src/fabm_standard_variables.F90`](../tree/master/src/fabm_standard_variables.F90). This is the same approach taken by FABM, which means that when in time your custom standard variable is included in FABM's own list, the chance is high that its name will be the same, allowing code based on your custom standard variable to keep working.
 * The array slice or scalar that will hold the data. This variable must be declared with the `target` or `pointer` attribute by the host model, to allow FABM to keep a pointer to it. It must be of type `real(rk)`. Its dimensionality must match the full extents of the relevant spatial domain, as provided to [`fabm_set_domain`](#tell-fabm-about-the-spatial-domain). 
 
 For instance, a 3D model might declare arrays with temperature and practical salinity as 
 
 ```fortran
-real,dimension(nx,ny,nz),target :: temp,salt
+real, dimension(nx,ny,nz), target :: temp, salt
 ```
 
 These should be provided to FABM as follows: 
 
 ```fortran
-call model%link_interior_data(standard_variables%temperature,temp)
-call model%link_interior_data(standard_variables%practical_salinity,salt)
+call model%link_interior_data(standard_variables%temperature, temp)
+call model%link_interior_data(standard_variables%practical_salinity, salt)
 ```
 
 Here, `model` is the model object declared and initialized above, and `temperature` and `practical_salinity` are members of the `standard_variables` object provided by the `fabm` module. A list of all standard variables predefined by FABM is maintained [here](List-of-standard-variables). 
@@ -601,13 +601,13 @@ Here, `model` is the model object declared and initialized above, and `temperatu
 Similarly, variables defined on a horizontal slice of the domain are provided by calling subroutine `model%link_horizontal_data`. For instance, a 3D model might have an array with surface wind speed values allocated as 
 
 ```fortran
-real,dimension(nx,ny),target :: wind
+real, dimension(nx,ny), target :: wind
 ```
 
 This should be provided to FABM as follows: 
 
 ```fortran
-call model%link_horizontal_data(standard_variables%wind_speed,wind)
+call model%link_horizontal_data(standard_variables%wind_speed, wind)
 ```
 
 Finally, variables that are independent of the spatial domain are provided by calling subroutine `model%link_scalar`. A model that declares a variable that will hold the day of the year as 
@@ -622,28 +622,28 @@ should provide it to FABM by calling
 call model%link_scalar(standard_variables%number_of_days_since_start_of_the_year,yearday)
 ```
 
-Subroutines `link_interior_data`, `link_horizontal_data` and `link_scalar` may be called at any time during program execution, and they may be called repeatedly with the same variable identifier. Thus, it is possible to redirect FABM to another in-memory array slice during simulation. If this is desired, however, it is for performance reasons strongly recommended that you first obtain a runtime variable identifier, once, at the start of the simulation, by calling `model%get_bulk_variable_id`, `model%get_horizontal_variable_id` or `model%get_scalar_variable_id`. This identifier can subsequently be substituted for the standard variable object in calls to `link_interior_data`, `link_horizontal_data` and `link_scalar`. For instance,
+Subroutines `link_interior_data`, `link_horizontal_data` and `link_scalar` may be called at any time during program execution, and they may be called repeatedly with the same variable identifier. Thus, it is possible to redirect FABM to another in-memory array slice during simulation. If this is desired, however, it is for performance reasons strongly recommended that you first obtain a runtime variable identifier, once, at the start of the simulation, by calling `model%get_interior_variable_id`, `model%get_horizontal_variable_id` or `model%get_scalar_variable_id`. This identifier can subsequently be substituted for the standard variable object in calls to `link_interior_data`, `link_horizontal_data` and `link_scalar`. For instance,
 
 ```fortran
-type (type_bulk_variable_id) :: id_temp
-id_temp = model%get_bulk_variable_id(standard_variables%temperature)
-call model%link_interior_data(id_temp,temp)
+type (type_interior_variable_id) :: id_temp
+id_temp = model%get_interior_variable_id(standard_variables%temperature)
+call model%link_interior_data(id_temp, temp)
 
 type (type_horizontal_variable_id) :: id_wind
 id_wind = model%get_horizontal_variable_id(standard_variables%wind_speed)
-call model%link_horizontal_data(id_wind,wind)
+call model%link_horizontal_data(id_wind, wind)
 
 type (type_scalar_variable_id) :: id_yearday
 id_yearday = model%get_scalar_variable_id(standard_variables%number_of_days_since_start_of_the_year)
-call model%link_scalar(id_yearday,yearday)
+call model%link_scalar(id_yearday, yearday)
 ```
 
 In some cases you may be able to compute certain environmental variables from the quantities described by the physical model (e.g., pressure from layer heights, density and gravity), but as that computation is computationally expensive or memory-consuming, you would want to do so only if that environmental variable is actually required by the current selection of biogeochemical models. This is possible. You can call `model%variable_needs_values` to determine whether a particular variable is required by the current selection of biogeochemical models, e.g.,
 
 ```fortran
 if (model%variable_needs_values(standard_variables%pressure)) then
-   allocate(pres(nx,ny,nz)
-   call model%link_interior_data(standard_variables%pressure,pres)
+   allocate(pres(nx, ny, nz)
+   call model%link_interior_data(standard_variables%pressure, pres)
 end if
 ```
 
@@ -662,12 +662,12 @@ Create spatially-explicit arrays that will hold the values for the state variabl
 A 3D model could define and allocate the following arrays to store state variable values: 
 
 ```fortran
-real,dimension(:,:,:,:),target,allocatable :: state
-real,dimension(:,:,:)  ,target,allocatable :: bottom_state,surface_state
+real, dimension(:,:,:,:), target, allocatable :: state
+real, dimension(:,:,:)  , target, allocatable :: bottom_state, surface_state
 
-allocate(state        (nx,ny,nz,size(model%state_variables))
-allocate(bottom_state (nx,ny,   size(model%bottom_state_variables))
-allocate(surface_state(nx,ny,   size(model%surface_state_variables))
+allocate(state        (nx, ny, nz, size(model%state_variables))
+allocate(bottom_state (nx, ny,     size(model%bottom_state_variables))
+allocate(surface_state(nx, ny,     size(model%surface_state_variables))
 ```
 
 A 1D model would not include the x and y dimensions, but otherwise could do it the same way. 
@@ -688,12 +688,12 @@ end do
 
 It is worth noting that `model%link_interior_state_data`, `model%link_bottom_state_data` and `model%link_surface_state_data` may be called at any time during program execution, and that they may be called repeatedly with the same variable index. Thus, it is possible to redirect FABM to another in-memory array slice during simulation, if needed. 
 
-### Verify that FABM is ready
+### Complete initialization
 
 To let FABM determine whether it has all data it needs (pointers to variable data; the spatial mask if used):
 
 ```fortran
-call fabm_check_ready(model)
+call model%start()
 ```
 
 FABM will report which data are still missing, if any. In case of missing data, FABM will stop with a fatal error.
@@ -702,7 +702,7 @@ FABM will report which data are still missing, if any. In case of missing data, 
 
 Unless you are initializing the model with a state stored previously (e.g., in a restart file), you will want FABM to set initial values for its interior, surface-attached and bottom-attached state variables. These are typically values that are the same across the entire spatial domain, but models can in principle also compute space-dependent initial values from properties of the environment (e.g., from bathymetry values).
 
-To let FABM models set their initial state, call `fabm_initialize_state(model,`[`<LOCATION>`](#location-arguments)`)`, `fabm_initialize_surface_state(model,`[`<HORIZONTAL_LOCATION>`](#location-arguments)`)` and `fabm_initialize_bottom_state(model,`[`<HORIZONTAL_LOCATION>`](#location-arguments)`)`.
+To let FABM models set their initial state, call `model%initialize_state(`[`<LOCATION>`](#location-arguments)`)`, `model%initialize_surface_state(`[`<HORIZONTAL_LOCATION>`](#location-arguments)`)` and `model%initialize_bottom_state(`[`<HORIZONTAL_LOCATION>`](#location-arguments)`)`.
 
 ## During the simulation
 
