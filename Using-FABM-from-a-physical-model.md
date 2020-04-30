@@ -580,8 +580,8 @@ Provide FABM with pointers to arrays that will hold the current values of host-c
 
 Variables are provided by calling `model%link_interior_data`, `model%link_horizontal_data`, and `model%link_scalar`. These subroutines take two arguments: 
 
-* The variable identifier. This must be of type `type_interior_standard_variable`, `type_horizontal_standard_variable`, or `type_global_standard_variable` for interior, horizontal and scalar variables respectively. [Many identifiers are predefined in module `fabm_standard_variables`.](List-of-standard-variables) If a suitable identifier does not exist yet, you can create one with `type_interior_standard_variable(name=<NAME>,units=<UNITS>)` for variables in the domain interior, and `type_horizontal_standard_variable(name=<NAME>,units=<UNITS>)` for variables defined on a horizontal slice of the domain. In both cases, `<NAME>` is a short variable name (letters and underscores only), and `<UNITS>` is a unit specifier (both strings). Where possible, it is recommended to follow the [CF guidelines for constructing standard names](http://cfconventions.org/Data/cf-standard-names/docs/guidelines.html), along with the simplifications defined by FABM near the top of [`src/fabm_standard_variables.F90`](../tree/master/src/fabm_standard_variables.F90). This is the same approach taken by FABM, which means that when in time your custom standard variable is included in FABM's own list, the chance is high that its name will be the same, allowing code based on your custom standard variable to keep working.
-* The array slice or scalar that will hold the data. This variable must be declared with the `target` or `pointer` attribute by the host model, to allow FABM to keep a pointer to it. It must be of type `real(rk)`. Its dimensionality must match the full extents of the relevant spatial domain, as provided to [`fabm_set_domain`](#tell-fabm-about-the-spatial-domain). 
+* The variable identifier. This must be of type `type_interior_standard_variable`, `type_horizontal_standard_variable`, or `type_global_standard_variable` for interior, horizontal and scalar variables respectively. [Many identifiers are predefined as members of the object `fabm_standard_variables`.](List-of-standard-variables) If a suitable identifier does not exist yet, you can create one with `type_interior_standard_variable(name=<NAME>,units=<UNITS>)` for variables in the domain interior, and `type_horizontal_standard_variable(name=<NAME>,units=<UNITS>)` for variables defined on a horizontal slice of the domain. In both cases, `<NAME>` is a short variable name (letters and underscores only), and `<UNITS>` is a unit specifier (both strings). Where possible, it is recommended to follow the [CF guidelines for constructing standard names](http://cfconventions.org/Data/cf-standard-names/docs/guidelines.html), along with the simplifications defined by FABM near the top of [`src/fabm_standard_variables.F90`](../tree/master/src/fabm_standard_variables.F90). This is the same approach taken by FABM, which means that when in time your custom standard variable is included in FABM's own list, the chance is high that its name will be the same, allowing code based on your custom standard variable to keep working.
+* The array slice or scalar that will hold the data. This variable must be declared with the `target` or `pointer` attribute by the host model, to allow FABM to keep a pointer to it. It must be of type `real(rk)`. Its dimensionality must match the full extents of the relevant spatial domain, as provided to [`set_domain`](#tell-fabm-about-the-spatial-domain). 
 
 For instance, a 3D model might declare arrays with temperature and practical salinity as 
 
@@ -619,7 +619,7 @@ real,target :: yearday
 should provide it to FABM by calling 
 
 ```fortran
-call model%link_scalar(standard_variables%number_of_days_since_start_of_the_year,yearday)
+call model%link_scalar(standard_variables%number_of_days_since_start_of_the_year, yearday)
 ```
 
 Subroutines `link_interior_data`, `link_horizontal_data` and `link_scalar` may be called at any time during program execution, and they may be called repeatedly with the same variable identifier. Thus, it is possible to redirect FABM to another in-memory array slice during simulation. If this is desired, however, it is for performance reasons strongly recommended that you first obtain a runtime variable identifier, once, at the start of the simulation, by calling `model%get_interior_variable_id`, `model%get_horizontal_variable_id` or `model%get_scalar_variable_id`. This identifier can subsequently be substituted for the standard variable object in calls to `link_interior_data`, `link_horizontal_data` and `link_scalar`. For instance,
@@ -676,13 +676,13 @@ After defining and allocating the arrays, they must linked to FABM by calling su
 
 ```fortran
 do ivar=1,size(model%state_variables)
-   call model%link_interior_state_data(ivar,state(:,:,:,ivar))
+   call model%link_interior_state_data(ivar, state(:,:,:,ivar))
 end do
 do ivar=1,size(model%bottom_state_variables)
-   call model%link_bottom_state_data(ivar,bottom_state(:,:,ivar))
+   call model%link_bottom_state_data(ivar, bottom_state(:,:,ivar))
 end do
 do ivar=1,size(model%surface_state_variables)
-   call model%link_surface_state_data(ivar,surface_state(:,:,ivar))
+   call model%link_surface_state_data(ivar, surface_state(:,:,ivar))
 end do
 ```
 
@@ -733,9 +733,9 @@ do k=1,nz
 end do
 ```
 
-### Surface fluxes and source terms
+### Fluxes and source terms at the water surface
 
-Call `fabm_do_surface(model,`[`<HORIZONTAL_LOCATION>`](#location-arguments)`,flux_sf,sms_sf)` to get fluxes of pelagic state variables over the air-water interface (`flux_sf`) as well as source terms of surface-attached state variables (`sms_sf`). Both have typically have units matter m<sup>-2</sup> s<sup>-1</sup>: fluxes for pelagic state variables have unit "variable units × m s<sup>-1</sup>", source terms for surface-attached variables have unit "variable units s<sup>-1</sup>". For `flux_sf`, a positive value indicates a flux into the water; a negative value indicates a flux out of the water. **Important**: FABM _increments_ rather than _sets_ arguments `flux_sf` and `sms_sf`; therefore, you will typically want to initialize these arguments to zero before calling `fabm_do_surface`.
+Call `model%get_surface_sources(`[`<HORIZONTAL_LOCATION>`](#location-arguments)`,flux_sf,sms_sf)` to get fluxes of pelagic state variables over the air-water interface (`flux_sf`) as well as source terms of surface-attached state variables (`sms_sf`). Both have typically have units matter m<sup>-2</sup> s<sup>-1</sup>: fluxes for pelagic state variables have unit "variable units × m s<sup>-1</sup>", source terms for surface-attached variables have unit "variable units s<sup>-1</sup>". For `flux_sf`, a positive value indicates a flux into the water; a negative value indicates a flux out of the water. **Important**: FABM _increments_ rather than _sets_ arguments `flux_sf` and `sms_sf`; therefore, you will typically want to initialize these arguments to zero before calling `get_surface_sources`.
 
 The host is responsible for updating the value of surface-attached and pelagic state variables according to the value of the returned source terms and surface fluxes. Source terms for surface-attached state variables are typically processed by directly time-integrating the variables. Surface fluxes for pelagic state variables can be accounted for in different ways: they could be used as flux (Neumann) boundary condition in advection or diffusion solvers, or they could be added to [the pelagic source terms](#interior-source-terms) after dividing the surface flux by the height of the uppermost layer. For consistency (and mass conservation!), it is preferable to process source terms and surface fluxes with the same numerical scheme, which often implies that surface fluxes are best included among pelagic source terms and then time-integrated.
 
@@ -747,14 +747,14 @@ real(rk) :: flux_sf(size(model%state_variables))
 real(rk) :: sms_sf(size(model%surface_state_variables))
 flux_sf = 0
 sms_sf = 0
-call fabm_do_surface(model,flux_sf,sms_sf)
+call model%get_surface_sources(flux_sf, sms_sf)
 
 ! 1D water column with extents nz
 real(rk) :: flux_sf(size(model%state_variables))
 real(rk) :: sms_sf(size(model%surface_state_variables))
 flux_sf = 0
 sms_sf = 0
-call fabm_do_surface(model,flux_sf,sms_sf)
+call model%get_surface_sources(flux_sf, sms_sf)
 
 ! 3D basin with extents nx,ny,nz
 real(rk) :: flux_sf(nx,size(model%state_variables))
@@ -762,14 +762,14 @@ real(rk) :: sms_sf(nx,size(model%surface_state_variables))
 do j=1,ny
    flux_sf = 0
    sms_sf = 0
-   call fabm_do_surface(model,1,nx,j,flux_sf,sms_sf)
+   call model%get_surface_sources(1, nx, j, flux_sf, sms_sf)
    ! Here you would use or store the returned surface fluxes and source terms
 end do
 ```
 
-### Bottom fluxes and source terms
+### Fluxes and source terms at the bottom
 
-Call `fabm_do_bottom(model,`[`<HORIZONTAL_LOCATION>`](#location-arguments)`,flux_bt,sms_bt)` to get fluxes of pelagic state variables over the pelagic-benthic interface (`flux_bt`) as well as source terms of bottom-attached state variables (`sms_bt`). Both have typically have units matter m<sup>-2</sup> s<sup>-1</sup>: fluxes for pelagic state variables have unit "variable units × m s<sup>-1</sup>", source terms for bottom-attached variables have unit "variable units s<sup>-1</sup>". For `flux_bt`, a positive value indicates a flux into the water; a negative value indicates a flux out of the water. **Important**: FABM _increments_ rather than _sets_ arguments `flux_bt` and `sms_bt`; therefore, you will typically want to initialize these arguments to zero before calling `fabm_do_bottom`.
+Call `model%get_bottom_sources(`[`<HORIZONTAL_LOCATION>`](#location-arguments)`, flux_bt, sms_bt)` to get fluxes of pelagic state variables over the pelagic-benthic interface (`flux_bt`) as well as source terms of bottom-attached state variables (`sms_bt`). Both have typically have units matter m<sup>-2</sup> s<sup>-1</sup>: fluxes for pelagic state variables have unit "variable units × m s<sup>-1</sup>", source terms for bottom-attached variables have unit "variable units s<sup>-1</sup>". For `flux_bt`, a positive value indicates a flux into the water; a negative value indicates a flux out of the water. **Important**: FABM _increments_ rather than _sets_ arguments `flux_bt` and `sms_bt`; therefore, you will typically want to initialize these arguments to zero before calling `get_bottom_sources`.
 
 The host is responsible for updating the value of bottom-attached and pelagic state variables according to the value of the returned source terms and surface fluxes. Source terms for bottom-attached state variables are typically processed by directly time-integrating the variables. Bottom fluxes for pelagic state variables can be accounted for in different ways: they could be used as flux (Neumann) boundary condition in advection or diffusion solvers, or they could be added to [the pelagic source terms](#interior-source-terms) after dividing the bottom flux by the height of the bottommost layer. For consistency (and mass conservation!), it is preferable to process source terms and bottom fluxes with the same numerical scheme, which often implies that bottom fluxes are best included among pelagic source terms and then time-integrated.
 
@@ -781,14 +781,14 @@ real(rk) :: flux_bt(size(model%state_variables))
 real(rk) :: sms_bt(size(model%bottom_state_variables))
 flux_bt = 0
 sms_bt = 0
-call fabm_do_bottom(model,flux_bt,sms_bt)
+call model%get_bottom_sources(flux_bt, sms_bt)
 
 ! 1D water column with extents nz
 real(rk) :: flux_bt(size(model%state_variables))
 real(rk) :: sms_bt(size(model%bottom_state_variables))
 flux_bt = 0
 sms_bt = 0
-call fabm_do_bottom(model,flux_bt,sms_bt)
+call model%get_bottom_sources(flux_bt, sms_bt)
 
 ! 3D basin with extents nx,ny,nz
 real(rk) :: flux_bt(nx,size(model%state_variables))
@@ -796,14 +796,14 @@ real(rk) :: sms_bt(nx,size(model%bottom_state_variables))
 do j=1,ny
    flux_bt = 0
    sms_bt = 0
-   call fabm_do_bottom(model,1,nx,j,flux_bt,sms_bt)
+   call model%get_bottom_sources(1, nx, j, flux_bt, sms_bt)
    ! Here you would use or store the returned bottom fluxes and source terms
 end do
 ```
 
 ### Interior source terms
 
-Call `fabm_do(model,`[`<LOCATION>`](#location-arguments)`,sms)` to get the source terms `sms` of pelagic state variables, in variable units s<sup>-1</sup>). **Important**: FABM _increments_ rather than _sets_ argument `sms`; therefore, you will typically want to initialize this argument to zero before calling `fabm_do`.
+Call `model%get_interior_sources(`[`<LOCATION>`](#location-arguments)`,sms)` to get the source terms `sms` of pelagic state variables, in variable units s<sup>-1</sup>). **Important**: FABM _increments_ rather than _sets_ argument `sms`; therefore, you will typically want to initialize this argument to zero before calling `fabm_do`.
 
 The host is responsible for time-integrating the value of pelagic state variables according to the returned source terms. FABM does not specify how this is to be done: it is conceivable to simultaneously time-integrate source terms and transport (advection/diffusion) terms, but one can also apply operator splitting to separately time-integrate the source terms, while transport is handled with specialized numerical schemes.
 
@@ -813,19 +813,19 @@ Some common examples:
 ! 0D box
 real(rk) :: sms(size(model%state_variables))
 sms = 0
-call fabm_do(model,sms)
+call model%get_interior_sources(sms)
 
 ! 1D water column with extents nz
 real(rk) :: sms(nz,size(model%state_variables))
 sms = 0
-call fabm_do(model,1,nz,sms)
+call model%get_interior_sources(1, nz, sms)
 
 ! 3D basin with extents nx,ny,nz
 real(rk) :: sms(nx,size(model%state_variables))
 do k=1,nz
    do j=1,ny
       sms = 0
-      call fabm_do(model,1,nx,j,k,sms)
+      call model%get_interior_sources(1, nx, j, k, sms)
       ! Here you would use or store the returned source terms
    end do
 end do
@@ -833,7 +833,7 @@ end do
 
 ### Vertical movement
 
-Call `fabm_get_vertical_movement(model,`[`<LOCATION>`](#location-arguments)`,velocity)` to get local vertical movement rates of pelagic state variables. This is the movement independent of water flow, i.e., sinking, floating or active movement of state variables. On return, `velocity` contains velocities in m s<sup>-1</sup> of all pelagic state variables. Rates are negative for downward movement (sinking, sedimentation), positive for upward movement (floating).
+Call `model%get_vertical_movement(`[`<LOCATION>`](#location-arguments)`, velocity)` to get local vertical velocities of pelagic state variables. These describe movement _through_ the water, independent of water flow, i.e., sinking, floating or active movement of state variables. On return, `velocity` contains velocities in m s<sup>-1</sup> of all pelagic state variables. Rates are negative for downward movement (sinking, sedimentation), positive for upward movement (floating).
 
 The host must update state variable values according to these movement rates, typically by applying an advection scheme to the vertical movement term.
 
@@ -842,11 +842,11 @@ Some common examples:
 ```fortran
 ! 0D box
 real(rk) :: velocity(size(model%state_variables))
-call fabm_get_vertical_movement(model,velocity)
+call model%get_vertical_movement(velocity)
 
 ! 1D water column with extents nz
 real(rk) :: velocity(nz,size(model%state_variables))
-call fabm_get_vertical_movement(model,1,nz,velocity)
+call model%get_vertical_movement(1, nz, velocity)
 
 ! 3D basin with extents nx,ny,nz
 ! You may want to swap the k and j loops below, in order handle a complete
@@ -854,7 +854,7 @@ call fabm_get_vertical_movement(model,1,nz,velocity)
 real(rk) :: velocity(nx,size(model%state_variables))
 do k=1,nz
    do j=1,ny
-      call fabm_get_vertical_movement(model,1,nx,j,k,velocity)
+      call model%get_vertical_movement(1, nx, j, k, velocity)
       ! Here you would use or store the returned vertical velocities
    end do
 end do
@@ -864,9 +864,9 @@ end do
 
 *Optional:* these totals can be used to check mass conservation
 
-Call `fabm_get_conserved_quantities(model,`[`<LOCATION>`](#location-arguments)`,total)` to get the value of the conserved quantities described by the model for the interior domain (e.g., the pelagic). This routine returns one value per conserved quantity, in units defined by the biogeochemical models during their initialization phase. Names, long names and units of conserved quantities are available from the `model%conserved_quantities` array.
+Call `model%get_interior_conserved_quantities(`[`<LOCATION>`](#location-arguments)`, total)` to get the value of the conserved quantities described by the model for the interior domain (e.g., the pelagic). This routine returns one value per conserved quantity, in units defined by the biogeochemical models during their initialization phase. Names, long names and units of conserved quantities are available from the `model%conserved_quantities` array.
 
-Call `fabm_get_horizontal_conserved_quantities(model,`[`<HORIZONTAL_LOCATION>`](#location-arguments)`,total_hz)` to get the totals of conserved quantities at the surface and bottom interfaces. This routine returns one value per conserved quantity, in units defined by the biogeochemical models during their initialization phase.
+Call `model%get_horizontal_conserved_quantities(`[`<HORIZONTAL_LOCATION>`](#location-arguments)`, total_hz)` to get the totals of conserved quantities at the surface and bottom interfaces. This routine returns one value per conserved quantity, in units defined by the biogeochemical models during their initialization phase.
 
 Typically, the host calls these routines over the entire spatial domain, multiplies entries in `total` by the volume of the associated grid cells, multiplies entries in `total_sf` with the surface area of the associated grid cells, then sums all values to arrive at a total (a real number) for the entire domain. This number is the included in the output or presented to the user, so it can be used to verify whether the model conserves mass.
 
@@ -880,8 +880,8 @@ real(rk) :: H   ! Height of box in m, assumed to be set already
 real(rk) :: total_interior(size(model%conserved_quantities))
 real(rk) :: total_interfaces(size(model%conserved_quantities))
 real(rk) :: total(size(model%conserved_quantities))  ! Totals in matter per m2!
-call fabm_get_conserved_quantities(model,total_interior)
-call fabm_get_horizontal_conserved_quantities(model,total_interfaces)
+call model%get_interior_conserved_quantities(total_interior)
+call model%get_horizontal_conserved_quantities(total_interfaces)
 total = H*total_interior + total_interfaces
 
 ! 1D water column with extents nz
@@ -889,8 +889,8 @@ real(rk) :: H(nz)   ! Height of the layers in m, assumed to be set already
 real(rk) :: total_interior(nz,size(model%conserved_quantities))
 real(rk) :: total_interfaces(size(model%conserved_quantities))
 real(rk) :: total(size(model%conserved_quantities))  ! Totals in matter per m2!
-call fabm_get_conserved_quantities(model,1,nz,total_interior)
-call fabm_get_horizontal_conserved_quantities(model,total_interfaces)
+call model%get_interior_conserved_quantities(1, nz, total_interior)
+call model%get_horizontal_conserved_quantities(total_interfaces)
 do ivar=1,size(model%conserved_quantities)
    total(ivar) = sum(H*total_interior(:,ivar)) + total_interfaces(ivar)
 end do
@@ -904,14 +904,14 @@ real(rk) :: total(size(model%conserved_quantities))  ! Total matter (e.g., mol o
 total = 0
 do k=1,nz
    do j=1,ny
-      call fabm_get_conserved_quantities(model,1,nx,j,k,total_interior)
+      call model%get_interior_conserved_quantities(1, nx, j, k, total_interior)
       do ivar=1,size(model%conserved_quantities)
          total(ivar) = total(ivar) + sum(V(:,j,k)*total_interior(:,ivar))
       end do
    end do
 end do
 do j=1,ny
-  call fabm_get_horizontal_conserved_quantities(model,1,nx,j,total_interfaces)
+  call model%get_horizontal_conserved_quantities(1, nx, j, total_interfaces)
   do ivar=1,size(model%conserved_quantities)
      total(ivar) = total(ivar) + sum(A(:,j)*total_interfaces(:,ivar))
   end do
@@ -920,7 +920,7 @@ end do
 
 ### Validate the model state
 
-At any time, you can call `fabm_check_state(model,`[`<LOCATION>`](#location-arguments)`,repair,valid)`, `fabm_check_surface_state(model,`[`<HORIZONTAL_LOCATION>`](#location-arguments)`,repair,valid)` and `fabm_check_bottom_state(model,`[`<HORIZONTAL_LOCATION>`](#location-arguments)`,repair,valid)` to check the validity of state variable values, and repair these if desired (if `repair=.true.`). By default, “repairing” implies clipping values to the valid range defined by the biogeochemical model, but a biogeochemical model can also provided custom logic for state variable repair. On return, these routines will have set `valid`. It will be `.true.` if the state has been found valid, and `.false` if not. If `valid` is `.false.` and `repair` is `.true.`, the state will have been repaired (clipped), allowing the simulation to continue.
+At any time, you can call `model%check_interior_state(`[`<LOCATION>`](#location-arguments)`, repair, valid)`, `model%check_surface_state(`[`<HORIZONTAL_LOCATION>`](#location-arguments)`, repair, valid)` and `model%check_bottom_state(`[`<HORIZONTAL_LOCATION>`](#location-arguments)`, repair, valid)` to check the validity of state variable values, and repair these if desired (if `repair=.true.`). By default, “repairing” implies clipping values to the valid range defined by the biogeochemical model, but a biogeochemical model can also provided custom logic for state variable repair. On return, these routines will have set `valid`. It will be `.true.` if the state has been found valid, and `.false` if not. If `valid` is `.false.` and `repair` is `.true.`, the state will have been repaired (clipped), allowing the simulation to continue.
 
 This routine can both be used to check the validity of the biogeochemical variables, for instance, to adaptively reduce the time step of integration if variable values become invalid, to obtain “corrected” values needed to continue a simulation, or to shut down a simulation where variables take on values outside their prescribed range.
 
@@ -928,42 +928,42 @@ Some common examples:
 
 ```fortran
 ! 0D box
-logical,parameter :: repair = .false.
-logical :: valid_int,valid_sf,valid_bt
-call fabm_check_state(model,repair,valid_int)
-call fabm_check_surface_state(model,repair,valid_sf)
-call fabm_check_bottom_state(model,repair,valid_bt)
-if (.not.(valid_int .and. valid_sf .and. valid_bt).and..not.repair) stop
+logical, parameter :: repair = .false.
+logical :: valid_int, valid_sf, valid_bt
+call model%check_interior_state(repair, valid_int)
+call model%check_surface_state(repair, valid_sf)
+call model%check_bottom_state(repair, valid_bt)
+if (.not. (valid_int .and. valid_sf .and. valid_bt) .and. .not. repair) stop
 
 ! 1D water column with extents nz
-logical,parameter :: repair = .false.
-logical :: valid_int,valid_sf,valid_bt
-call fabm_check_state(model,1,nz,repair,valid_int)
-call fabm_check_surface_state(model,repair,valid_sf)
-call fabm_check_bottom_state(model,repair,valid_bt)
-if (.not.(valid_int .and. valid_sf .and. valid_bt) .and. .not.repair) stop
+logical, parameter :: repair = .false.
+logical :: valid_int, valid_sf, valid_bt
+call model%check_interior_state(1, nz, repair, valid_int)
+call model%check_surface_state(repair, valid_sf)
+call model%check_bottom_state(repair, valid_bt)
+if (.not. (valid_int .and. valid_sf .and. valid_bt) .and. .not. repair) stop
 
 ! 3D basin with extents nx,ny,nz
-logical,parameter :: repair = .false.
-logical :: valid_int,valid_sf,valid_bt
+logical, parameter :: repair = .false.
+logical :: valid_int, valid_sf, valid_bt
 do k=1,nz
    do j=1,ny
-      call fabm_check_state(model,1,nx,j,k,repair,valid_int)
-      if (.not.(valid_int.or.repair)) stop
+      call model%check_interior_state(1, nx, j, k, repair, valid_int)
+      if (.not. (valid_int .or. repair)) stop
    end do
 end do
 do j=1,ny
-   call fabm_check_surface_state(model,1,nx,j,repair,valid_sf)
-   call fabm_check_bottom_state(model,1,nx,j,repair,valid_bt)
-   if (.not.(valid_sf.and.valid_bt).and..not.repair) stop
+   call model%check_surface_state(1, nx, j, repair, valid_sf)
+   call model%check_bottom_state(1, nx, j, repair, valid_bt)
+   if (.not. (valid_sf .and. valid_bt) .and. .not. repair) stop
 end do
 ```
 
 ### Retrieve diagnostics
 
-To retrieve the value of the model's interior diagnostic variables, call `fabm_get_interior_diagnostic_data(model,index)`. To retrieve the value of the model's horizontal diagnostic variables (e.g., relating to surface or bottom), call `fabm_get_horizontal_diagnostic_data(model,index)`. In both cases, `index` is an integer that specifies the index of the diagnostic variable. This index can range between `1` and `size(model%diagnostic_variables)` for interior diagnostics, and between `1` and `size(model%horizontal_diagnostic_variables)` for horizonal diagnostics.
+To retrieve the value of the model's interior diagnostic variables, call `model%get_interior_diagnostic_data(index)`. To retrieve the value of the model's horizontal diagnostic variables (e.g., relating to surface or bottom), call `model%get_horizontal_diagnostic_data(index)`. In both cases, `index` is an integer that specifies the index of the diagnostic variable. This index can range between `1` and `size(model%diagnostic_variables)` for interior diagnostics, and between `1` and `size(model%horizontal_diagnostic_variables)` for horizonal diagnostics.
 
-Both routines return a pointer to the diagnostic data, which is contained in an array spanning to entire model domain in the case of `fabm_get_interior_diagnostic_data`, and in an array spanning an horizontal slice of the entire model domain in the case of `fabm_get_horizontal_diagnostic_data`.
+Both routines return a pointer to the diagnostic data, which is contained in an array spanning to entire model domain in the case of `get_interior_diagnostic_data`, and in an array spanning an horizontal slice of the entire model domain in the case of `get_horizontal_diagnostic_data`.
 
 Metadata for diagnostic variables are available from arrays `model%diagnostic_variables` and `model%horizontal_diagnostic_variables`. Among others, elements of these arrays have members `name`, `long_name`, and `units` (all strings) as well as `missing_value` (type `real(rk)`).
 
@@ -971,8 +971,8 @@ Metadata for diagnostic variables are available from arrays `model%diagnostic_va
 
 All of the above subroutines either operate on a single location in the spatial domain, or on a 1D slice of the spatial domain. This depends on the host-specific preprocessor definitions that are set. Here the following rules apply: 
 
-  * if [`_FABM_VECTORIZED_DIMENSION_INDEX_`](#specifying-the-spatial-context) is not defined, all subroutines operate on a single point in the domain. The `<LOCATION>` argument then comprises a set of [`_FABM_DIMENSION_COUNT_`](#specifying-the-spatial-context) spatial indices that specify the current location (e.g., `k` for a 1D water column, `i,j,k` for a 3D model, none for a non-spatial 0D model). Similarly, the `<HORIZONTAL_LOCATION>` argument taken by horizontal-only routines `fabm_do_surface`, `fabm_do_bottom` and `fabm_get_horizontal_conserved_quantities` comprises indices for all non-depth dimensions. That is, it equals `<LOCATION>` but excludes the index for the depth dimension (if [`_FABM_DEPTH_DIMENSION_INDEX_`](#specifying-the-spatial-context) is defined). 
-  * If [`_FABM_VECTORIZED_DIMENSION_INDEX_`](#specifying-the-spatial-context) is defined, all subroutines that related to the pelagic (`fabm_do`, `fabm_get_vertical_movement`, `fabm_get_light_extinction`, `fabm_check_state`, `fabm_get_conserved_quantities`) operate on a 1D slice of the spatial domain. The `<LOCATION>` argument then comprises the lower and upper index of range that must be processed for the vectorized dimension, plus constant indices for all other dimensions. For instance, `1,nz` for a 1D model, or `1,nx,j,k` for a 3D model. If the vectorized dimension is not the same as the depth dimension (or the model does not have a depth dimension), the `<HORIZONTAL_LOCATION>` argument taken by horizontal-only subroutines (`fabm_do_surface`, `fabm_do_bottom`, `fabm_get_horizontal_conserved_quantities`) has the same structure as `<LOCATION>`, but it excludes the (constant) index for the depth dimension. If the vectorized dimension is the depth dimension (i.e., if [`_FABM_VECTORIZED_DIMENSION_INDEX_`](#specifying-the-spatial-context) and [`_FABM_DEPTH_DIMENSION_INDEX_`](#specifying-the-spatial-context) are both defined and equal), horizontal-only subroutines operate on a single point only, which means that `<HORIZONTAL_LOCATION>` is comprises the indices for all non-depth dimensions.
+  * if [`_FABM_VECTORIZED_DIMENSION_INDEX_`](#specifying-the-spatial-context) is not defined, all subroutines operate on a single point in the domain. The `<LOCATION>` argument then comprises a set of [`_FABM_DIMENSION_COUNT_`](#specifying-the-spatial-context) spatial indices that specify the current location (e.g., `k` for a 1D water column, `i,j,k` for a 3D model, none for a non-spatial 0D model). Similarly, the `<HORIZONTAL_LOCATION>` argument taken by horizontal-only routines `get_surface_sources`, `get_bottom_sources` and `get_horizontal_conserved_quantities` comprises indices for all non-depth dimensions. That is, it equals `<LOCATION>` but excludes the index for the depth dimension (if [`_FABM_DEPTH_DIMENSION_INDEX_`](#specifying-the-spatial-context) is defined). 
+  * If [`_FABM_VECTORIZED_DIMENSION_INDEX_`](#specifying-the-spatial-context) is defined, all subroutines that related to the pelagic (`get_interior_sources`, `get_vertical_movement`, `check_interior_state`, `get_interior_conserved_quantities`) operate on a 1D slice of the spatial domain. The `<LOCATION>` argument then comprises the lower and upper index of range that must be processed for the vectorized dimension, plus constant indices for all other dimensions. For instance, `1,nz` for a 1D model, or `1,nx,j,k` for a 3D model. If the vectorized dimension is not the same as the depth dimension (or the model does not have a depth dimension), the `<HORIZONTAL_LOCATION>` argument taken by horizontal-only subroutines (`get_surface_sources`, `get_bottom_sources`, `get_horizontal_conserved_quantities`) has the same structure as `<LOCATION>`, but it excludes the (constant) index for the depth dimension. If the vectorized dimension is the depth dimension (i.e., if [`_FABM_VECTORIZED_DIMENSION_INDEX_`](#specifying-the-spatial-context) and [`_FABM_DEPTH_DIMENSION_INDEX_`](#specifying-the-spatial-context) are both defined and equal), horizontal-only subroutines operate on a single point only, which means that `<HORIZONTAL_LOCATION>` is comprises the indices for all non-depth dimensions.
 
 Some common cases:
 
@@ -984,7 +984,7 @@ Some common cases:
 
 ### Variable metadata
 
-Additional information on the model (e.g. long names, units for its variables) is present in members of the model object, after the model has been initialized. This information is located in arrays describing variables per category, e.g., `state_variables`, `bottom_state_variables`, `surface_state_variables`, `diagnostic_variables`, `horizontal_diagnostic_variables`, `conserved_quantities`. Each member of these arrays is a derived type with at minimum the members `name`, `units`, `long_name`, `minimum`, `maximum`, `missing_value`. The host can include this information as metadata in the model output. Further information can be obtained by looking through `src/fabm.F90`, which defines the derived types (e.g., `type_external_variable`) that hold variable metadata. 
+Additional information on the model (e.g. long names, units for its variables) is present in members of the model object, after the model has been initialized. This information is located in arrays describing variables per category, e.g., `state_variables`, `bottom_state_variables`, `surface_state_variables`, `diagnostic_variables`, `horizontal_diagnostic_variables`, `conserved_quantities`. Each member of these arrays is a derived type with at minimum the members `name`, `units`, `long_name`, `minimum`, `maximum`, `missing_value`. The host can include this information as metadata in the model output. Further information can be obtained by looking through `src/fabm.F90`, which defines the derived types (e.g., `type_fabm_variable`) that hold variable metadata. 
 
 ### Accessing parameters of the biogeochemical model
 
@@ -993,7 +993,7 @@ While the host model should not need the parameters of biogeochemical models for
 ```fortran
 use fabm_properties
 
-class (type_property),pointer :: property
+class (type_property), pointer :: property
 
 property => model%root%parameters%first
 do while (associated(property))
