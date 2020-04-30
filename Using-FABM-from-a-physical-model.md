@@ -255,7 +255,7 @@ The host model is also responsible for all output.
 
 ## Specifying the spatial context
 
-The physical host must define a number of preprocessor symbols to provide compile-time information about its spatial domain. This includes for instance the number of spatial dimensions (but not their extent, which is set at runtime). These preprocessor definitions are combined in an “include” file that is specific to the physical host. It must be located at `src/drivers/<HOSTNAME>/fabm_driver.h`. Here, `<HOSTNAME>` is the name of the host model, e.g., `gotm`. 
+The physical host must define a number of preprocessor symbols to provide compile-time information about its spatial domain. This includes for instance the number of spatial dimensions (but not their extent, which is [set at runtime](#tell-fabm-about-the-spatial-domain)). These preprocessor definitions are combined in an “include” file that is specific to the physical host. It must be located at `src/drivers/<HOSTNAME>/fabm_driver.h`. Here, `<HOSTNAME>` is the name of the host model, e.g., `gotm`. 
 
 The following table lists the preprocessor variables that can be used in the host’s `fabm_driver.h`. 
 
