@@ -8,7 +8,7 @@ You will need:
 2. [CMake](https://cmake.org) 3.0 or later
 3. A [supported Fortran compiler](#supported-compilers)
 
-If you are embedding FABM in a hydrodynamic model, that may have additional requirements of its own. Discussing these is beyond the scope of this guide. However, it is worth noting that all Fortran codes that are used in your application - the host, FABM itself, and any dependencies with a Fortran component - typically need to be built with the same compiler. This is a particular concern for prebuilt dependencies that are distributed as binary. This often includes the [NetCDF](http://www.unidata.ucar.edu/software/netcdf) library used by numerous hydrodynamic models. It can be particularly difficult to source suitable NetCDF libraries on Windows. For Intel Visual Fortran on Windows, we therefore provide [pre-compiled NetCDF 3 libraries](/BoldingBruggeman/netcdf3/releases).
+If you are embedding FABM in a hydrodynamic model, that may have additional requirements of its own. Discussing these is beyond the scope of this guide. However, it is worth noting that all Fortran codes that are used in your application - the hydrodynamic model, FABM itself, and any dependencies with a Fortran component - typically need to be built with the same compiler. This is a particular concern for prebuilt dependencies that are distributed as binary. This often includes the [NetCDF](http://www.unidata.ucar.edu/software/netcdf) library used by numerous hydrodynamic models. It can be particularly difficult to source suitable NetCDF libraries on Windows. For Intel Visual Fortran on Windows, we therefore provide [pre-compiled NetCDF 3 libraries](/BoldingBruggeman/netcdf3/releases).
 
 ## Building and installing
 
