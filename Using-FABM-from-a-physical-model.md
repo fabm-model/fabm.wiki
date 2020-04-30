@@ -55,7 +55,7 @@ end do
 ! Array temp(1:nz) is assumed to be allocated.
 ! Do this for all variables on FABM's standard variable list that the model can provide.
 ! For this list, visit http://fabm.net/standard_variables
-call model%link_interior_data(standard_variables%temperature, temp)
+call model%link_interior_data(fabm_standard_variables%temperature, temp)
 
 ! Complete initialization and check whether FABM has all dependencies fulfilled
 ! (i.e., whether all required calls to model%link_*_data have been made)
@@ -142,7 +142,7 @@ end do
 ! Array temp with extents nx,ny,nz is assumed to be allocated.
 ! Do this for all variables on FABM's standard variable list that the model can provide.
 ! For this list, visit http://fabm.net/standard_variables
-call model%link_interior_data(standard_variables%temperature, temp)
+call model%link_interior_data(fabm_standard_variables%temperature, temp)
 
 ! Complete initialization and check whether FABM has all dependencies fulfilled
 ! (i.e., whether all required calls to model%link_*_data have been made)
@@ -368,9 +368,9 @@ Biogeochemical models may depend on variables that the physical host model canno
 ! Loop over additional named forcing fields that the user provides
 ! Below, the current variable is identified by "name"
 
-type (type_interior_variable_id)   :: interior_id
-type (type_horizontal_variable_id) :: horizontal_id
-type (type_scalar_variable_id)     :: scalar_id
+type (type_fabm_interior_variable_id)   :: interior_id
+type (type_fabm_horizontal_variable_id) :: horizontal_id
+type (type_fabm_scalar_variable_id)     :: scalar_id
 
 interior_id = model%get_interior_variable_id(name)
 if (model%is_variable_used(interior_id)) then
@@ -399,9 +399,9 @@ list could be defined by a type such as:
 
 ```fortran
 type type_node
-   type (type_interior_variable_id)   :: interior_id
-   type (type_horizontal_variable_id) :: horizontal_id
-   type (type_scalar_variable_id)     :: scalar_id
+   type (type_fabm_interior_variable_id)   :: interior_id
+   type (type_fabm_horizontal_variable_id) :: horizontal_id
+   type (type_fabm_scalar_variable_id)     :: scalar_id
    real(rk), allocatable :: data(...)
    type (type_node), pointer :: next => null()
 end type
@@ -566,7 +566,7 @@ If needed, provide FABM with (a pointer to) the mask:
 call model%set_mask(mask)
 ```
 
-Argument `mask` has the data type defined by preprocessor symbol [`_FABM_MASK_TYPE_`](#specifying-the-spatial-context). Its number of dimensions should equal those of the spatial domain, i.e., [`_FABM_DIMENSION_COUNT_`](#specifying-the-spatial-context), unless preprocessor symbol [`_FABM_HORIZONTAL_MASK_`](#specifying-the-spatial-context) is defined, in which case its number of dimensions must match that of horizontal-only fields (it excludes the depth dimension). The extents of the dimensions of the mask should match those provided to `fabm_set_domain`.
+Argument `mask` has the data type defined by preprocessor symbol [`_FABM_MASK_TYPE_`](#specifying-the-spatial-context). Its number of dimensions should equal those of the spatial domain, i.e., [`_FABM_DIMENSION_COUNT_`](#specifying-the-spatial-context), unless preprocessor symbol [`_FABM_HORIZONTAL_MASK_`](#specifying-the-spatial-context) is defined, in which case its number of dimensions must match that of horizontal-only fields (it excludes the depth dimension). The extents of the dimensions of the mask should match those provided to `set_domain`.
 
 The provided `mask` should be allowed to serve as a pointer target, which implies it must be declared with `target` or `pointer` attribute at the side of the host (if the mask is a member of a derived type, the `target`attribute should be applied to the type instance rather than the type member). 
 
@@ -590,8 +590,8 @@ real, dimension(nx,ny,nz), target :: temp, salt
 These should be provided to FABM as follows: 
 
 ```fortran
-call model%link_interior_data(standard_variables%temperature, temp)
-call model%link_interior_data(standard_variables%practical_salinity, salt)
+call model%link_interior_data(fabm_standard_variables%temperature, temp)
+call model%link_interior_data(fabm_standard_variables%practical_salinity, salt)
 ```
 
 Here, `model` is the model object declared and initialized above, and `temperature` and `practical_salinity` are members of the `standard_variables` object provided by the `fabm` module. A list of all standard variables predefined by FABM is maintained [here](List-of-standard-variables). 
@@ -605,7 +605,7 @@ real, dimension(nx,ny), target :: wind
 This should be provided to FABM as follows: 
 
 ```fortran
-call model%link_horizontal_data(standard_variables%wind_speed, wind)
+call model%link_horizontal_data(fabm_standard_variables%wind_speed, wind)
 ```
 
 Finally, variables that are independent of the spatial domain are provided by calling subroutine `model%link_scalar`. A model that declares a variable that will hold the day of the year as 
@@ -617,31 +617,31 @@ real,target :: yearday
 should provide it to FABM by calling 
 
 ```fortran
-call model%link_scalar(standard_variables%number_of_days_since_start_of_the_year, yearday)
+call model%link_scalar(fabm_standard_variables%number_of_days_since_start_of_the_year, yearday)
 ```
 
 Subroutines `link_interior_data`, `link_horizontal_data` and `link_scalar` may be called at any time during program execution, and they may be called repeatedly with the same variable identifier. Thus, it is possible to redirect FABM to another in-memory array slice during simulation. If this is desired, however, it is for performance reasons strongly recommended that you first obtain a runtime variable identifier, once, at the start of the simulation, by calling `model%get_interior_variable_id`, `model%get_horizontal_variable_id` or `model%get_scalar_variable_id`. This identifier can subsequently be substituted for the standard variable object in calls to `link_interior_data`, `link_horizontal_data` and `link_scalar`. For instance,
 
 ```fortran
-type (type_interior_variable_id) :: id_temp
-id_temp = model%get_interior_variable_id(standard_variables%temperature)
+type (type_fabm_interior_variable_id) :: id_temp
+id_temp = model%get_interior_variable_id(fabm_standard_variables%temperature)
 call model%link_interior_data(id_temp, temp)
 
-type (type_horizontal_variable_id) :: id_wind
-id_wind = model%get_horizontal_variable_id(standard_variables%wind_speed)
+type (type_fabm_horizontal_variable_id) :: id_wind
+id_wind = model%get_horizontal_variable_id(fabm_standard_variables%wind_speed)
 call model%link_horizontal_data(id_wind, wind)
 
-type (type_scalar_variable_id) :: id_yearday
-id_yearday = model%get_scalar_variable_id(standard_variables%number_of_days_since_start_of_the_year)
+type (type_fabm_scalar_variable_id) :: id_yearday
+id_yearday = model%get_scalar_variable_id(fabm_standard_variables%number_of_days_since_start_of_the_year)
 call model%link_scalar(id_yearday, yearday)
 ```
 
 In some cases you may be able to compute certain environmental variables from the quantities described by the physical model (e.g., pressure from layer heights, density and gravity), but as that computation is computationally expensive or memory-consuming, you would want to do so only if that environmental variable is actually required by the current selection of biogeochemical models. This is possible. You can call `model%variable_needs_values` to determine whether a particular variable is required by the current selection of biogeochemical models, e.g.,
 
 ```fortran
-if (model%variable_needs_values(standard_variables%pressure)) then
+if (model%variable_needs_values(fabm_standard_variables%pressure)) then
    allocate(pres(nx, ny, nz)
-   call model%link_interior_data(standard_variables%pressure, pres)
+   call model%link_interior_data(fabm_standard_variables%pressure, pres)
 end if
 ```
 
