@@ -9,7 +9,7 @@ The Framework for Aquatic Biogeochemical Models (FABM): a Fortran 2003 programmi
 
  FABM has been coupled to many hydrodynamic models including GOTM, ROMS, NEMO, MOM, HYCOM, FVCOM and SCHISM. It works from 1D to 3D, on any scale from lake and estuaries to global, it handles structured and unstructured grids and any type of vertical coordinate including isopycnal. It can be directly accessed from Python and also comes with a stand-alone box model driver.
 
- FABM is used across the globe by a large number of research groups:
+ FABM is used across the world by a large number of research groups:
 
 ![FABM](wiki/images/users.png)
 
