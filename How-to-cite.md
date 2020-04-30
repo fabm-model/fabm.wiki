@@ -6,4 +6,4 @@ If you would like to refer to a specific code version, you can do so by its Zeno
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.3774497.svg)](https://doi.org/10.5281/zenodo.3774497)
 
-If you would like to refer to the website, please use [http://fabm.net](http://fabm.net). For the wiki, please use [http://fabm.net/wiki](http://fabm.net/wiki).
+If you would like to refer to the website, please use [http://fabm.net](http://fabm.net). For the wiki, use [http://fabm.net/wiki](http://fabm.net/wiki). For the source code, use [http://fabm.net/wiki](http://fabm.net/code).
