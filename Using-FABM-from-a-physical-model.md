@@ -491,7 +491,7 @@ After compiling and installing the FABM library, the FABM library, its include f
 
 ### Obtain access to relevant FABM modules
 
-Add a `use` statements that reference the main FABM module, `fabm` (`src/fabm.F90`): 
+Add a `use` statement that references the main FABM module, `fabm` (`src/fabm.F90`): 
 
 ```fortran
 use fabm
@@ -541,8 +541,6 @@ call model%set_domain(<DOMAINSIZE>)
 ```
 
 Here, `<DOMAINSIZE>` is a placeholder for a comma-separated set of 0, 1 or more integers, one per spatial dimension; the number of integers must equal the value of [`_FABM_DIMENSION_COUNT_`](#specifying-the-spatial-context). For instance, in the 1D water column model GOTM, `<DOMAINSIZE>` is “`,nlev`”, with `nlev` specifying the number of layers in the water column. For the 3D model MOM4, `<DOMAINSIZE>` is “`,iec-isc+1,jec-jsc+1,nz`”, with `isc` and `jsc` specifying the start index of the x- and y dimensions of the computational domain, `iec` and `jec` specifying the end index of the x and y dimensions of the computational domain, and `nz` specifying the number of vertical layers.
-
-After this call, the selection of diagnostics that FABM will compute and store is frozen; modification of the `save` attribute of elements of `model%diagnostic_variables` and `model%horizontal_diagnostic_variables` no longer has any effect.
 
 ### Set the index of the bottom layer
 
@@ -697,6 +695,8 @@ call model%start()
 ```
 
 FABM will report which data are still missing, if any. In case of missing data, FABM will stop with a fatal error.
+
+After this call, the selection of diagnostics that FABM will compute and store is frozen; modification of the `save` attribute of elements of `model%diagnostic_variables` and `model%horizontal_diagnostic_variables` no longer has any effect.
 
 ### Initialize the model state
 
