@@ -362,7 +362,7 @@ allocate(type_<HOSTNAME>_driver::driver)
 
 ## Providing additional forcing variables
 
-Biogeochemical models may depend on variables that the physical host model cannot provide. In this case, the call to `fabm_check_ready` will fail due to missing dependencies. It is often desirable to provide the user with a mechanism to fulfil these missing dependencies by providing additional forcing files, for instance, text files or NetCDF with the (time and/or space-varying) values of the required variable. Most physical models already include routines for reading such time and/or space-varying fields. FABM therefore does not provide its own routines, but allows you to leverage the host's routines for this purpose. The implementation of this functionality is highly host specific, but an example could look like this:
+Biogeochemical models may depend on variables that the physical host model cannot provide. In this case, the call to `model%start` will fail due to missing dependencies. It is often desirable to provide the user with a mechanism to fulfil these missing dependencies by providing additional forcing files, for instance, text files or NetCDF with the (time and/or space-varying) values of the required variable. Most physical models already include routines for reading such time and/or space-varying fields. FABM therefore does not provide its own routines, but allows you to leverage the host's routines for this purpose. The implementation of this functionality is highly host specific, but an example could look like this:
 
 ```fortran
 ! Loop over additional named forcing fields that the user provides
