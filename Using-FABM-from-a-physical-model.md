@@ -588,7 +588,7 @@ call model%link_interior_data(fabm_standard_variables%temperature, temp)
 call model%link_interior_data(fabm_standard_variables%practical_salinity, salt)
 ```
 
-Here, `model` is the model object declared and initialized above, and `temperature` and `practical_salinity` are members of the `standard_variables` object provided by the `fabm` module. A list of all standard variables predefined by FABM is maintained [here](List-of-standard-variables). 
+Here, `model` is the model object declared and initialized above, and `temperature` and `practical_salinity` are members of the `fabm_standard_variables` object provided by the `fabm` module. A list of all standard variables predefined by FABM is maintained [here](List-of-standard-variables). 
 
 Similarly, variables defined on a horizontal slice of the domain are provided by calling subroutine `model%link_horizontal_data`. For instance, a 3D model might have an array with surface wind speed values allocated as 
 
