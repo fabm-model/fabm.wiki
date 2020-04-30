@@ -668,7 +668,7 @@ allocate(bottom_state (nx, ny,     size(model%bottom_state_variables))
 allocate(surface_state(nx, ny,     size(model%surface_state_variables))
 ```
 
-A 1D model would not include the x and y dimensions, but otherwise could do it the same way. 
+A 1D water column model would not include the x and y dimensions, but otherwise could do it the same way. 
 
 After defining and allocating the arrays, they must linked to FABM by calling subroutines `model%link_interior_state_data`, `model%link_bottom_state_data` and `model%link_surface_state_data`, for pelagic, bottom-bound and surface-bound state variables, respectively. Data must be provided individually for each variable. If arrays are defined as in the above example, these could be transferred as follows: 
 
@@ -686,9 +686,9 @@ end do
 
 It is worth noting that `model%link_interior_state_data`, `model%link_bottom_state_data` and `model%link_surface_state_data` may be called at any time during program execution, and that they may be called repeatedly with the same variable index. Thus, it is possible to redirect FABM to another in-memory array slice during simulation, if needed. 
 
-### Complete initialization
+### Complete initialization of the model object
 
-To let FABM determine whether it has all data it needs (pointers to variable data; the spatial mask if used):
+After you have provided the model with all information (domain extent, mask if using, state, environment, etc.), you call `model%start` to tell FABM that the model is now complete. FABM then verifies whether it has all data it needs (pointers to variable data; the spatial mask if used):
 
 ```fortran
 call model%start()
@@ -696,7 +696,7 @@ call model%start()
 
 FABM will report which data are still missing, if any. In case of missing data, FABM will stop with a fatal error.
 
-After this call, the selection of diagnostics that FABM will compute and store is frozen; modification of the `save` attribute of elements of `model%diagnostic_variables` and `model%horizontal_diagnostic_variables` no longer has any effect.
+After calling `start`, the selection of diagnostics that FABM will compute and store is frozen; modification of the `save` attribute of elements of `model%diagnostic_variables` and `model%horizontal_diagnostic_variables` no longer has any effect.
 
 ### Initialize the model state
 
@@ -706,32 +706,15 @@ To let FABM models set their initial state, call `model%initialize_state(`[`<LOC
 
 ## During the simulation
 
-### Light attenuation
+### Prepare inputs
 
-Call `fabm_get_light_extinction(model,`[`<LOCATION>`](#location-arguments)`,extinction)` to get the attenuation of downward shortwave radiation due to biogeochemical variables. This routine returns a single attenuation coefficient `extinction` (unit: m<sup>-1</sup>) which describes attenuation by biogeochemical variables only – not by the medium, which is expected to be prescribed by the host model.
-
-If the host model explicitly describes the fate of irradiance (e.g., by computing within-column light for FABM, or by computing water heating due to light absorption), the host is expected to apply the obtained attenuation coefficients to downward irradiance, thus reducing irradiance with increasing depth, and heating the upper water layers.
-
-Some common examples:
+Call `model%prepare_inputs()` to let FABM compute any fields it needs to later compute source terms and fluxes across the surface or bottom. Commonly, this includes the interior light field, which in turn might require light attenuation or other inputs.
 
 ```fortran
-! 0D box
-real(rk) :: extinction
-call fabm_get_light_extinction(model,extinction)
-
-! 1D water column with extents nz
-real(rk) :: extinction(nz)
-call fabm_get_light_extinction(model,1,nz,extinction)
-
-! 3D basin with extents nx,ny,nz
-real(rk) :: extinction(nx)
-do k=1,nz
-   do j=1,ny
-      call fabm_get_light_extinction(model,1,nx,j,k,extinction)
-      ! Here you could use or store the returned extinction values
-   end do
-end do
+call model%prepare_inputs()
 ```
+
+This routine operates on the entire active spatial domain and therefore does not take any arguments.
 
 ### Fluxes and source terms at the water surface
 
@@ -859,6 +842,16 @@ do k=1,nz
    end do
 end do
 ```
+
+### Finalize outputs
+
+Call `model%finalize_outputs()` to let FABM compute any remaining outputs (diagnostics) that were not already computed by preceding routines (`get_surface_sources`, `get_bottom_sources`, `get_interior_sources`, etc.):
+
+```fortran
+call model%finalize_outputs()
+```
+
+This routine operates on the entire active spatial domain and therefore does not take any arguments.
 
 ### Obtain the totals of conserved quantities
 
