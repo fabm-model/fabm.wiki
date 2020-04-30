@@ -34,20 +34,20 @@ class (type_fabm_model), pointer :: model
 
 ! Initialize (reads FABM configuration from fabm.yaml)
 ! After this the number of set of biogeochemical variables is fixed.
-! (access variable metadata in model%state_variables, model%diagnostic_variables)
+! (access variable metadata in model%interior_state_variables, model%interior_diagnostic_variables)
 model => fabm_create_model()
 
 ! Provide extents of the spatial domain (number of layers nz for a 1D column)
 call model%set_domain(nz)
 
 ! At this point (after the call to fabm_create_model), memory should be
-! allocated to hold the values of all size(model%state_variables) state variables.
+! allocated to hold the values of all size(model%interior_state_variables) state variables.
 ! Where this memory resides and how it is laid out is typically host-specific.
 ! Below, we assume all state variable values are combined in an array interior_state with
-! shape nz,size(model%state_variables).
+! shape nz,size(model%interior_state_variables).
 
 ! Point FABM to your state variable data
-do ivar = 1, size(model%state_variables)
+do ivar = 1, size(model%interior_state_variables)
    call model%link_interior_state_data(ivar, interior_state(:,ivar))
 end do
 
@@ -73,12 +73,12 @@ call model%initialize_interior_state(1, nz)
 call model%prepare_inputs()
 
 ! Retrieve tracer source terms (tracer units s-1).
-! Array dy(1:nz,1:size(model%state_variables)) is assumed to be allocated.
+! Array dy(1:nz,1:size(model%interior_state_variables)) is assumed to be allocated.
 dy = 0
 call model%get_interior_sources(1, nz, dy)
 
 ! Retrieve vertical velocities (sinking, floating, active movement) in m s-1.
-! Array w(1:nz, 1:size(model%state_variables)) is assumed to be allocated.
+! Array w(1:nz, 1:size(model%interior_state_variables)) is assumed to be allocated.
 call model%get_vertical_movement(1, nz, w)
 
 ! Compute any remaining diagnostics
@@ -121,20 +121,20 @@ class (type_fabm_model), pointer :: model
 
 ! Initialize (reads FABM configuration from fabm.yaml)
 ! After this the number of set of biogeochemical variables is fixed.
-! (access variable metadata in model%state_variables, model%diagnostic_variables)
+! (access variable metadata in model%interior_state_variables, model%interior_diagnostic_variables)
 model => fabm_create_model()
 
 ! Provide extents of the spatial domain.
 call model%set_domain(nx, ny, nz)
 
 ! At this point (after the call to fabm_create_model), memory should be
-! allocated to hold the values of all size(model%state_variables) state variables.
+! allocated to hold the values of all size(model%interior_state_variables) state variables.
 ! Where this memory resides and how it is laid out is typically host-specific.
 ! Below, we assume all state variable values are combined in an array interior_state with
-! shape nx, ny, nz, size(model%state_variables).
+! shape nx, ny, nz, size(model%interior_state_variables).
 
 ! Point FABM to your state variable data
-do ivar = 1, size(model%state_variables)
+do ivar = 1, size(model%interior_state_variables)
    call model%link_interior_state_data(ivar, interior_state(:,:,:,ivar))
 end do
 
@@ -171,12 +171,12 @@ call model%prepare_inputs()
 do k = 1, nz
    do j = 1, ny
       ! Retrieve tracer source terms (tracer units s-1).
-      ! Array dy(1:nx, 1:size(model%state_variables)) is assumed to be allocated.
+      ! Array dy(1:nx, 1:size(model%interior_state_variables)) is assumed to be allocated.
       dy = 0
       call model%get_interior_sources(1, nx, j, k, dy)
 
       ! Retrieve vertical velocities (sinking, floating, active movement) in m s-1.
-      ! Array w(1:nx,1:size(model%state_variables)) is assumed to be allocated.
+      ! Array w(1:nx,1:size(model%interior_state_variables)) is assumed to be allocated.
       call model%get_vertical_movement(1, nx, j, k, w)
    end do
 end do
@@ -245,7 +245,7 @@ If one or more environmental or biotic variables are not stored in the required 
 
 The physical host is responsible for maintaining (declaring and allocating) spatially explicit arrays for all state variables exported by FABM, and all external variables required by FABM. In the case of state variables, the host must also handle advection and diffusion (if modelled), as well as temporal integration. 
 
-State variable values may change through advection and diffusion (if represented in the host model), and by biogeochemical processes represented by FABM. Changes through advection and diffusion must be handled by the host model, that is, if it represents these processes it is also responsible for applying them to the FABM state variables, typically by invoking specific numerical algorithms. In some cases, it is needed to provide these algorithms with the valid range for values taken by the biogeochemical variables represented by FABM, or their positive-definiteness. This can be obtained from FABM structure describing the model (specifically, members `minimum` and `maximum` of the elements in array `model%state_variables`). 
+State variable values may change through advection and diffusion (if represented in the host model), and by biogeochemical processes represented by FABM. Changes through advection and diffusion must be handled by the host model, that is, if it represents these processes it is also responsible for applying them to the FABM state variables, typically by invoking specific numerical algorithms. In some cases, it is needed to provide these algorithms with the valid range for values taken by the biogeochemical variables represented by FABM, or their positive-definiteness. This can be obtained from FABM structure describing the model (specifically, members `minimum` and `maximum` of the elements in array `model%interior_state_variables`). 
 
 FABM provides the changes to the biogeochemical state variables in the form of total temporal derivatives (sink and source terms). That is, it provides the instantaneous rate of change, rather than updated state variable values at the end of a time step. It is the responsibility of the physical host model to perform the (numerical) temporal integration that produces updated state variable values. This is by design. By providing the temporal derivatives, the host model is free to perform temporal integration in any way it sees fit. That may involve splitting of the advection, diffusion and local sink/source operators, or integrate all of these together in a single operation. 
 
@@ -525,7 +525,7 @@ Initialize the model by calling `fabm_create_model`:
 model => fabm_create_model()
 ```
 
-This routine reads FABM's run-time configuration and stores it in the `model` object. After this call, the model structure is frozen, which means you can enumerate all model variables and parameters. You can still change the selection of diagnostics that FABM will compute and store, by modifying the attribute `save` (logical) of elements of `model%diagnostic_variables` and `model%horizontal_diagnostic_variables`.
+This routine reads FABM's run-time configuration and stores it in the `model` object. After this call, the model structure is frozen, which means you can enumerate all model variables and parameters. You can still change the selection of diagnostics that FABM will compute and store, by modifying the attribute `save` (logical) of elements of `model%interior_diagnostic_variables` and `model%horizontal_diagnostic_variables`.
 
 `fabm_create_model` takes two optional arguments:
 
@@ -657,7 +657,7 @@ A 3D model could define and allocate the following arrays to store state variabl
 real, dimension(:,:,:,:), target, allocatable :: state
 real, dimension(:,:,:)  , target, allocatable :: bottom_state, surface_state
 
-allocate(state        (nx, ny, nz, size(model%state_variables))
+allocate(state        (nx, ny, nz, size(model%interior_state_variables))
 allocate(bottom_state (nx, ny,     size(model%bottom_state_variables))
 allocate(surface_state(nx, ny,     size(model%surface_state_variables))
 ```
@@ -667,7 +667,7 @@ A 1D water column model would not include the x and y dimensions, but otherwise 
 After defining and allocating the arrays, they must linked to FABM by calling subroutines `model%link_interior_state_data`, `model%link_bottom_state_data` and `model%link_surface_state_data`, for pelagic, bottom-bound and surface-bound state variables, respectively. Data must be provided individually for each variable. If arrays are defined as in the above example, these could be transferred as follows: 
 
 ```fortran
-do ivar=1,size(model%state_variables)
+do ivar=1,size(model%interior_state_variables)
    call model%link_interior_state_data(ivar, state(:,:,:,ivar))
 end do
 do ivar=1,size(model%bottom_state_variables)
@@ -690,7 +690,7 @@ call model%start()
 
 FABM will report which data are still missing, if any. In case of missing data, FABM will stop with a fatal error.
 
-After calling `start`, the selection of diagnostics that FABM will compute and store is frozen; modification of the `save` attribute of elements of `model%diagnostic_variables` and `model%horizontal_diagnostic_variables` no longer has any effect.
+After calling `start`, the selection of diagnostics that FABM will compute and store is frozen; modification of the `save` attribute of elements of `model%interior_diagnostic_variables` and `model%horizontal_diagnostic_variables` no longer has any effect.
 
 ### Initialize the model state
 
@@ -720,21 +720,21 @@ Some common examples:
 
 ```fortran
 ! 0D box
-real(rk) :: flux_sf(size(model%state_variables))
+real(rk) :: flux_sf(size(model%interior_state_variables))
 real(rk) :: sms_sf(size(model%surface_state_variables))
 flux_sf = 0
 sms_sf = 0
 call model%get_surface_sources(flux_sf, sms_sf)
 
 ! 1D water column with extents nz
-real(rk) :: flux_sf(size(model%state_variables))
+real(rk) :: flux_sf(size(model%interior_state_variables))
 real(rk) :: sms_sf(size(model%surface_state_variables))
 flux_sf = 0
 sms_sf = 0
 call model%get_surface_sources(flux_sf, sms_sf)
 
 ! 3D basin with extents nx,ny,nz
-real(rk) :: flux_sf(nx,size(model%state_variables))
+real(rk) :: flux_sf(nx,size(model%interior_state_variables))
 real(rk) :: sms_sf(nx,size(model%surface_state_variables))
 do j=1,ny
    flux_sf = 0
@@ -754,21 +754,21 @@ Some common examples:
 
 ```fortran
 ! 0D box
-real(rk) :: flux_bt(size(model%state_variables))
+real(rk) :: flux_bt(size(model%interior_state_variables))
 real(rk) :: sms_bt(size(model%bottom_state_variables))
 flux_bt = 0
 sms_bt = 0
 call model%get_bottom_sources(flux_bt, sms_bt)
 
 ! 1D water column with extents nz
-real(rk) :: flux_bt(size(model%state_variables))
+real(rk) :: flux_bt(size(model%interior_state_variables))
 real(rk) :: sms_bt(size(model%bottom_state_variables))
 flux_bt = 0
 sms_bt = 0
 call model%get_bottom_sources(flux_bt, sms_bt)
 
 ! 3D basin with extents nx,ny,nz
-real(rk) :: flux_bt(nx,size(model%state_variables))
+real(rk) :: flux_bt(nx,size(model%interior_state_variables))
 real(rk) :: sms_bt(nx,size(model%bottom_state_variables))
 do j=1,ny
    flux_bt = 0
@@ -788,17 +788,17 @@ Some common examples:
 
 ```fortran
 ! 0D box
-real(rk) :: sms(size(model%state_variables))
+real(rk) :: sms(size(model%interior_state_variables))
 sms = 0
 call model%get_interior_sources(sms)
 
 ! 1D water column with extents nz
-real(rk) :: sms(nz,size(model%state_variables))
+real(rk) :: sms(nz,size(model%interior_state_variables))
 sms = 0
 call model%get_interior_sources(1, nz, sms)
 
 ! 3D basin with extents nx,ny,nz
-real(rk) :: sms(nx,size(model%state_variables))
+real(rk) :: sms(nx,size(model%interior_state_variables))
 do k=1,nz
    do j=1,ny
       sms = 0
@@ -818,17 +818,17 @@ Some common examples:
 
 ```fortran
 ! 0D box
-real(rk) :: velocity(size(model%state_variables))
+real(rk) :: velocity(size(model%interior_state_variables))
 call model%get_vertical_movement(velocity)
 
 ! 1D water column with extents nz
-real(rk) :: velocity(nz,size(model%state_variables))
+real(rk) :: velocity(nz,size(model%interior_state_variables))
 call model%get_vertical_movement(1, nz, velocity)
 
 ! 3D basin with extents nx,ny,nz
 ! You may want to swap the k and j loops below, in order handle a complete
 ! i,k slice with an advection scheme before moving to the next j.
-real(rk) :: velocity(nx,size(model%state_variables))
+real(rk) :: velocity(nx,size(model%interior_state_variables))
 do k=1,nz
    do j=1,ny
       call model%get_vertical_movement(1, nx, j, k, velocity)
@@ -948,11 +948,11 @@ end do
 
 ### Retrieve diagnostics
 
-To retrieve the value of the model's interior diagnostic variables, call `model%get_interior_diagnostic_data(index)`. To retrieve the value of the model's horizontal diagnostic variables (e.g., relating to surface or bottom), call `model%get_horizontal_diagnostic_data(index)`. In both cases, `index` is an integer that specifies the index of the diagnostic variable. This index can range between `1` and `size(model%diagnostic_variables)` for interior diagnostics, and between `1` and `size(model%horizontal_diagnostic_variables)` for horizonal diagnostics.
+To retrieve the value of the model's interior diagnostic variables, call `model%get_interior_diagnostic_data(index)`. To retrieve the value of the model's horizontal diagnostic variables (e.g., relating to surface or bottom), call `model%get_horizontal_diagnostic_data(index)`. In both cases, `index` is an integer that specifies the index of the diagnostic variable. This index can range between `1` and `size(model%interior_diagnostic_variables)` for interior diagnostics, and between `1` and `size(model%horizontal_diagnostic_variables)` for horizonal diagnostics.
 
 Both routines return a pointer to the diagnostic data, which is contained in an array spanning to entire model domain in the case of `get_interior_diagnostic_data`, and in an array spanning an horizontal slice of the entire model domain in the case of `get_horizontal_diagnostic_data`.
 
-Metadata for diagnostic variables are available from arrays `model%diagnostic_variables` and `model%horizontal_diagnostic_variables`. Among others, elements of these arrays have members `name`, `long_name`, and `units` (all strings) as well as `missing_value` (type `real(rk)`).
+Metadata for diagnostic variables are available from arrays `model%interior_diagnostic_variables` and `model%horizontal_diagnostic_variables`. Among others, elements of these arrays have members `name`, `long_name`, and `units` (all strings) as well as `missing_value` (type `real(rk)`).
 
 ### Location arguments
 
