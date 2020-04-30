@@ -204,37 +204,37 @@ The arrays on the side of the host could thus be defined with any of the followi
 Three examples for a 3D model: 
 
 ```fortran
-real,dimension(:,:,:),allocatable,target  :: temp,salt
-real,dimension(nx,ny,nz),         target  :: temp,salt
-real,dimension(:,:,:),            pointer :: temp,salt
+real, dimension(:,:,:), allocatable, target  :: temp, salt
+real, dimension(nx,ny,nz),           target  :: temp, salt
+real, dimension(:,:,:),              pointer :: temp, salt
 ```
 
 Three examples for a 1D model: 
 
 ```fortran
-real,dimension(:),allocatable,target  :: temp,salt
-real,dimension(nz),           target  :: temp,salt
-real,dimension(:),            pointer :: temp,salt
+real, dimension(:), allocatable, target  :: temp, salt
+real, dimension(nz),             target  :: temp, salt
+real, dimension(:),              pointer :: temp, salt
 ```
 
 They can also be stored as members of a derived type: 
 
 ```fortran
 type type_data
-   real,dimension(:,:,:),allocatable  :: temp,salt
+   real, dimension(:,:,:), allocatable  :: temp, salt
 end type
 ```
 
 In this case, members of the derived type, `temp` and `salt` cannot have the `target` attribute (though they can have the  `pointer` attribute, which would replace `allocatable` in the above example). To use the `target` attribute, it must instead be applied to any instance of type `type_data` that will be linked to FABM, for instance: 
 
 ```fortran
-type (type_data),target :: dat
+type (type_data), target :: dat
 ```
 
 Data arrays may also contain additional, non-spatial dimensions. These should be set to a fixed index when used by FABM. For instance, a model may declare arrays as 
 
 ```fortran
-real,dimension(nx,ny,nz,3),target :: temp,salt
+real, dimension(nx,ny,nz,3), target :: temp, salt
 ```
 
 When sending data to FABM, the last dimension can be ignored by providing slices such as `temp(:,:,:,1)` and `salt(:,:,:,1)`. This can be used for models that use an additional dimension for the time step index, e.g., MOM4. 
@@ -326,7 +326,7 @@ Physical host models handle log messages and errors in different ways. In the si
 By default, FABM prints log and error messages to the console (stdout), and halts execution altogether when an error occurs through use of the `stop` statement. If other behaviour is desired, the host must provide FABM with an object that can handle log messages and errors. To do so, first create a new derived type, extending `type_base_driver` declared in module `fabm_driver`: 
 
 ```fortran
-type,extends(type_base_driver) :: type_<HOSTNAME>_driver
+type, extends(type_base_driver) :: type_<HOSTNAME>_driver
 contains
    procedure :: fatal_error => <HOSTNAME>_driver_fatal_error
    procedure :: log_message => <HOSTNAME>_driver_log_message
@@ -340,7 +340,7 @@ subroutine <HOSTNAME>_driver_fatal_error(self,location,message)
    class (type_<HOSTNAME>_driver), intent(inout) :: self
    character(len=*),               intent(in)    :: location,message
 
-   write (*,*) trim(location)//': '//trim(message)
+   write (*,'(a)') trim(location) // ': ' // trim(message)
    stop 1
 end subroutine
 
@@ -348,7 +348,7 @@ subroutine <HOSTNAME>_driver_log_message(self,message)
    class (type_<HOSTNAME>_driver), intent(inout) :: self
    character(len=*),               intent(in)    :: message
 
-   write (*,*) trim(message)
+   write (*,'(a)') trim(message)
 end subroutine
 ```
 
@@ -544,13 +544,13 @@ Here, `<DOMAINSIZE>` is a placeholder for a comma-separated set of 0, 1 or more 
 
 ### Set the index of the bottom layer
 
-**Optional:** If the host model has a vertical dimension and the index of the bottom layer varies in the horizontal (preprocessor symbols `_FABM_DEPTH_DIMENSION_INDEX_` and `_FABM_BOTTOM_INDEX_=-1` are defined [in fabm_driver.h](#specifying-the-spatial-context)), you need to tell FABM at which vertical indices it can find the bottom values of interior variables:
+**Optional:** If the host model has a vertical dimension and the index of the bottom layer varies in the horizontal ([preprocessor symbols `_FABM_DEPTH_DIMENSION_INDEX_` and `_FABM_BOTTOM_INDEX_=-1` are defined in fabm_driver.h](#specifying-the-spatial-context)), you need to tell FABM at which vertical indices it can find the bottom values of interior variables:
 
 ```Fortran
 call model%set_bottom_index(bottom_indices)
 ```
 
-Here, `bottom_indices` is an array of integers, with dimensionality matching that of horizontal fields, and extents matching the values provided to [`set_domain`](#tell-fabm-about-the-spatial-domain). As FABM keeps a pointer to the array with bottom indices, they are allowed to change during the simulation. This can be useful when vertical layers are dynamically split and merged, as in some isopycnal coordinate models.
+Here, `bottom_indices` is an array of integers, with dimensionality matching that of horizontal fields, and extents matching the values provided to [`set_domain`](#tell-fabm-about-the-spatial-domain). As FABM will keep a pointer to this array, the indices are allowed to change during the simulation. This can be useful when vertical layers are dynamically split and merged, as in some isopycnal coordinate models. As FABM keeps a pointer to the array, it must be declared with `target` or `pointer` attribute at the side of the host (if the array is a member of a derived type, the `target` attribute should be applied to the type instance rather than the type member).
 
 ### Send the spatial mask to FABM
 
