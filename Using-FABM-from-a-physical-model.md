@@ -540,19 +540,17 @@ Provide FABM with the extents of the spatial domain:
 call model%set_domain(<DOMAINSIZE>)
 ```
 
-Here, `<DOMAINSIZE>` is a placeholder for a comma-separated set of 0, 1 or more integers, one per spatial dimension; the number of integers must equal the value of [`_FABM_DIMENSION_COUNT_`](#specifying-the-spatial-context). For instance, in the 1D water column model GOTM, `<DOMAINSIZE>` is “`,nlev`”, with `nlev` specifying the number of layers in the water column. For the 3D model MOM4, `<DOMAINSIZE>` is “`,iec-isc+1,jec-jsc+1,nz`”, with `isc` and `jsc` specifying the start index of the x- and y dimensions of the computational domain, `iec` and `jec` specifying the end index of the x and y dimensions of the computational domain, and `nz` specifying the number of vertical layers.
+Here, `<DOMAINSIZE>` is a placeholder for a comma-separated set of 0, 1 or more integers, one per spatial dimension; the number of integers must equal the value of [`_FABM_DIMENSION_COUNT_`](#specifying-the-spatial-context). For instance, in the 1D water column model GOTM, `<DOMAINSIZE>` is “`nlev`”, which specifies the number of layers in the water column. For the 3D model MOM4, `<DOMAINSIZE>` is “`iec-isc+1,jec-jsc+1,nz`”, with `isc` and `jsc` specifying the start index of the x- and y dimensions of the computational domain, `iec` and `jec` specifying the end index of the x and y dimensions of the computational domain, and `nz` specifying the number of vertical layers.
 
 ### Set the index of the bottom layer
 
-**Optional:** This needs to be done only if the host model has a vertical dimension ( [`_FABM_DEPTH_DIMENSION_INDEX_`](#specifying-the-spatial-context) is defined) and the index of the bottom layer varies in the horizontal [`_FABM_BOTTOM_INDEX_` is set to -1 in fabm_driver.h](#specifying-the-spatial-context). 
-
-You need to tell FABM at which vertical indices it can find the bottom values of interior variables:
+**Optional:** If the host model has a vertical dimension and the index of the bottom layer varies in the horizontal (preprocessor symbols `_FABM_DEPTH_DIMENSION_INDEX_` and `_FABM_BOTTOM_INDEX_=-1` are defined [in fabm_driver.h](#specifying-the-spatial-context)), you need to tell FABM at which vertical indices it can find the bottom values of interior variables:
 
 ```Fortran
-call model%set_bottom_index(bottom_index)
+call model%set_bottom_index(bottom_indices)
 ```
 
-Here, `bottom_index` is an array of integers, with dimensionality matching that of horizontal fields, and extents matching the values provided to [`set_domain`](#tell-fabm-about-the-spatial-domain).
+Here, `bottom_indices` is an array of integers, with dimensionality matching that of horizontal fields, and extents matching the values provided to [`set_domain`](#tell-fabm-about-the-spatial-domain).
 
 These routines can be called again at any time during the simulation to update the index of surface and bottom.
 
