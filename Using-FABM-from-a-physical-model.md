@@ -255,9 +255,7 @@ The host model is also responsible for all output.
 
 ## Specifying the spatial context
 
-Biogeochemical models in FABM operate on a local point in space. For performance reasons, however, they are always provided with the full spatially-explicit environment, as well as a set of integer indices telling the model which location it is operating upon. Thus, although biogeochemical models are in principle unaware of the non-local environment, they still require knowledge on the dimensionality of the environment and the indices needed to specify a single point in space, in order to access local variable values. To make this possible, FABM uses preprocessor definitions. 
-
-The physical host must define preprocessor symbols to specify its spatial dimensions. These definitions are combined in a separate “include” file, which is per definition specific to the physical host, and is located at `src/drivers/<HOSTNAME>/fabm_driver.h`. Here, `<HOSTNAME>` is the name of the host model, e.g., `gotm`. 
+The physical host must define a number of preprocessor symbols to provide compile-time information about its spatial domain. This includes for instance the number of spatial dimensions (but not their extent, which is set at runtime). These preprocessor definitions are combined in an “include” file that is specific to the physical host. It must be located at `src/drivers/<HOSTNAME>/fabm_driver.h`. Here, `<HOSTNAME>` is the name of the host model, e.g., `gotm`. 
 
 The following table lists the preprocessor variables that can be used in the host’s `fabm_driver.h`. 
 
