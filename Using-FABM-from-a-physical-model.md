@@ -478,7 +478,7 @@ By including FABM directly from the host's CMakeLists.txt, the user needs to hav
 
 If the host does not use CMake, FABM can be compiled and installed as a library. It can then be linked to while building the host. 
 
-For compilation instructions, see [the corresponding section on the wiki](cmake).
+For compilation instructions, see [the corresponding section on the wiki](Building-and-installing).
 
 After compiling and installing the FABM library, the FABM library, its include files (\*.h) and Fortran 90 module files (\*.mod) will have been installed in a directory on the user's system. By default, this directory is `~/local/fabm/<HOSTNAME>` on Linux and Mac OS X, `%LOCALAPPDATA%\fabm\<HOSTNAME>` on Windows Vista and up, and `%APPDATA%\fabm\<HOSTNAME>` on Windows XP. Within this top-level directory, the following subdirectories are present:
 
