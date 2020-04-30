@@ -6,7 +6,7 @@ FABM 1.0 is designed to become the first long-term stable release: it standardis
 
 ## Biogeochemical API
 
-FABM 1.0 finally drops support for reading its configuration from namelists (fabm.nml); this functionality has been superseded by a yaml-based system (fabm.yaml) already in 2014. Biogeochemical models that _exclusively_ support namelist-based configuration will need an update to use yaml. Without this update they will still compile but not be configurable (argument `configunit` will always be -1).
+FABM 1.0 drops support for reading its configuration from namelists (fabm.nml); this functionality has been superseded by a yaml-based system (fabm.yaml) in 2014. Biogeochemical models that _exclusively_ support namelist-based configuration will need an update to use yaml. Without this update they will still compile but not be configurable (argument `configunit` will always be -1).
 
 In addition, FABM 1.0 drops a large number of aliases for preprocessor macros. This includes for instance `_SET_ODE_BEN_`, which has been replaced by `_SET_BOTTOM_ODE_` in 2013.
 
