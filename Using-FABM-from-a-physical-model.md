@@ -540,7 +540,7 @@ Provide FABM with the extents of the spatial domain:
 call model%set_domain(<DOMAINSIZE>)
 ```
 
-Here, `<DOMAINSIZE>` is a placeholder for a comma-separated set of 0, 1 or more integers, one per spatial dimension; the number of integers must equal the value of [`_FABM_DIMENSION_COUNT_`](#specifying-the-spatial-context). For instance, in the 1D water column model GOTM, `<DOMAINSIZE>` is “`nlev`”, which specifies the number of layers in the water column. For the 3D model MOM4, `<DOMAINSIZE>` is “`iec-isc+1,jec-jsc+1,nz`”, with `isc` and `jsc` specifying the start index of the x- and y dimensions of the computational domain, `iec` and `jec` specifying the end index of the x and y dimensions of the computational domain, and `nz` specifying the number of vertical layers.
+Here, `<DOMAINSIZE>` is a placeholder for a comma-separated set of 0, 1 or more integers, one per spatial dimension; the number of integers must equal the value of [`_FABM_DIMENSION_COUNT_`](#specifying-the-spatial-context). For instance, in the 1D water column model GOTM, `<DOMAINSIZE>` is `nlev`, which specifies the number of layers in the water column. For the 3D model MOM4, `<DOMAINSIZE>` is `iec-isc+1,jec-jsc+1,nz`, with `isc` and `jsc` specifying the start index of the x- and y dimensions of the computational domain, `iec` and `jec` specifying the end index of the x and y dimensions of the computational domain, and `nz` specifying the number of vertical layers.
 
 ### Set the index of the bottom layer
 
@@ -550,15 +550,11 @@ Here, `<DOMAINSIZE>` is a placeholder for a comma-separated set of 0, 1 or more 
 call model%set_bottom_index(bottom_indices)
 ```
 
-Here, `bottom_indices` is an array of integers, with dimensionality matching that of horizontal fields, and extents matching the values provided to [`set_domain`](#tell-fabm-about-the-spatial-domain).
-
-These routines can be called again at any time during the simulation to update the index of surface and bottom.
+Here, `bottom_indices` is an array of integers, with dimensionality matching that of horizontal fields, and extents matching the values provided to [`set_domain`](#tell-fabm-about-the-spatial-domain). As FABM keeps a pointer to the array with bottom indices, they are allowed to change during the simulation. This can be useful when vertical layers are dynamically split and merged, as in some isopycnal coordinate models.
 
 ### Send the spatial mask to FABM
 
-**Optional:** This needs to be done only if the host model masks part of the spatial domain, i.e., if preprocessor symbol [`_FABM_MASK_TYPE_`](#specifying-the-spatial-context) is defined. 
-
-If needed, provide FABM with (a pointer to) the mask: 
+**Optional:** If the host model masks part of the spatial domain, i.e., if preprocessor symbol [`_FABM_MASK_TYPE_`](#specifying-the-spatial-context) is defined, you must provide FABM with (a pointer to) the mask: 
 
 ```fortran
 call model%set_mask(mask)
@@ -566,7 +562,7 @@ call model%set_mask(mask)
 
 Argument `mask` has the data type defined by preprocessor symbol [`_FABM_MASK_TYPE_`](#specifying-the-spatial-context). Its number of dimensions should equal those of the spatial domain, i.e., [`_FABM_DIMENSION_COUNT_`](#specifying-the-spatial-context), unless preprocessor symbol [`_FABM_HORIZONTAL_MASK_`](#specifying-the-spatial-context) is defined, in which case its number of dimensions must match that of horizontal-only fields (it excludes the depth dimension). The extents of the dimensions of the mask should match those provided to `set_domain`.
 
-The provided `mask` should be allowed to serve as a pointer target, which implies it must be declared with `target` or `pointer` attribute at the side of the host (if the mask is a member of a derived type, the `target`attribute should be applied to the type instance rather than the type member). 
+The provided `mask` should be allowed to serve as a pointer target, which implies it must be declared with `target` or `pointer` attribute at the side of the host (if the mask is a member of a derived type, the `target` attribute should be applied to the type instance rather than the type member). 
 
 As FABM will keep a pointer to the mask, it is allowed to change during the simulation. Thus, simulations that include flooding and drying can dynamically exclude dry regions from FABM computations by updating the mask. 
 
