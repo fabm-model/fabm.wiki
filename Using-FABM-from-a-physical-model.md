@@ -4,7 +4,7 @@
 
 ### 1D example
 
-*Note*: this is a simple example for a 1D water column model. FABM is built separately as a library. If you would like more detailed information or run into issues, please take a look at the documentation further down.
+*Note*: this is a simple example for a 1D water column model. FABM is built separately as a library. If you would like more detailed information or run into issues, take a look at the documentation further down.
 
 First, create the file [`<FABMDIR>/src/drivers/<HOSTNAME>/fabm_driver.h`](#specifying-the-spatial-context) (`<FABMDIR>` is the root of the FABM source tree; `<HOSTNAME>` the name of your physical model as it will be known to FABM) with the following contents:
 
@@ -25,7 +25,7 @@ make install
 
 This will build the FABM library and place it at `~/local/fabm/<HOSTNAME>/lib`. The corresponding include and module files are placed in `~/local/fabm/<HOSTNAME>/include`.
 
-The following code demonstrates how to initialize and use FABM when you only have tracers in the interior domain (no surface- or bottom attached state variables), and you are not interested in resolving surface or bottom fluxes. For more advanced applications, please resort to the detailed documentation below.
+The following code demonstrates how to initialize and use FABM when you only have tracers in the interior domain (no surface- or bottom attached state variables), and you are not interested in resolving surface or bottom fluxes. For more advanced applications, please take a look at the detailed documentation below.
 
 ```fortran
 use fabm
@@ -112,7 +112,7 @@ make install
 
 This will build the FABM library and place it at `~/local/fabm/<HOSTNAME>/lib`. The corresponding include and module files are placed in `~/local/fabm/<HOSTNAME>/include`.
 
-The following code demonstrates how to initialize and use FABM when you only have tracers in the interior domain (no surface- or bottom attached state variables) and you are not interested in resolving surface or bottom fluxes. For more advanced applications, please resort to the detailed documentation below.
+The following code demonstrates how to initialize and use FABM when you only have tracers in the interior domain (no surface- or bottom attached state variables) and you are not interested in resolving surface or bottom fluxes. For more advanced applications, please take a look at the detailed documentation below.
 
 ```fortran
 use fabm
