@@ -1,3 +1,5 @@
+**This page is currently being updated for the FABM 1.0 release**
+
 ## A few words in advance
 
 ### The spatial domain
@@ -31,14 +33,14 @@ Biogeochemical model code is independent of the spatial domain that the model wi
 * Preprocessor macros cannot appear as the statement in a "logical if". For instance, do not use
 
     ```FORTRAN
-    if (CONDITION) _SET_ODE_(...)
+    if (CONDITION) _ADD_SOURCE_(...)
     ```
 
     If you want such conditional assignment, use a "block if" instead:
 
     ```FORTRAN
     if (CONDITION) then
-       _SET_ODE_(...)
+       _ADD_SOURCE_(...)
     end if
     ```
 
@@ -276,7 +278,7 @@ subroutine initialize(self,configunit)
 
    ...
 
-   call self%register_state_variable(self%id_VARNAME,'NAME','UNITS','LONG_NAME')
+   call self%register_state_variable(self%id_VARNAME, 'NAME', 'UNITS', 'LONG_NAME')
 
 end subroutine initialize
 ```
@@ -305,7 +307,7 @@ In addition, `register_state_variable` takes the following optional arguments:
 
 Arguments that are of type `reak(rk)` must be exactly of the right type. If they are specified as numeric constant, this must be a floating point number with trailing `_rk`. For instance, `1.0_rk` and `3.e6_rk` are fine, but `1.0` and `3.e6` are not. And neither are `1` and `1_rk`, as they are integers rather than reals!
 
-Registered state variables can be accessed at any time except during initialization (i.e., from `initialize` itself) with `_GET_(self%id_VARNAME,VARIABLE)` for pelagic state variables, and `_GET_HORIZONTAL_(self%id_VARNAME,VARIABLE)` for bottom-bound and surface-bound state variables. Here, `VARIABLE` is a local variable of type `real(rk)` that should receive the current value of the state variable (local in time and space). Note that this access is read-only: it allows you to retrieve the state variable value, but not to change it. The state variable value is changed by specifying a rate of change ([`do`](#in-the-pelagic), [`do_surface`](#at-the-surface), [`do_bottom`](#at-the-bottom) subroutines for pelagic, surface-attached, and bottom-attached state variables, respectively). 
+Registered state variables can be accessed at any time except during initialization (i.e., from `initialize` itself) with `_GET_(self%id_VARNAME, VARIABLE)` for pelagic state variables, and `_GET_HORIZONTAL_(self%id_VARNAME, VARIABLE)` for bottom-bound and surface-bound state variables. Here, `VARIABLE` is a local variable of type `real(rk)` that should receive the current value of the state variable (local in time and space). Note that this access is read-only: it allows you to retrieve the state variable value, but not to change it. The state variable value is changed by specifying a rate of change ([`do`](#in-the-pelagic), [`do_surface`](#at-the-surface), [`do_bottom`](#at-the-bottom) subroutines for pelagic, surface-attached, and bottom-attached state variables, respectively). 
 
 ### Diagnostic variables
 
@@ -314,7 +316,8 @@ Diagnostic variables are quantities that the model can calculate at any given ti
 FABM uses a _diagnostic variable identifier_ to set the diagnostic variable's values. The data type of this identifier defines the variable's spatial domain:
 
 * `type_diagnostic_variable_id` is used for pelagic variables
-* `type_horizontal_diagnostic_variable_id` is used for variables that lack a vertical dimension (e.g., variables related to surface or bottom, such as the air-sea CO<sub>2</sub> flux).
+* `type_surface_diagnostic_variable_id` is used for variables associated with the water surface, such as the air-sea CO<sub>2</sub> flux.
+* `type_bottom_diagnostic_variable_id` is used for variables associated with the bottom, e.g., deposition at the bed.
 
 A model needs to store the variable identifier in its derived type to be able to provide values for the diagnostic variable during simulation. By convention, such identifiers are named `id_VARNAME`, with `VARNAME` being chosen by the model author. Thus, the derived type should be modified as follows: 
 
@@ -332,16 +335,16 @@ contains
 end type
 ```
 
-Note that for horizontal diagnostic variables (e.g., specific to surface or bottom), `type_diagnostic_variable_id` would be replaced with `type_horizontal_diagnostic_variable_id`. 
+Note that for diagnostic variables associated with surface or bottom, `type_diagnostic_variable_id` would be replaced with `type_surface_diagnostic_variable_id` or `type_bottom_diagnostic_variable_id`, respectively. 
 
 To tell FABM about a diagnostic variable, call subroutine `self%register_diagnostic_variable` from `initialize`: 
 
 ```FORTRAN
-subroutine initialize(self,configunit)
+subroutine initialize(self, configunit)
 
    ...
 
-   call self%register_diagnostic_variable(self%id_VARNAME,'NAME','UNITS','LONG_NAME')
+   call self%register_diagnostic_variable(self%id_VARNAME, 'NAME', 'UNITS', 'LONG_NAME')
 
 end subroutine initialize
 ```
@@ -362,7 +365,7 @@ In addition, `register_diagnostic_variable` takes the following optional argumen
 |`output`|How to include this variable in model output. Set it to `output_none` to exclude the variable from output. This settings specifies a _default_ only - many host models allow the user to select variables for output; this includes variables that have been registered with `output_none`.|`integer`|`output_instantaneous`|
 |`standard_variable`|An object that describes a "standard variable". If you provide this argument, you promise that this diagnostic has a well-defined meaning and units. Other models that request the same standard variable as dependency will then _automatically_ be coupled to your diagnostic. [Predefined standard variables](List_of_standard_variables) are available as members of the `standard_variables` object, provided by the `fabm_types` module.|`type_standard_variable`| |
 
-The value of diagnostic variables can be set at any time except during initialization (i.e., from `initialize` itself) with `_SET_DIAGNOSTIC_(self%id_VARNAME,VALUE)` for pelagic variables and `_SET_HORIZONTAL_DIAGNOSTIC_(self%id_VARNAME,VALUE)` for variables without vertical dimension. Here, `VALUE` is the value that you want the diagnostic variable to take, of type `real(rk)`.
+The value of diagnostic variables can be set at any time except during initialization (i.e., from `initialize` itself) with `_SET_DIAGNOSTIC_(self%id_VARNAME, VALUE)` for pelagic variables, `_SET_SURFACE_DIAGNOSTIC_(self%id_VARNAME, VALUE)` for variables associated with the water surface, and `_SET_BOTTOM_DIAGNOSTIC_(self%id_VARNAME, VALUE)` for variables associated with the bottom. `VALUE` is the value that you want the diagnostic variable to take, of type `real(rk)`.
 
 Note that access to diagnostic variables is write-only: you can set the variable value, but not read it. If you also want to query the value of the diagnostic variable, this can be achieved by additionally registering it as a dependency (with the name of the diagnostic variable and dependency being equal). 
 
@@ -408,8 +411,8 @@ subroutine initialize(self,configunit)
 
    ...
 
-   call self%register_dependency(self%id_VARNAME,STANDARD_VARIABLE)
-   call self%register_dependency(self%id_VARNAME,'NAME','UNITS','LONG_NAME')
+   call self%register_dependency(self%id_VARNAME, STANDARD_VARIABLE)
+   call self%register_dependency(self%id_VARNAME, 'NAME', 'UNITS', 'LONG_NAME')
 
 end subroutine initialize
 ```
@@ -428,9 +431,9 @@ The second form of `register_dependency` defines its dependency by its name, uni
 
 Registered dependencies can be accessed at any time except during initialization (i.e., from `initialize` itself) with the following: 
 
-  * `_GET_(self%id_VARNAME,VARIABLE)` for variables in the pelagic domain, such as temperature, salinity, and light intensity. 
-  * `_GET_HORIZONTAL_(self%id_VARNAME,VARIABLE)` for variables without vertical dimension, such as surface wind speed. 
-  * `_GET_GLOBAL_(self%id_VARNAME,VARIABLE)` for space-independent variables, such as the day of the year. 
+  * `_GET_(self%id_VARNAME, VARIABLE)` for variables in the pelagic domain, such as temperature, salinity, and light intensity. 
+  * `_GET_HORIZONTAL_(self%id_VARNAME, VARIABLE)` for variables without vertical dimension, such as surface wind speed. 
+  * `_GET_GLOBAL_(self%id_VARNAME, VARIABLE)` for space-independent variables, such as the day of the year. 
 
 In all cases, `VARIABLE` is a local variable of type `real(rk)` that should receive the current value of the variable (local in time and space). Note that this access is read-only: it allows you to retrieve the variable value, but not to change it. 
 
@@ -445,7 +448,7 @@ While a model in FABM is in principle a stand-alone, isolated bit of code, it ca
 To specify a contribution to aggregate quantities, call `self%add_to_aggregate_variable` from the model's `initialize` subroutine, using the following syntax:
 
 ```FORTRAN
-call self%add_to_aggregate_variable(STANDARD_VARIABLE,self%id_VARNAME)
+call self%add_to_aggregate_variable(STANDARD_VARIABLE, self%id_VARNAME)
 ```
 
 This routine takes two required arguments:
@@ -456,20 +459,20 @@ This routine takes two required arguments:
 The subroutine additionally takes an optional `scale_factor` argument, which specifies the value that the contributing variable must be multiplied with to arrive at the units of the aggregate quantity. For instance, if model variable with identifier `self%id_c` describes biomass carbon in mmol m<sup>-3</sup>, while the biomass also has a fixed molar nitrogen to carbon ratio of 0.15, you would use the following:
 
 ```FORTRAN
-call self%add_to_aggregate_variable(standard_variables%total_carbon,self%id_c)
-call self%add_to_aggregate_variable(standard_variables%total_nitrogen,self%id_c,scale_factor=0.15_rk)
+call self%add_to_aggregate_variable(standard_variables%total_carbon, self%id_c)
+call self%add_to_aggregate_variable(standard_variables%total_nitrogen, self%id_c, scale_factor=0.15_rk)
 ```
 
 Similarly, if model variable with identifier `self%id_c` has units mg carbon m<sup>-3</sup>, you could contribute to total carbon in mmol m<sup>-3</sup> with the following
 
 ```FORTRAN
-call self%add_to_aggregate_variable(standard_variables%total_carbon,self%id_c,scale_factor=1._rk/12._rk)
+call self%add_to_aggregate_variable(standard_variables%total_carbon, self%id_c,scale_factor=1._rk/12._rk)
 ```
 
 If you would like a state variable or diagnostic variable with identifier `self%id_c` to contribute to light attenuation using a specific attenuation of 0.001 (m<sup>-1</sup> per variable units), you could use the following
 
 ```FORTRAN
-call self%add_to_aggregate_variable(standard_variables%attenuation_coefficient_of_photosynthetic_radiative_flux,self%id_c,scale_factor=0.001)
+call self%add_to_aggregate_variable(standard_variables%attenuation_coefficient_of_photosynthetic_radiative_flux, self%id_c, scale_factor=0.001)
 ```
 
 ## Adding parameters
@@ -501,7 +504,7 @@ subroutine initialize(self,configunit)
 
    ...
 
-   call self%get_parameter(self%NAME,'NAME','UNITS','LONG_NAME',DEFAULT_VALUE)
+   call self%get_parameter(self%NAME, 'NAME', 'UNITS', 'LONG_NAME', DEFAULT_VALUE)
 
 end subroutine initialize
 ```
@@ -526,8 +529,8 @@ Although arguments `units` and `long_name` are optional, it is _strongly_ recomm
 A model that features pelagic state variables must specify their rate of change in a subroutine with the name `do`. This is also the place to calculate the value of any diagnostic variables that apply to the pelagic. The `do` subroutine is implemented by adding the following template to the module body, after the `initialize` subroutine: 
 
 ```FORTRAN
-subroutine do(self,_ARGUMENTS_DO_)
-   class (type_INSTITUTE_MODELNAME),intent(in) :: self
+subroutine do(self, _ARGUMENTS_DO_)
+   class (type_INSTITUTE_MODELNAME), intent(in) :: self
    _DECLARE_ARGUMENTS_DO_
 
    _LOOP_BEGIN_
@@ -555,21 +558,21 @@ end type
 
 To make the `do` subroutine actually _do_ something, such as compute rates of change, logic must be added between `_LOOP_BEGIN_` and `_LOOP_END_`. Typically, this section contains the following: 
 
-  1. `_GET_` statements that retrieve the current value of the model's variables. The full syntax for variable value retrieval is `_GET_(VARIABLEID,TARGETVARIABLE)`. Here, `VARIABLEID` is an identifier, either of type [`type_state_variable_id`](#state-variables) or [`type_dependency_id`](#external-dependencies). `TARGETVARIABLE` is the name of the local variable of type `real(rk)` that should receive the value. It is also possible to retrieve the value of horizontal variables, e.g., relating to geographic location, the water surface or the bottom. The syntax for this is `_GET_HORIZONTAL_(VARIABLEID,TARGETVARIABLE)`. In this case, `VARIABLEID` must be an identifier of type [`type_surface_state_variable_id`](#state-variables), [`type_bottom_state_variable_id`](#state-variables), or [`type_horizontal_dependency_id`](#external-dependencies).
+  1. `_GET_` statements that retrieve the current value of the model's variables. The full syntax for variable value retrieval is `_GET_(VARIABLEID, TARGETVARIABLE)`. Here, `VARIABLEID` is an identifier, either of type [`type_state_variable_id`](#state-variables) or [`type_dependency_id`](#external-dependencies). `TARGETVARIABLE` is the name of the local variable of type `real(rk)` that should receive the value. It is also possible to retrieve the value of horizontal variables, e.g., relating to geographic location, the water surface or the bottom. The syntax for this is `_GET_HORIZONTAL_(VARIABLEID, TARGETVARIABLE)`. In this case, `VARIABLEID` must be an identifier of type [`type_surface_state_variable_id`](#state-variables), [`type_bottom_state_variable_id`](#state-variables), or [`type_horizontal_dependency_id`](#external-dependencies).
   2. Expressions that calculate the rate of change of state variables and the value of diagnostic variables. Model parameters can be accessed as `self%PARAMETERNAME`. 
-  3. For each pelagic state variable, a `_SET_ODE_(VARIABLEID,RATE)` statement that transfers the calculated rate of change to FABM. Here, `VARIABLEID` is an identifier of type [`type_state_variable_id`](#state-variables). `RATE` is the rate of change in state variable units **per second**. 
-  4. For each diagnostic variable, a `_SET_DIAGNOSTIC_(VARIABLEID,VALUE)` statement that transfers the calculated diagnostic value to FABM. Here, `VARIABLEID` is an identifier of type [`type_diagnostic_variable_id`](#diagnostic-variables). `VALUE` is the value that you want the diagnostic to take; it must be of type `real(rk)`.
+  3. For each pelagic state variable, a `_ADD_SOURCE_(VARIABLEID, RATE)` statement that transfers the calculated rate of change to FABM. Here, `VARIABLEID` is an identifier of type [`type_state_variable_id`](#state-variables). `RATE` is the rate of change in state variable units **per second**. 
+  4. For each diagnostic variable, a `_SET_DIAGNOSTIC_(VARIABLEID, VALUE)` statement that transfers the calculated diagnostic value to FABM. Here, `VARIABLEID` is an identifier of type [`type_diagnostic_variable_id`](#diagnostic-variables). `VALUE` is the value that you want the diagnostic to take; it must be of type `real(rk)`.
 
 This section generally uses local variables to hold values retrieved with `_GET_` and the intermediate result of computations. These variables must be declared between `_DECLARE_ARGUMENTS_DO_` and `_LOOP_BEGIN_`, by adding statements such as `real(rk) :: VARIABLE`. 
 
 For a simplistic nutrient-phytoplankton model, the `do` subroutine could look like this: 
 
 ```FORTRAN
-subroutine do(self,_ARGUMENTS_DO_)
-   class (type_examples_np),intent(in) :: self
+subroutine do(self, _ARGUMENTS_DO_)
+   class (type_examples_np), intent(in) :: self
    _DECLARE_ARGUMENTS_DO_
 
-   real(rk) :: n,p
+   real(rk) :: n, p
    real(rk) :: mu
 
    _LOOP_BEGIN_
@@ -582,8 +585,8 @@ subroutine do(self,_ARGUMENTS_DO_)
    mu = self%mu_max*p*n/(n+self%K)
 
    ! Send rates of change to FABM.
-   _SET_ODE_(self%id_n,-mu)
-   _SET_ODE_(self%id_p,mu)
+   _ADD_SOURCE_(self%id_n,-mu)
+   _ADD_SOURCE_(self%id_p,mu)
 
    ! Send the value of diagnostic variables to FABM.
    _SET_DIAGNOSTIC_(self%id_mu,mu)
@@ -599,12 +602,12 @@ Note that state variable identifiers `id_n` and `id_p`, diagnostic variable iden
 If a model features surface-attached state variables (e.g., sea ice algae, surface microlayer constituents), or pelagic variables that are exchanged across the water surface (e.g., dissolved gases such as O<sub>2</sub> and CO<sub>2</sub>), it must provide their rate of change and their rate of surface exchange, respectively, in a subroutine with the name `do_surface`. This is also the place to calculate the value of any diagnostic variables that apply to the water surface. The `do_surface` subroutine can be implemented by adding the following template to the module body: 
 
 ```FORTRAN
-subroutine do_surface(self,_ARGUMENTS_DO_SURFACE_)
-   class (type_INSTITUTE_MODELNAME),intent(in) :: self
+subroutine do_surface(self, _ARGUMENTS_DO_SURFACE_)
+   class (type_INSTITUTE_MODELNAME), intent(in) :: self
    _DECLARE_ARGUMENTS_DO_SURFACE_
 
-   _HORIZONTAL_LOOP_BEGIN_
-   _HORIZONTAL_LOOP_END_
+   _SURFACE_LOOP_BEGIN_
+   _SURFACE_LOOP_END_
 end subroutine do_surface
 ```
 
@@ -624,27 +627,27 @@ contains
 end type
 ```
 
-To make the `do_surface` subroutine actually _do_ something, such as compute exchange across the water surface, logic must be added between `_HORIZONTAL_LOOP_BEGIN_` and `_HORIZONTAL_LOOP_END_`. Typically, this section contains the following: 
+To make the `do_surface` subroutine actually _do_ something, such as compute exchange across the water surface, logic must be added between `_SURFACE_LOOP_BEGIN_` and `_SURFACE_LOOP_END_`. Typically, this section contains the following: 
 
   1. Statements that retrieve the current value of the model's variables. For pelagic variables (e.g., temperature, salinity, and the model's own pelagic state variables), the near-surface value is obtained with `_GET_(VARIABLEID,TARGETVARIABLE)`. Here, `VARIABLEID` is an identifier of type [`type_state_variable_id`](#state-variables) or [`type_dependency_id`](#external-dependencies). `TARGETVARIABLE` is the name of a local variable with data type `real(rk)` that should receive the value. For the model own surface-attached state variables and surface-related dependencies (e.g., wind speed, air temperature, air pressure), the value is obtained with `_GET_HORIZONTAL_(VARIABLEID,TARGETVARIABLE)`. In this case, `VARIABLEID` must be an identifier of type [`type_surface_state_variable_id`](#state-variables) or [`type_horizontal_dependency_id`](#external-dependencies).
   2. Expressions that calculate the rate of change of surface-attached state variables, the rate of surface exchange of pelagic state variables, and the value of surface-related diagnostic variables (if any). Model parameters can be accessed as `self%PARAMETERNAME`. 
-  3. For each surface-attached state variable, a `_SET_SURFACE_ODE_(VARIABLEID,RATE)` statement that sends its rate of change to FABM. Here, `VARIABLEID` is the identifier of type [`type_surface_state_variable_id`](#state-variables). `RATE` is the rate of exchange in state variable units **per second**. 
-  4. For each pelagic state variable that is subject to surface exchange (which includes uptake or release by surface-attached state variables!), a `_SET_SURFACE_EXCHANGE_(VARIABLEID,RATE)` statement that sends the rate of exchange to FABM. Here, `VARIABLEID` is an identifier of type [`type_state_variable_id`](#state-variables). `RATE` is the flux across the water surface in state variable units **times meter, per second** (e.g., for O<sub>2</sub> in mmol m<sup>-3</sup>, the rate of exchange should be given in in mmol m<sup>-2</sup> s<sup>-1</sup>). A positive exchange rate increases the near-surface value of the state variable; a negative exchange rate decreases it. 
-  5. For each surface-related diagnostic variable, a `_SET_HORIZONTAL_DIAGNOSTIC_(VARIABLEID,VALUE)` statement that transfers the calculated diagnostic value to FABM. Here, `VARIABLEID` is an identifier of type [`type_horizontal_diagnostic_variable`](#diagnostic-variables). `VALUE` is the floating point value that the diagnostic variable should take, of type `real(rk)`. 
+  3. For each surface-attached state variable, a `_ADD_SURFACE_SOURCE_(VARIABLEID, RATE)` statement that sends its rate of change to FABM. Here, `VARIABLEID` is the identifier of type [`type_surface_state_variable_id`](#state-variables). `RATE` is the rate of exchange in state variable units **per second**. 
+  4. For each pelagic state variable that is subject to surface exchange (which includes uptake or release by surface-attached state variables!), a `_ADD_SURFACE_FLUX_(VARIABLEID, RATE)` statement that sends the rate of exchange to FABM. Here, `VARIABLEID` is an identifier of type [`type_state_variable_id`](#state-variables). `RATE` is the flux across the water surface in state variable units **times meter, per second** (e.g., for O<sub>2</sub> in mmol m<sup>-3</sup>, the rate of exchange should be given in in mmol m<sup>-2</sup> s<sup>-1</sup>). A positive exchange rate increases the near-surface value of the state variable; a negative exchange rate decreases it. 
+  5. For each surface-related diagnostic variable, a `_SET_SURFACE_DIAGNOSTIC_(VARIABLEID, VALUE)` statement that transfers the calculated diagnostic value to FABM. Here, `VARIABLEID` is an identifier of type [`type_surface_diagnostic_variable`](#diagnostic-variables). `VALUE` is the floating point value that the diagnostic variable should take, of type `real(rk)`. 
 
-This section generally uses local variables to hold values retrieved with `_GET_`/`_GET_HORIZONTAL_` and the intermediate result of computations. These variables must be declared between `_DECLARE_ARGUMENTS_DO_SURFACE_` and `_HORIZONTAL_LOOP_BEGIN_`, by adding statements such as `real(rk) :: VARIABLE`. 
+This section generally uses local variables to hold values retrieved with `_GET_`/`_GET_HORIZONTAL_` and the intermediate result of computations. These variables must be declared between `_DECLARE_ARGUMENTS_DO_SURFACE_` and `_SURFACE_LOOP_BEGIN_`, by adding statements such as `real(rk) :: VARIABLE`. 
 
 ### At the bottom
 
 If a model features bottom-bound (benthic) state variables, or pelagic variables that are exchanged across the bottom interface, it must provide their rate of change and their rate of bottom exchange, respectively, in a subroutine with the name `do_bottom`. This is also the place to calculate the value of any diagnostic variables that apply to the bottom. The `do_bottom` subroutine is implemented by adding the following template to the module body: 
 
 ```FORTRAN
-subroutine do_bottom(self,_ARGUMENTS_DO_BOTTOM_)
+subroutine do_bottom(self, _ARGUMENTS_DO_BOTTOM_)
    class (type_INSTITUTE_MODELNAME),intent(in) :: self
    _DECLARE_ARGUMENTS_DO_BOTTOM_
 
-   _HORIZONTAL_LOOP_BEGIN_
-   _HORIZONTAL_LOOP_END_
+   _BOTTOM_LOOP_BEGIN_
+   _BOTTOM_LOOP_END_
 end subroutine do_bottom
 ```
 
@@ -664,15 +667,15 @@ contains
 end type
 ```
 
-To make the `do_bottom` subroutine actually _do_ something, such as compute the change in benthic variables, logic must be added between `_HORIZONTAL_LOOP_BEGIN_` and `_HORIZONTAL_LOOP_END_`. Typically, this section contains the following: 
+To make the `do_bottom` subroutine actually _do_ something, such as compute the change in benthic variables, logic must be added between `_BOTTOM_LOOP_BEGIN_` and `_BOTTOM_LOOP_END_`. Typically, this section contains the following: 
 
-  1. Statements that retrieve the current value of the model's variables. For pelagic variables (e.g., temperature, salinity, and the model's own pelagic state variables), the near-bottom value is obtained with `_GET_(VARIABLEID,TARGETVARIABLE)`. Here, `VARIABLEID` is the identifier of type [`type_state_variable_id`](#state-variables) or [`type_dependency_id`](#external-dependencies). `TARGETVARIABLE` is the name of a local variable with data type `real(rk)` that should receive the value. For the model own benthic state variables and bottom-related dependencies (e.g., bottom stress), the value is obtained with `_GET_HORIZONTAL_(VARIABLEID,TARGETVARIABLE)` . In this case, `VARIABLEID` must be of type [`type_bottom_state_variable_id`](#state-variables) or [`type_horizontal_dependency_id`](#external-dependencies). 
+  1. Statements that retrieve the current value of the model's variables. For pelagic variables (e.g., temperature, salinity, and the model's own pelagic state variables), the near-bottom value is obtained with `_GET_(VARIABLEID, TARGETVARIABLE)`. Here, `VARIABLEID` is the identifier of type [`type_state_variable_id`](#state-variables) or [`type_dependency_id`](#external-dependencies). `TARGETVARIABLE` is the name of a local variable with data type `real(rk)` that should receive the value. For the model own benthic state variables and bottom-related dependencies (e.g., bottom stress), the value is obtained with `_GET_HORIZONTAL_(VARIABLEID,TARGETVARIABLE)` . In this case, `VARIABLEID` must be of type [`type_bottom_state_variable_id`](#state-variables) or [`type_horizontal_dependency_id`](#external-dependencies). 
   2. Expressions that calculate the rate of change of benthic state variables, the rate of bottom exchange of pelagic state variables, and the value of bottom-bound diagnostic variables (if any). Model parameters can be accessed as `self%PARAMETERNAME`. 
-  3. For each benthic state variable, a `_SET_BOTTOM_ODE_(VARIABLEID,RATE)` statement that sends its rate of change to FABM. Here, `VARIABLEID` is the identifier of type [`type_bottom_state_variable_id`](#state-variables). `RATE` is the rate of exchange in state variable units **per second**. 
-  4. For each pelagic state variable that is subject to bottom exchange (which includes uptake or release by benthic state variables!), a `_SET_BOTTOM_EXCHANGE_(VARIABLEID,RATE)` statement that sends the rate of exchange to FABM. Here, `VARIABLEID` is an identifier of type [`type_state_variable_id`](#state-variables). `RATE` is the flux across the bottom interface in state variable units **times meter, per second** (e.g., for nitrate in mmol m<sup>-3</sup>, the rate of exchange should be given in in mmol m<sup>-2</sup> s<sup>-1</sup>). A positive exchange rate increases the near-bottom value of the state variable; a negative exchange rate decreases it. 
-  5. For each bottom-related diagnostic variable, a `_SET_HORIZONTAL_DIAGNOSTIC_(VARIABLEID,VALUE)` statement that transfers the calculated diagnostic value to FABM. Here, `VARIABLEID` is an identifier of type [`type_horizontal_diagnostic_variable`](#diagnostic-variables). `VALUE` is the floating point value that the diagnostic variable should take, of type `real(rk)`. 
+  3. For each benthic state variable, a `_ADD_BOTTOM_SOURCE_(VARIABLEID, RATE)` statement that sends its rate of change to FABM. Here, `VARIABLEID` is the identifier of type [`type_bottom_state_variable_id`](#state-variables). `RATE` is the rate of exchange in state variable units **per second**. 
+  4. For each pelagic state variable that is subject to bottom exchange (which includes uptake or release by benthic state variables!), a `_ADD_BOTTOM_FLUX_(VARIABLEID, RATE)` statement that sends the rate of exchange to FABM. Here, `VARIABLEID` is an identifier of type [`type_state_variable_id`](#state-variables). `RATE` is the flux across the bottom interface in state variable units **times meter, per second** (e.g., for nitrate in mmol m<sup>-3</sup>, the rate of exchange should be given in in mmol m<sup>-2</sup> s<sup>-1</sup>). A positive exchange rate increases the near-bottom value of the state variable; a negative exchange rate decreases it. 
+  5. For each bottom-related diagnostic variable, a `_SET_BOTTOM_DIAGNOSTIC_(VARIABLEID, VALUE)` statement that transfers the calculated diagnostic value to FABM. Here, `VARIABLEID` is an identifier of type [`type_bottom_diagnostic_variable`](#diagnostic-variables). `VALUE` is the floating point value that the diagnostic variable should take, of type `real(rk)`. 
 
-This section generally uses local variables to hold values retrieved with `_GET_`/`_GET_HORIZONTAL_` and the intermediate result of computations. These variables must be declared between `_DECLARE_ARGUMENTS_DO_BOTTOM_` and `_HORIZONTAL_LOOP_BEGIN_`, by adding statements such as `real(rk) :: VARIABLE`. 
+This section generally uses local variables to hold values retrieved with `_GET_`/`_GET_HORIZONTAL_` and the intermediate result of computations. These variables must be declared between `_DECLARE_ARGUMENTS_DO_BOTTOM_` and `_BOTTOM_LOOP_BEGIN_`, by adding statements such as `real(rk) :: VARIABLE`. 
 
 ## Advanced features
 
@@ -710,7 +713,7 @@ As in the `do` subroutine, all logic that calculates and sets the rate of moveme
 
   1. `_GET_` statements that retrieve the value of state variables and/or environmental dependencies 
   2. Expressions that calculate the rate of movement 
-  3. For each pelagic state variable that has a time- and/or space varying rate of vertical movement, a `_SET_VERTICAL_MOVEMENT_(VARIABLEID,VELOCITY)` statement that provides the rate of movement. The target state variable is identified by its identifier `VARIABLEID`, which must be of type [`type_state_variable_id`](#state-variables). The rate of movement, `VELOCITY`, must be given in m s<sup>-1</sup>, with negative values indicating movement towards the bottom (e.g., sinking), and positive values indicating movement towards the surface (e.g., floating). 
+  3. For each pelagic state variable that has a time- and/or space varying rate of vertical movement, a `_ADD_VERTICAL_VELOCITY_(VARIABLEID, VELOCITY)` statement that provides the rate of movement. The target state variable is identified by its identifier `VARIABLEID`, which must be of type [`type_state_variable_id`](#state-variables). The rate of movement, `VELOCITY`, must be given in m s<sup>-1</sup>, with negative values indicating movement towards the bottom (e.g., sinking), and positive values indicating movement towards the surface (e.g., floating). 
 
 Any local variables that are used need to be declared between `_DECLARE_ARGUMENTS_GET_VERTICAL_MOVEMENT_` and `_LOOP_BEGIN_`. 
 
