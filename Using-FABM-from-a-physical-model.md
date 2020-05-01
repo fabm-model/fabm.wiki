@@ -334,7 +334,7 @@ end type
 Subsequently, add subroutine `<HOSTNAME>_driver_fatal_error` and `<HOSTNAME>_driver_log_message` to the same source file. These subroutines should match the following template: 
 
 ```fortran
-subroutine <HOSTNAME>_driver_fatal_error(self,location,message)
+subroutine <HOSTNAME>_driver_fatal_error(self, location, message)
    class (type_<HOSTNAME>_driver), intent(inout) :: self
    character(len=*),               intent(in)    :: location,message
 
@@ -342,7 +342,7 @@ subroutine <HOSTNAME>_driver_fatal_error(self,location,message)
    stop 1
 end subroutine
 
-subroutine <HOSTNAME>_driver_log_message(self,message)
+subroutine <HOSTNAME>_driver_log_message(self, message)
    class (type_<HOSTNAME>_driver), intent(inout) :: self
    character(len=*),               intent(in)    :: message
 
