@@ -577,19 +577,19 @@ subroutine do(self, _ARGUMENTS_DO_)
 
    _LOOP_BEGIN_
 
-   ! Obtain concentration of nutrient and phytoplankton.
-   _GET_(self%id_n,n)
-   _GET_(self%id_n,p)
+      ! Obtain concentration of nutrient and phytoplankton.
+      _GET_(self%id_n,n)
+      _GET_(self%id_n,p)
 
-   ! Compute phytoplankton growth.
-   mu = self%mu_max*p*n/(n+self%K)
+      ! Compute phytoplankton growth.
+      mu = self%mu_max*p*n/(n+self%K)
 
-   ! Send rates of change to FABM.
-   _ADD_SOURCE_(self%id_n,-mu)
-   _ADD_SOURCE_(self%id_p,mu)
+      ! Send rates of change to FABM.
+      _ADD_SOURCE_(self%id_n,-mu)
+      _ADD_SOURCE_(self%id_p,mu)
 
-   ! Send the value of diagnostic variables to FABM.
-   _SET_DIAGNOSTIC_(self%id_mu,mu)
+      ! Send the value of diagnostic variables to FABM.
+      _SET_DIAGNOSTIC_(self%id_mu,mu)
 
    _LOOP_END_
 end subroutine do
