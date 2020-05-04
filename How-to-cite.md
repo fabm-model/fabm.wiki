@@ -6,7 +6,7 @@ If you would like to refer to a specific code version, you can do so by its Zeno
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.3774497.svg)](https://doi.org/10.5281/zenodo.3774497)
 
-If you use any of the third party biogeochemical models included with FABM in the [`src/models`](../blob/src/models) directory, please also cite the papers relevant to those.
+If you use any of the third party biogeochemical models included with FABM in the [`src/models`](../tree/master/src/models) directory, please also cite the papers relevant to those.
 
 If you would like to refer to the FABM website, please use:
 * [http://fabm.net](http://fabm.net) for the main web page
