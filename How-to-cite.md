@@ -2,9 +2,11 @@ If you would like to refer to FABM in publications, please cite:
 
 Bruggeman, J., Bolding, K., 2014. A general framework for aquatic biogeochemical models. Environmental Modelling &amp; Software 61: 249–265. DOI: [10.1016/j.envsoft.2014.04.002](http://dx.doi.org/10.1016/j.envsoft.2014.04.002)
 
-If you would like to refer to a specific code version, you can do so by its Zenodo DOI, which you can look up here:
+If you would like to refer to a specific code version, you can do so by its Zenodo DOI:
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.3774497.svg)](https://doi.org/10.5281/zenodo.3774497)
+
+The above DOI will always point to the latest version. Specific versions have [their own individual DOIs](https://doi.org/10.5281/zenodo.3774497).
 
 If you use any of the third party biogeochemical models included with FABM in the [`src/models`](../tree/master/src/models) directory, please also cite the papers relevant to those.
 
