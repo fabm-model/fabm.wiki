@@ -971,6 +971,13 @@ Some common cases:
 
 Additional information on the model (e.g. long names, units for its variables) is present in members of the model object, [after the model has been initialized](#initialize-the-model). This information is located in arrays describing variables per category, e.g., `interior_state_variables`, `bottom_state_variables`, `surface_state_variables`, `interior_diagnostic_variables`, `horizontal_diagnostic_variables`, `conserved_quantities`. Each member of these arrays is a derived type with at minimum the members `name`, `units`, `long_name`, `minimum`, `maximum`, `missing_value`. The host can include this information as metadata in the model output. Further information can be obtained by looking through [`src/fabm.F90`](../blob/master/src/fabm.F90), which defines the derived types (e.g., `type_fabm_variable`) that hold variable metadata. 
 
+```fortran
+integer :: i
+do i = 1, size(model%interior_state_variables)
+   write (*,*) model%interior_state_variables(i)%name, model%interior_state_variables(i)%long_name, model%interior_state_variables(i)%units
+end do
+```
+
 ### Accessing parameters of the biogeochemical model
 
 While the host model should not need the parameters of biogeochemical models for any of its computations, it might want to enumerate the parameters to communicate them to the user. For instance, you might want the write the value of the biogeochemical parameters to screen, or save them as part of the model results. This is possible in FABM - you can enumerate all biogeochemical parameters along with their metadata (descriptive name, units):
@@ -991,13 +998,13 @@ do while (associated(property))
    ! - has_default: whether a default value has been provided during registration [logical]
    select type (property)
    class is (type_real_property)
-      write (*,*) property%name,property%long_name,property%value,property%units
+      write (*,*) property%name, property%long_name, property%value, property%units
    class is (type_integer_property)
-      write (*,*) property%name,property%long_name,property%value
+      write (*,*) property%name, property%long_name, property%value
    class is (type_logical_property)
-      write (*,*) property%name,property%long_name,property%value
+      write (*,*) property%name, property%long_name, property%value
    class is (type_string_property)
-      write (*,*) property%name,property%long_name,property%value
+      write (*,*) property%name, property%long_name, property%value
    end select
    property => property%next
 end do
