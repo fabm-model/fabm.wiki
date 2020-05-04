@@ -523,7 +523,7 @@ Initialize the model by calling `fabm_create_model`:
 model => fabm_create_model()
 ```
 
-This routine reads FABM's run-time configuration and stores it in the `model` object. After this call, the model structure is frozen, which means you can enumerate all model variables and parameters. You can still change the selection of diagnostics that FABM will compute and store, by modifying the attribute `save` (logical) of elements of `model%interior_diagnostic_variables` and `model%horizontal_diagnostic_variables`.
+This routine reads FABM's run-time configuration and stores it in the `model` object. After this call, the model structure is frozen, which means you can enumerate all model [variables](#variable-metadata) and [parameters](#Accessing_parameters_of_the_biogeochemical_model). You can still change the selection of diagnostics that FABM will compute and store, by modifying the attribute `save` (logical) of elements of `model%interior_diagnostic_variables` and `model%horizontal_diagnostic_variables`.
 
 `fabm_create_model` takes two optional arguments:
 
