@@ -6,6 +6,8 @@ Bruggeman, J., Bolding, K., 2014. A general framework for aquatic biogeochemical
 
 ![FABM citation count](https://api.elsevier.com/content/abstract/citation-count?doi=10.1016/j.envsoft.2014.04.002&apiKey=5a56364528dbc3c4beaf4c589fa22af0&httpAccept=image/jpeg)
 
+If you use any of the third party biogeochemical models included with FABM in the [`src/models`](../tree/master/src/models) directory, please also cite the papers relevant to those.
+
 ### Source code
 
 If you would like to refer to the FABM source code, you can do so by its Zenodo DOI:
@@ -13,8 +15,6 @@ If you would like to refer to the FABM source code, you can do so by its Zenodo 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.3774497.svg)](https://doi.org/10.5281/zenodo.3774497)
 
 The above DOI will always point to the latest version. Specific FABM versions have [their own individual DOIs](https://doi.org/10.5281/zenodo.3774497).
-
-If you use any of the third party biogeochemical models included with FABM in the [`src/models`](../tree/master/src/models) directory, please also cite the papers relevant to those.
 
 ### Website
 
