@@ -66,7 +66,7 @@ A step by step procedure for downloading, installing and configuring MinGW-w64 t
     * Note: in some cases, you may already have [MinGW](http://www.mingw.org) or [MinGW-w64](http://mingw-w64.sourceforge.net) on your system. For instance, the Enthought Python Distribution and Enthought Canopy already come with MinGW (in their "Scripts" directory). These can be used as is. They may also be in your path (test by executing "mingw32-make"). If so, the next step may be skipped.
 2. Add the MinGW install directory to the PATH.
     * To do so on Windows Vista/7: click Start, left-click your user picture in the top right-hand corner of the start menu, click "Change my environment variables". Then, if PATH is not listed among user variables, click the "New..." button, enter "PATH" for "Variable name", and "%PATH%;&lt;mingw_install_dir&gt;\bin" for the variable value. If the PATH variable exists already, select it, click the "Edit..." button, and add ";&lt;mingw_install_dir&gt;\bin" to the end of the variable value. Replace &lt;mingw_install_dir&gt; with the directory where you installed MinGW-w64.
-3. Start "CMake (cmake-gui)" (make sure you have [CMake](http://www.cmake.org) 2.8.8 or later installed first).
+3. Start "CMake (cmake-gui)" (make sure you have [CMake](http://www.cmake.org) 3.0 or later installed first).
 4. Browse the 'Where is the source code' to the desired source directory (see e.g. the above quick start instructions)
 5. Browse the 'Where to build the binaries' - e.g. C:\Users\<user name>\build\fabm-0d (replace "fabm-0d" with a name that is appropriate for the driver you want to build FABM for). WARNING: some versions of CMake (e.g., 3.0.2) generate invalid makefiles for MinGW if the build directory is on a remote server (i.e., a path starting with \\\\); to avoid problems, place it on a local or mounted network drive instead.
 6. Click the "Configure" button. This first time you do this, CMake asks you to select a build system generator; choose "MinGW Makefiles" and press the "Finish" button.
@@ -84,7 +84,7 @@ Whenever you update the FABM source code by pulling in the latest version from t
 
 If you have [Intel Visual Fortran](https://software.intel.com/en-us/fortran-compilers) with Visual Studio integration, you can use this to build FABM. Step by step:
 
-1. Start "CMake (cmake-gui)" (make sure you have [CMake](http://www.cmake.org) 2.8.8 or later installed first).
+1. Start "CMake (cmake-gui)" (make sure you have [CMake](http://www.cmake.org) 3.0 or later installed first).
 2. Browse the 'Where is the source code' to the desired source directory (see e.g. the above quick start instructions)
 3. Browse the 'Where to build the binaries' - e.g. C:\Users\<user name>\build\fabm-0d (replace "fabm-0d" with a name that is appropriate for the driver you want to build FABM for).
 4. Click the "Configure" button. This first time you do this, CMake asks you to select a build system generator; select your version of Visual Studio and press OK. Note that Visual Studio build system are generated either for 32-bit builds or for 64-bit architectures (the latter have Win64 appended to the generator name). You can choose either, with the following constraints:
@@ -99,7 +99,7 @@ Whenever you update the FABM source code by pulling in the latest version from t
 
 # Step by step: Linux and Mac OS
 
-To check whether you have [CMake](http://www.cmake.org) installed, try executing `cmake --version`. If cmake is available, this command will also show its version number. Check this; you need 2.8.8 or higher. If `cmake` returns "command not found", cmake will need to be [installed first](https://cmake.org/install/) - this is generally easy, as CMake has no external dependencies.
+To check whether you have [CMake](http://www.cmake.org) installed, try executing `cmake --version`. If cmake is available, this command will also show its version number. Check this; you need 3.0 or higher. If `cmake` returns "command not found", cmake will need to be [installed first](https://cmake.org/install/) - this is generally easy, as CMake has no external dependencies.
 
 When using cmake, building happens in three phases: First you create a build configuration, then you build the source code, and finally you install it.
 
