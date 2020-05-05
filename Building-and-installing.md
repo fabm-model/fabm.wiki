@@ -85,7 +85,7 @@ Whenever you update the FABM source code by pulling in the latest version from t
 If you have [Intel Visual Fortran](https://software.intel.com/en-us/fortran-compilers) with Visual Studio integration, you can use this to build FABM. Step by step:
 
 1. Start "CMake (cmake-gui)" (make sure you have [CMake](http://www.cmake.org) 3.0 or later installed first).
-2. Browse the 'Where is the source code' to the desired source directory (see e.g. the above quick start instructions)
+2. Browse the 'Where is the source code' to the desired source directory. This is the root of the FABM repository when building FABM as library.
 3. Browse the 'Where to build the binaries' - e.g. C:\Users\<user name>\build\fabm-0d (replace "fabm-0d" with a name that is appropriate for the driver you want to build FABM for).
 4. Click the "Configure" button. This first time you do this, CMake asks you to select a build system generator; select your version of Visual Studio and press OK. Note that Visual Studio build system are generated either for 32-bit builds or for 64-bit architectures (the latter have Win64 appended to the generator name). You can choose either, with the following constraints:
     * If you want to build FABM's python driver, it must be built for the same architecture used by your Python installation. If your python is 32-bit, select generator "Visual Studio &lt;some number and year&gt;". If your python is 64-bit, select "Visual Studio &lt;some number and year&gt; Win64". 
@@ -105,7 +105,7 @@ When using cmake, building happens in three phases: First you create a build con
 
 ## Creating a build configuration
 
-A build configuration is placed in a separate directory. The location of this directory is not relevant to either FABM or any host models that depend on FABM - it is your choice only. Whatever you choose, make sure that you create this configuration in a new, empty directory!
+A build configuration is placed in a separate directory. The location of this directory is not relevant to either FABM or any host models that depend on FABM - it is your choice only. Whatever directory you choose, make sure that it is empty!
 
 CMake advocates for 'out of source' builds. Here we create a FABM specific build directory in $HOME:
 
@@ -117,14 +117,14 @@ cd build/fabm
  
 When you are in the directory where you want FABM to build, you run `cmake` with two arguments:
 
-* The path to the FABM source code. This is the "src" directory in the root of the FABM repository.
+* The path to the FABM source code. This is the root of the FABM repository.
 * The host to compile FABM for. This is specified by adding argument `-DFABM_HOST=<HOSTNAME>`, where `<HOSTNAME>` must match the name of one of the directories in src/drivers, e.g., mom5, fvcom, roms.
 
 Thus, if you have created the build directory as above, you can do:
 
 ```bash
 # In the build directory:
-cmake $FAMBDIR/src -DFABM_HOST=mom5
+cmake <FABMDIR> -DFABM_HOST=mom5
 ```
 
 This creates a set of make files that can be used to build FABM. 
