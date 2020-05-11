@@ -1,5 +1,3 @@
-**This page is currently being updated for the FABM 1.0 release**
-
 ## A few words in advance
 
 ### The spatial domain
