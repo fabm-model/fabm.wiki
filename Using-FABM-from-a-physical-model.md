@@ -1,5 +1,3 @@
-**This page is currently being updated for the FABM 1.0 release**
-
 ## Getting started quickly
 
 ### 1D example
