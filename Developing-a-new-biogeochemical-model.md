@@ -5,9 +5,9 @@
 * air-sea exchange (of oxygen): [`src/models/gotm/ergom.F90`](../blob/master/src/models/gotm/ergom.F90) (`do_surface` routine)
 * benthic variables, sedimentation, resuspension: [`src/models/gotm/ergom.F90`](../blob/master/src/models/gotm/ergom.F90) (`do_bottom` routine)
 * light, operating over a water column: [`src/models/gotm/light.F90`](../blob/master/src/models/gotm/light.F90)
-* pelagic variables not affected by water movement (e.g., mussel ropes): [`src/models/bb/filter_feeder/filter_feeder.F90`](../blob/master/src/models/bb/filter_feeder/filter_feeder.F90)
 * a modular NPZD model [`src/models/examples/npzd`](../tree/master/src/models/examples/npzd)
 * variable sinking rates: [`src/models/akvaplan/antiparasitic.F90`](../blob/master/src/models/akvaplan/antiparasitic.F90) (`get_vertical_movement` routine)
+* pelagic variables not affected by water movement (e.g., mussel ropes): [`src/models/bb/filter_feeder/filter_feeder.F90`](../blob/master/src/models/bb/filter_feeder/filter_feeder.F90) (note the `disable_transport` property)
 
 ## A few words in advance
 
