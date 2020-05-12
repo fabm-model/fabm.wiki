@@ -1,10 +1,12 @@
 ## Getting started quickly - examples
 
-* a passive tracer [`src/models/bb/passive/passive.F90`](../blob/master/src/models/bb/passive/passive.F90)
+* a passive tracer: [`src/models/bb/passive/passive.F90`](../blob/master/src/models/bb/passive/passive.F90)
 * a simple nutrient-phytoplankton-zooplankton-detritus (NPZD) ecosystem model: [`src/models/gotm/npzd.F90`](../blob/master/src/models/gotm/npzd.F90)
 * air-sea exchange (of oxygen): [`src/models/gotm/ergom.F90`](../blob/master/src/models/gotm/ergom.F90)
-* benthic variables, sedimentation, resuspension: [`src/models/gotm/ergom.F90`](../blob/master/src/models/gotm/ergom.F90)
-* light, operating over a water column: [`src/models/gotm/light.F90`](../blob/master/src/models/gotm/light.F90)
+* benthic variables, sedimentation, resuspension: [`src/models/gotm/ergom.F90`](../blob/master/src/models/gotm/ergom.F90) (`do_surface` routine)
+* light, operating over a water column: [`src/models/gotm/light.F90`](../blob/master/src/models/gotm/light.F90) (`do_bottom` routine)
+* pelagic variables not affected by water movement (e.g., mussel ropes): [`src/models/bb/filter_feeder/filter_feeder.F90`](../blob/master/src/models/bb/filter_feeder/filter_feeder.F90)
+* a modular NPZD model [`src/models/examples/npzd`](../tree/master/src/models/examples/npzd)
 
 ## A few words in advance
 
