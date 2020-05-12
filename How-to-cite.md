@@ -14,7 +14,7 @@ If you would like to refer to the FABM source code, you can do so by its Zenodo 
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.3774497.svg)](https://doi.org/10.5281/zenodo.3774497)
 
-The above DOI will always point to the latest version. Specific FABM versions have [their own individual DOIs](https://doi.org/10.5281/zenodo.3774497).
+The above DOI will always point to the latest version. Specific FABM versions have their own individual DOIs, as shown in the "Versions" box on the [Zenodo release page](https://doi.org/10.5281/zenodo.3774497).
 
 ### Website
 
