@@ -1,3 +1,7 @@
+## Getting started quickly - examples
+
+* a simple nutrient-phytoplankton-zooplankton-detritus (NPZD) ecosystem model: [`src/models/gotm/npzd.F90`](../blob/master/src/models/gotm/npzd.F90)
+
 ## A few words in advance
 
 ### The spatial domain
