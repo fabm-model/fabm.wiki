@@ -7,6 +7,7 @@
 * light, operating over a water column: [`src/models/gotm/light.F90`](../blob/master/src/models/gotm/light.F90)
 * pelagic variables not affected by water movement (e.g., mussel ropes): [`src/models/bb/filter_feeder/filter_feeder.F90`](../blob/master/src/models/bb/filter_feeder/filter_feeder.F90)
 * a modular NPZD model [`src/models/examples/npzd`](../tree/master/src/models/examples/npzd)
+* variable sinking rates: [`src/models/akvaplan/antiparasitic.F90`](../blob/master/src/models/akvaplan/antiparasitic.F90) (`get_vertical_movement` routine)
 
 ## A few words in advance
 
