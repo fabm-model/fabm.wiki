@@ -21,7 +21,7 @@ You can detect which FABM version is used at compile time: preprocessor symbol `
 #endif
 ```
 
-By placing that early in your source code, users with a pre-1.0 FABM version will be told about the need to upgrade to a new version, instead of getting a large number of errors about undefined symbols.
+By placing that early in your source code, users with a pre-1.0 FABM version will be told about the need to upgrade to a new version, instead of getting a large number of errors about undefined symbols. The above code segment depends on `fabm_version.h`, which has been provided with FABM since July 2019.
 
 ### Renamed public methods and types
 
