@@ -13,7 +13,7 @@ The Framework for Aquatic Biogeochemical Models (FABM): a Fortran 2003 programmi
 
 ![FABM](wiki/images/users.png)
 
- FABM is mature software that has been continuously developed since 2009. It uses modern software standards: it is coded in object-oriented Fortran 2003, has a build system based on [CMake](https://cmake.org), and uses [YAML](https://en.wikipedia.org/wiki/YAML) files for configuration.
+ FABM is mature software that has been continuously developed since 2009. It is based on modern standards: it is coded in object-oriented Fortran 2003, has a build system based on [CMake](https://cmake.org), and uses [YAML](https://en.wikipedia.org/wiki/YAML) files for configuration.
 
  The latest FABM code is available [on GitHub](http://fabm.net/code). Stable releases are published on Zenodo and have their own DOI:
 
