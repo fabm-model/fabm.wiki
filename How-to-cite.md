@@ -22,3 +22,5 @@ If you would like to refer to the FABM website, please use:
 * [http://fabm.net](http://fabm.net) for the main web page
 * [http://fabm.net/wiki](http://fabm.net/wiki) for the wiki
 * [http://fabm.net/code](http://fabm.net/code) for the source code
+
+These URLs will keep working even if FABM were ever to move away from GitHub.
