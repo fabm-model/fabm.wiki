@@ -30,14 +30,14 @@ To guarantee that `use fabm` does not import names that already exist in the hos
 | Old name                            | New name                            |
 | ----------------------------------- | ----------------------------------- |
 | type_model                          | type_fabm_model                     |
-| type_external_variable              | type_fabm_variable                  |
+| type_external_variable              | **type_fabm_variable**                  |
 | type_horizontal_state_variable_info | type_fabm_horizontal_state_variable |
-| type_bulk_variable_id               | type_fabm_interior_variable_id      |
+| type_bulk_variable_id               | **type_fabm_interior_variable_id**      |
 | type_horizontal_variable_id         | type_fabm_horizontal_variable_id    |
 | type_scalar_variable_id             | type_fabm_scalar_variable_id        |
 | standard_variables                  | fabm_standard_variables             |
 
-Note that `fabm_standard_variables` in the above is the object with all of FABM's predefined standard variables (e.g, `fabm_standard_variables%temperature`). `fabm_standard_variables` is _also_ the name of a module. However, all relevant variables in that module are exposed by the `fabm` and `fabm_types` modules, which means you should not need to `use fabm_standard_variables`. Thus there is no chance for name clashes.
+Note that `fabm_standard_variables` in the above is the object with all of FABM's predefined standard variables (e.g, `fabm_standard_variables%temperature`). `fabm_standard_variables` is _also_ the name of a module. However, all relevant variables in that module are exposed by the `fabm` and `fabm_types` modules, which means you should not need to `use fabm_standard_variables`. Thus there is no risk of name clashes.
 
 ### Model creation
 
