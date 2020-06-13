@@ -114,3 +114,5 @@ Calls to FABM within a single model time step must be encapsulated between a cal
 3. After you retrieve model source terms, you must call `model%finalize_outputs`. This ensures that diagnostics unrelated to source routines are computed.
 
 Both `model%prepare_inputs` and `model%finalize_outputs` operate on the entire active model domain. They therefore do not take spatial indices as argument.
+
+Before you can use any of these calls, you **must** call `model%start` (previously `fabm_check_ready`) at the start of the simulation. That was optional before, but now it is required.
