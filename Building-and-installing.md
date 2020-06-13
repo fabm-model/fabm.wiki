@@ -19,7 +19,7 @@ FABM uses a build system based on [CMake](http://www.cmake.org). CMake in turn g
 ### Linux
 
 ```bash
-mkdir ~/build/fabm
+mkdir -p ~/build/fabm
 cd ~/build/fabm
 cmake <FABMDIR> -DFABM_HOST=<HOSTNAME>
 make install
