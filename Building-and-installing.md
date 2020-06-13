@@ -172,6 +172,11 @@ configure_all
 ```bash
 #!/bin/sh
 
+# This script relies on environment variables:
+# * FABMDIR must be set to the path to the FABM source code
+# * GOTMDIR must be set to the path to the [GOTM](https://github.com/gotm-model/code) source code
+# Alternatively, you can set both these variables here.
+
 compilers="gfortran ifort"
 
 # 0d
@@ -179,7 +184,7 @@ host=0d
 cd $host
 for compiler in $compilers; do
    cd $compiler
-   cmake $FABMDIR/src -DCMAKE_Fortran_COMPILER=$compiler -DFABM_HOST=$host -DGOTM_BASE=$GOTMDIR
+   cmake $FABMDIR -DCMAKE_Fortran_COMPILER=$compiler -DFABM_HOST=$host -DGOTM_BASE=$GOTMDIR
    cd ..
 done
 cd ..
@@ -189,7 +194,7 @@ host=gotm
 cd $host
 for compiler in $compilers; do 
    cd $compiler
-   cmake $FABMDIR/src -DCMAKE_Fortran_COMPILER=$compiler -DFABM_HOST=$host
+   cmake $FABMDIR -DCMAKE_Fortran_COMPILER=$compiler -DFABM_HOST=$host
    cd .. 
 done
 cd .. 
@@ -197,7 +202,7 @@ cd ..
 # python
 host=python
 cd $host
-cmake $FABMDIR/src -DCMAKE_Fortran_COMPILER=$compiler -DFABM_HOST=$host
+cmake $FABMDIR -DCMAKE_Fortran_COMPILER=$compiler -DFABM_HOST=$host
 cd ..
 ```
 
