@@ -14,7 +14,7 @@ If you are embedding FABM in a hydrodynamic model, that may have additional requ
 
 *Before you begin:* if your target host is listed in the right-hand panel under "User guide", "Specific hosts", then start there as custom installation instructions are usually available. The following instructions show how to build FABM as a library, which can then be linked against when building the host itself.
 
-FABM uses a build system based on [CMake](http://www.cmake.org). CMake in turn generates platform-specific build systems, for instance make files on Linux, and Visual Studio solutions on Windows.
+FABM uses a build system based on [CMake](http://www.cmake.org). CMake in turn generates platform-specific build systems, for instance makefiles on Linux, and Visual Studio solutions on Windows.
 
 ### Linux
 
