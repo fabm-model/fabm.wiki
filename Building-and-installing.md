@@ -55,6 +55,17 @@ If you do not have a Fortran compiler yet: gfortran is freely available for most
 
 If you experience problems with any of the above compilers, or have found that FABM also compiles successfully with another compiler, please report this on [the FABM mailing list](Support).
 
+# Compilation settings
+
+FABM's default compilation settings are typically fine for most applications. The following settings can be useful under specific circumstances. They are typically used to accommodate specific Fortran compilers or host models.
+
+|Setting|Usage|
+|---|---|
+|`FABM_REAL_KIND`|Set the kind (precision) of real variables. This is `selected_real_kind(13)` by default, which equates to 64-bit real variables (double precision). By setting it to `selected_real_kind(6)` you can switch to 32-bit real variables (single precision). This setting affects the host API, i.e., the kind of real arguments accepted by the FABM procedures called by hydrodynamic models. It **must** therefore match the real kind used by the host. By default it also sets the precision of all biogeochemical variables and calculations (the `rk` parameter), but that can separately be controlled by `FABM_REAL_KIND_INTERNAL` (see below).|
+|`FABM_REAL_KIND_INTERNAL`|Set the kind (precision) of real variables in biogeochemical models (the `rk` parameter). This is equal to the value of `FABM_REAL_KIND` by default (see above).|
+|`FABM_USE_IEEE_ARITHMETIC`|Use the Fortran 2003 `ieee_arithmetic` module. This is `ON` by default; set it to `OFF` for compilers that do not support this module (e.g., gfortran 4.x)|
+|`FABM_USE_DO_CONCURRENT`|Use the Fortran 2008 `do concurrent` construct. This is `ON` by default; set it to `OFF` for compilers that do not support it (e.g., early versions of the PGI Fortran compiler|
+
 # Step by step: Windows
 
 We regularly test two methods of compiling FABM on Windows. One is based on the GNU Fortran compiler through the freely available [MinGW-w64](http://mingw-w64.sourceforge.net) compiler suite. The other uses Intel Visual Fortran in combination with Visual Studio (both commercial software).
