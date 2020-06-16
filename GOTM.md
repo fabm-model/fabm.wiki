@@ -25,7 +25,8 @@ To build GOTM, make sure you have [CMake](http://www.cmake.org) 3.0 or higher an
 On Linux-like systems, building is typically achieved by executing something like:
 
 ```bash
-mkdir -p ~/build/gotm && cd ~/build/gotm
+mkdir -p ~/build/gotm
+cd ~/build/gotm
 cmake <GOTMDIR>
 make install
 ```
