@@ -57,12 +57,12 @@ If you experience problems with any of the above compilers, or have found that F
 
 # Compilation settings
 
-FABM's default compilation settings are fine for most applications. The following settings can be useful under specific circumstances. They are typically used to accommodate specific Fortran compilers or host models.
+FABM's default compilation settings are fine for most applications. The following settings can be useful under specific circumstances. They are typically used to accommodate specific Fortran compilers or host models. You use these settings by providing them to cmake, either on the command line with, for instance, `-DFABM_REAL_KIND="selected_real_kind(6)"` or `-DFABM_USE_DO_CONCURRENT=OFF`, or by configuring them in cmake-gui or ccmake.
 
 |Setting|Usage|
 |---|---|
 |`FABM_REAL_KIND`|Set the kind (precision) of real variables. This is `selected_real_kind(13)` by default, which equates to 64-bit real variables (double precision). By setting it to `selected_real_kind(6)` you can switch to 32-bit real variables (single precision). This setting affects the host API, i.e., the kind of real arguments accepted by the FABM procedures called by hydrodynamic models. It **must** therefore match the real kind used by the host. By default it also sets the precision of all biogeochemical variables and calculations (the `rk` parameter), but that can separately be controlled by `FABM_REAL_KIND_INTERNAL` (see below).|
-|`FABM_REAL_KIND_INTERNAL`|Set the kind (precision) of real variables in biogeochemical models (the `rk` parameter). By default this is equal to the value of `FABM_REAL_KIND` (see above).|
+|`FABM_REAL_KIND_INTERNAL`|Set the kind (precision) of real variables in biogeochemical models (the `rk` parameter). By default this is equal to the value of `FABM_REAL_KIND` (see above). This setting can be used to reduce precision for biogeochemistry (by assigning it `selected_real_kind(6)`), which can lead to modest performance improvements.|
 |`FABM_USE_IEEE_ARITHMETIC`|Use the Fortran 2003 `ieee_arithmetic` module, which enables additional checks (NaN detection) in debug builds. This is `ON` by default; set it to `OFF` for compilers that do not support this module (e.g., gfortran 4.x)|
 |`FABM_USE_DO_CONCURRENT`|Use the Fortran 2008 `do concurrent` construct, which benefits performance. This is `ON` by default; set it to `OFF` for compilers that do not support it (e.g., older versions of the PGI Fortran compiler)|
 
