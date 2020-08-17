@@ -1,4 +1,4 @@
-## Bulk variables
+## Interior variables
 |Variable|Units|Corresponding name in [CF convention](http://cfconventions.org/Data/cf-standard-names/28/build/cf-standard-name-table.html)|
 |---|---|---|
 |alkalinity_expressed_as_mole_equivalent|mmol m-3|sea_water_alkalinity_expressed_as_mole_equivalent|
