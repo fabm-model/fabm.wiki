@@ -527,9 +527,10 @@ model => fabm_create_model()
 
 This routine reads FABM's run-time configuration and stores it in the `model` object. After this call, the model structure is frozen, which means you can enumerate all model [variables](#variable-metadata) and [parameters](#accessing-parameters-of-the-biogeochemical-model). You can still change the selection of diagnostics that FABM will compute and store, by modifying the attribute `save` (logical) of elements of `model%interior_diagnostic_variables` and `model%horizontal_diagnostic_variables`.
 
-`fabm_create_model` takes two optional arguments:
+`fabm_create_model` takes several optional arguments:
 
-* `file` (a string). This argument specifies the path to the file from which the FABM configuration must be read (default: `fabm.yaml` in the current working directory). It is strongly recommended to use this default path, as users will expect this, but in special cases (e.g., a need to switch between different configuration files through command line arguments) you may want to explicitly set the path.
+* `file` (a string). This argument specifies the path to the file from which the FABM configuration must be read (default: `fabm.yaml` in the current working directory). It is strongly recommended to use this default path, as users will expect this, but in special cases (e.g., a need to switch between * `initialize` (a logical). This argument specifies whether to initialize the models (as well as create them). This is `.true.` by default. Set it to `.false.` if you programmatically want to add additional FABM instances, not specified in the FABM configuration file (`fabm.yaml`). In that case, you will have to call `model%initialize` manually after all model instances have been added.
+different configuration files through command line arguments) you may want to explicitly set the path.
 * `unit` (an integer). If provided, the YAML configuration will be read directly from this unit; no file will be opened or closed. This is useful if host-specific routines for opening and closing the file need to be used.
 
 ### Tell FABM about the spatial domain
