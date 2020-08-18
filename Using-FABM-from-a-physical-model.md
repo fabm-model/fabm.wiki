@@ -507,7 +507,7 @@ class (type_fabm_model), pointer :: model
 
 This instance will hold metadata on all biogeochemical models active within FABM. Metadata include information such as the name and units of state variables, diagnostic variables, conserved quantities and model parameters. 
 
-### Provide your custom error handler
+### Provide your custom error handler [optional]
 
 If you [use you own routines for logging and error handling](#providing-routines-for-logging-and-error-handling), you need to provide these _before_ calling FABM. To do so, allocate FABM's driver as an object of your own error handling type:
 
@@ -544,7 +544,7 @@ Here, `<DOMAINSIZE>` is a placeholder for a comma-separated set of 0, 1 or more 
 
 ### Set the index of the bottom layer
 
-**Optional:** If the host model has a vertical dimension and the index of the bottom layer varies in the horizontal ([preprocessor symbols `_FABM_DEPTH_DIMENSION_INDEX_` and `_FABM_BOTTOM_INDEX_=-1` are defined in fabm_driver.h](#specifying-the-spatial-context)), you need to tell FABM at which vertical indices it can find the bottom values of interior variables:
+**This is optional:** If the host model has a vertical dimension and the index of the bottom layer varies in the horizontal ([preprocessor symbols `_FABM_DEPTH_DIMENSION_INDEX_` and `_FABM_BOTTOM_INDEX_=-1` are defined in fabm_driver.h](#specifying-the-spatial-context)), you need to tell FABM at which vertical indices it can find the bottom values of interior variables:
 
 ```Fortran
 call model%set_bottom_index(bottom_indices)
@@ -554,7 +554,7 @@ Here, `bottom_indices` is an array of integers, with dimensionality matching tha
 
 ### Send the spatial mask to FABM
 
-**Optional:** If the host model masks part of the spatial domain, i.e., if preprocessor symbol [`_FABM_MASK_TYPE_`](#specifying-the-spatial-context) is defined, you must provide FABM with (a pointer to) the mask: 
+**This is optional:** If the host model masks part of the spatial domain, i.e., if preprocessor symbol [`_FABM_MASK_TYPE_`](#specifying-the-spatial-context) is defined, you must provide FABM with (a pointer to) the mask: 
 
 ```fortran
 call model%set_mask(mask)
