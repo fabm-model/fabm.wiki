@@ -485,6 +485,10 @@ After compiling and installing the FABM library, the FABM library, its include f
 
 ## Initializing and accessing FABM
 
+The figure below shows when different routines can or should be called while FABM initializes.
+
+![When to call different APIs during FABM initialization](../images/call_order.png)
+
 ### Obtain access to relevant FABM modules
 
 Add a `use` statement that references the main FABM module, `fabm` (`src/fabm.F90`): 
