@@ -487,7 +487,7 @@ After compiling and installing the FABM library, the FABM library, its include f
 
 The figure below shows when different routines can or should be called while FABM initializes.
 
-![When to call different APIs during FABM initialization](../images/call_order.png)
+![When to call different APIs during FABM initialization](images/call_order.png)
 
 ### Obtain access to relevant FABM modules
 
