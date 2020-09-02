@@ -48,7 +48,7 @@ FABM needs a compiler that supports at least the Fortran 2003 standard. The foll
 |---|---|
 |[gfortran](http://gcc.gnu.org/wiki/GFortran) (part of GCC)|4.7 and up. For versions below 5.0, you need to run cmake with `-DFABM_USE_IEEE_ARITHMETIC=OFF`|
 |[Intel Fortran](https://software.intel.com/en-us/fortran-compilers)|12.1 and up|
-|Cray Fortran|8.3.14 and up; earlier versions might work but have not been tested|
+|Cray Fortran|8.3.4 and up; earlier versions might work but have not been tested|
 |[PGI Fortran](https://www.pgroup.com/products/community.htm)|18.10 and up; earlier versions might work but have not been tested. For some versions (at least 18.10) you may need to set `-DFABM_USE_DO_CONCURRENT=OFF`|
 |[NAG Fortran](https://www.nag.co.uk/content/nag-fortran-compiler)|7.0 (build 7019) and up|
 |[AMD Optimizing Compiler Collection](https://developer.amd.com/amd-aocc/) (flang)|2.2 and up; earlier versions might work but have not been tested.|
