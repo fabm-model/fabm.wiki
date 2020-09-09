@@ -28,7 +28,7 @@ After the pyfabm package has been built and installed, you can access it from py
 # Examples
 
 In addition to examples below, pyfabm comes with several Jupyter Notebooks.
-These can be found at `<FABMDIR>/testcases/python`.
+These can be found at [`<FABMDIR>/testcases/python`](../tree/master/testcases/python).
 
 ## Enumerating variables
 
