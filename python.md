@@ -85,5 +85,5 @@ pyfabm comes with a number of utilities:
 
 Each of the utilities can be run on the command line with `-h` as argument; this will list information about the script and its command line arguments.
 
-Should you wan to use these scripts as example of how to use pyfabm: they can be found at [`<FABMDIR>/src/drivers/python/pyfabm/util`](../tree/master/src/drivers/python/pyfabm/util). 
+Should you wan to use these scripts as example of how to use pyfabm: they can be found at [`<FABMDIR>/src/drivers/python/pyfabm/utils`](../tree/master/src/drivers/python/pyfabm/utils). 
 
