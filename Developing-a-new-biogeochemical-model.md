@@ -9,7 +9,7 @@
 * variable sinking rates: [`src/models/akvaplan/antiparasitic.F90`](../blob/master/src/models/akvaplan/antiparasitic.F90) (`get_vertical_movement` routine)
 * directly setting (overriding) the value of state variables: [`src/models/iow/age/iow_age.F90`](../blob/master/src/models/iow/age/iow_age.F90)
 * pelagic variables not affected by water movement (e.g., mussel ropes): [`src/models/bb/filter_feeder/filter_feeder.F90`](../blob/master/src/models/bb/filter_feeder/filter_feeder.F90) (note the `disable_transport` property)
-* suspended particulate matter, mud and sand, interacting size classes [`src/models/iow/spm/spm.F90`](../blob/master/src/models/iow/spm/spm.F90)
+* suspended particulate matter, mud and sand, interacting size classes: [`src/models/iow/spm/spm.F90`](../blob/master/src/models/iow/spm/spm.F90)
 
 ## A few words in advance
 
