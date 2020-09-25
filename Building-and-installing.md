@@ -122,7 +122,7 @@ When using cmake, building happens in three phases: First you create a build con
 
 A build configuration is placed in a separate directory. The location of this directory is not relevant to either FABM or any host models that depend on FABM - it is your choice only. Whatever directory you choose, make sure that it is empty!
 
-CMake advocates for 'out of source' builds. Here we create a FABM specific build directory in $HOME:
+CMake advocates 'out of source' builds. Here we create a FABM specific build directory in `$HOME`:
 
 ```bash
 cd
