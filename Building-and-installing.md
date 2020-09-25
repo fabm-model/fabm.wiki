@@ -46,7 +46,7 @@ FABM needs a compiler that supports at least the Fortran 2003 standard. The foll
 
 |Compiler|Notes|
 |---|---|
-|[gfortran](http://gcc.gnu.org/wiki/GFortran) (part of GCC)|4.7 and up. For versions below 5.0, you need to run cmake with `-DFABM_USE_IEEE_ARITHMETIC=OFF`|
+|[gfortran](http://gcc.gnu.org/wiki/GFortran) (part of GCC)|4.7 and up. For versions below 5.0, you need to run cmake with `-DFABM_USE_IEEE_ARITHMETIC=OFF`. For 8.x you need to run cmake with `-DFABM_USE_CONTIGUOUS=OFF`.|
 |[Intel Fortran](https://software.intel.com/en-us/fortran-compilers)|12.1 and up|
 |Cray Fortran|8.3.4 and up; earlier versions might work but have not been tested|
 |[PGI Fortran](https://www.pgroup.com/products/community.htm)|18.10 and up; earlier versions might work but have not been tested. For some versions (at least 18.10) you may need to set `-DFABM_USE_DO_CONCURRENT=OFF`|
@@ -67,6 +67,7 @@ FABM's default compilation settings are fine for most applications. The followin
 |`FABM_REAL_KIND_INTERNAL`|Set the kind (precision) of real variables in biogeochemical models (the `rk` parameter). By default this is equal to the value of `FABM_REAL_KIND` (see above). This setting can be used to reduce precision for biogeochemistry (by assigning it `selected_real_kind(6)`), which can lead to modest performance improvements.|
 |`FABM_USE_IEEE_ARITHMETIC`|Use the Fortran 2003 `ieee_arithmetic` module, which enables additional checks (NaN detection) in debug builds. This is `ON` by default; set it to `OFF` for compilers that do not support this module (e.g., gfortran 4.x)|
 |`FABM_USE_DO_CONCURRENT`|Use the Fortran 2008 `do concurrent` construct, which benefits performance. This is `ON` by default; set it to `OFF` for compilers that do not support it (e.g., older versions of the PGI Fortran compiler)|
+|`FABM_USE_CONTIGUOUS`|Use the Fortran 2008 `contiguous` attribute if the host model supports it. This benefits performance. This is `ON` by default; set it to `OFF` for compilers that do not support it (e.g., gfortran 8.x)|
 
 # Step by step: Windows
 
