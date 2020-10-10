@@ -19,8 +19,8 @@ The above DOI will always point to the latest version. Specific FABM versions ha
 ### Website
 
 If you would like to refer to the FABM website, please use:
-* [https://fabm.net](http://fabm.net) for the main web page
-* [https://fabm.net/wiki](http://fabm.net/wiki) for the wiki
-* [https://fabm.net/code](http://fabm.net/code) for the source code
+* <https://fabm.net> for the main web page
+* <https://fabm.net/wiki> for the wiki
+* <https://fabm.net/code> for the source code
 
 These URLs will keep working even if FABM were ever to move away from GitHub.
