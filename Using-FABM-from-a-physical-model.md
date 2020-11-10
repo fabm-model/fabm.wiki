@@ -461,12 +461,12 @@ If your host itself uses a build system based on CMake, the preferred solution i
 ```cmake
 find_path(FABM_BASE src/fabm.F90 DOC "Path to FABM source directory.")
 set(FABM_FORCED_HOST <HOSTNAME>)
-add_subdirectory(${FABM_BASE}/src fabm)
+add_subdirectory(${FABM_BASE} fabm)
 ```
 
 (with `<HOSTNAME>` replaced with the name of your host model) The first line adds a configurable option to the CMake setup for the top-level FABM source directory, the second line preselects the host model that FABM is to be compiled for, and the third line includes the FABM projects.
 
-These CMake commands will add a "fabm" target (a library), which can be referenced in CMake commands such as `target_link_libraries`. Additionally, the FABM include directory with modules file (*.mod) will be `${CMAKE_CURRENT_BINARY_DIR}/fabm/modules`; typically, this is referenced in the host's CMakeLists.txt with `include_directories("${CMAKE_CURRENT_BINARY_DIR}/fabm/modules")`.
+These CMake commands will add a "fabm" target (a library), which can be referenced in CMake commands such as `target_link_libraries`. The FABM directory with modules file (*.mod) is part of the public interface of the "fabm" target (it is set in [`INTERFACE_INCLUDE_DIRECTORIES`](https://cmake.org/cmake/help/latest/prop_tgt/INTERFACE_INCLUDE_DIRECTORIES.html#prop_tgt:INTERFACE_INCLUDE_DIRECTORIES)). This means that any host target that depends on "fabm" will automatically get access to FABM's module files; there is no need to separately set include directories.
 
 By including FABM directly from the host's CMakeLists.txt, the user needs to have the FABM source code on his system, but he does not need to compile or install FABM separately - that will be handled as part of the host compilation. If the source code of either the host or FABM changes, rerunning "make" alone will appropriately recompile all changed files and their dependencies. This is the preferred solution, but only works if the host uses CMake to begin with.
 
