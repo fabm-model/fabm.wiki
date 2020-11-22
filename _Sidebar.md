@@ -35,3 +35,6 @@ Updates
 [How to cite](How-to-cite)  
 [Licensing and copyright](Licensing-and-copyright)  
 [Acknowledgements](Acknowledgements)
+
+[![Build Status](https://travis-ci.com/fabm-model/fabm.svg?branch=master)](https://travis-ci.com/fabm-model/fabm)
+[![DOI](https://zenodo.org/badge/47821762.svg)](https://zenodo.org/badge/latestdoi/47821762)
