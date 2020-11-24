@@ -1,4 +1,4 @@
-[![Build Status](https: travis ci.com fabm model fabm.sv g?branch=master)](https: travis ci.com fabm model)
+[![Build Status](https://travis.ci.com/fabm-model/fabm.svg?branch=master)](https//travis-ci.com/fabm model)
 ![FABM](wiki/images/FABM_1.jpg) 
 
 The Framework for Aquatic Biogeochemical Models (FABM) is a Fortran 2003 programming framework for biogeochemical models of marine and freshwater systems.
