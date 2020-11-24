@@ -1,7 +1,7 @@
 FABM support to users and developers is provided through two Google Groups:
 
-* [`fabm-users`](https://groups.google.com/d/forum/fabm-users) is for questions about FABM use, for instance, `fabm.yaml`.
-* [`fabm-devel`](https://groups.google.com/d/forum/fabm-devel) is for questions about developing with FABM, e.g., coding new biogeochemical models or coupling FABM to new hydrodynamic models.
+* [`fabm-users`](https://groups.google.com/d/forum/fabm-users) is for FABM users, for instance, to report problems when compiling, or ask questions about `fabm.yaml`.
+* [`fabm-devel`](https://groups.google.com/d/forum/fabm-devel) is for developers that are coding new biogeochemical models or are coupling FABM to new hydrodynamic models.
 
 Sign up to these groups to ask questions, to contribute to discussions, or to have new messages delivered to your e-mail address as they arrive.
 
