@@ -1,6 +1,6 @@
 ## Speed up compilation by including only a subset of biogeochemical models
 
-By default FABM includes biogeochemical models from all "institute directories" under [`src/models`](../tree/master/src/models). You can restrict this to a subset of directories by providing `-DFABM_INSTITUTES=<INSTITUTES>` as argument to cmake. Here, `<INSTITUTES>` is a semi-colon-separated list of institute names.
+By default FABM includes biogeochemical models from all "institute directories" under [`src/models`](../tree/master/src/models). You can restrict this to a subset of directories by providing `-DFABM_INSTITUTES=<INSTITUTES>` as argument to cmake. Here, `<INSTITUTES>` is a semi-colon-separated list of institute names. Note that you might need to enclose this list with quotes to prevent the shell from interpreting the semi-colon.
 
 ## Efficient debugging by compiling in "debug mode"
 
