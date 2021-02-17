@@ -36,7 +36,7 @@ These can be found at [`<FABMDIR>/testcases/python`](../tree/master/testcases/py
 import pyfabm
 model = pyfabm.Model('fabm.yaml')
 for variable in model.state_variables:
-   print '  %s = %s (%s)' % (variable.name, variable.long_name, variable.units)
+   print('  %s = %s (%s)' % (variable.name, variable.long_name, variable.units))
 ```
 ## Run a simulation
 
