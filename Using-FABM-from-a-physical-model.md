@@ -955,6 +955,8 @@ Both routines return a pointer to the diagnostic data, which is contained in an 
 
 Metadata for diagnostic variables are available from arrays `model%interior_diagnostic_variables` and `model%horizontal_diagnostic_variables`. Among others, elements of these arrays have members `name`, `long_name`, and `units` (all strings) as well as `missing_value` (type `real(rk)`).
 
+Not all diagnostics are computed by default. FABM creates several diagnostics for internal use that are by default not made available to the host. You can tell this from the `save` attribute of each variable in `model%interior_diagnostic_variables` and `model%horizontal_diagnostic_variables`. That attribute is initially `.true.` for diagnostics defined by biogeochemcial models, and `.false.` for FABM's internal diagnostics. You can however change the value of `save` (until you call `model%start`) to tell FABM that particular diagnostics are, or are not, needed. For instance, you can set `save` to `.true.` for internal diagnostics to ensure FABM will compute their value, or you can set if to `.false.` to tell FABM that it does not need to store or process the diagnostic. For optimal performance, it is recommended to ensure `save` is `.true.` only for those diagnostics that you actually need. It should be noted that the value odf diagnsotis with `save=.false.` will not be meaningful.
+
 ### Location arguments
 
 All of the above subroutines either operate on a single location in the spatial domain, or on a 1D slice of the spatial domain. This depends on the host-specific preprocessor definitions that are set. Here the following rules apply: 
