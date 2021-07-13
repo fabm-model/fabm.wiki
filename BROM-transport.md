@@ -7,3 +7,5 @@ BROM-transport is *not* a hydrodynamic model - it accepts forcing in the form of
 BROM-transport is a cross-platform program; it writes results in NetCDF format.
 
 Instructions on how to download compile and use BROM-transport are available from [its repository on GitHub](https://github.com/e-yakushev/brom-git).
+
+For more information, please contact [Evgeniy Yakushev](https://www.niva.no/en/Employees/evgeniy-yakushev).
