@@ -1,5 +1,9 @@
 FABM comes with a "pyfabm" package for [the Python programming language](http://www.python.org). This package enables you to access FABM's biogeochemical models directly from Python. For instance, you can enumerate a model's parameters and variables, or obtain temporal derivatives and diagnostics for any given environment and model state. In combination with a Python-based time integration scheme (e.g., [scipy.integrate.odeint](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.odeint.html)), this also allows you to perform model simulations.
 
+You can try pyfabm online without installing anything:
+
+[![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/fabm-model/fabm.git/HEAD?urlpath=lab%2Ftree%2Ftestcases%2Fpython)
+
 # Building the Python driver
 
 First, obtain the FABM code from GitHub. You can either [download the latest official release of the source code as a zip or tar.gz file](../releases), or [check out the current developer's version of the code from its git repository](..) (recommended!)
