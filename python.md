@@ -2,7 +2,7 @@ FABM comes with a "pyfabm" package for [the Python programming language](http://
 
 You can try pyfabm online without installing anything:
 
-[![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/fabm-model/fabm.git/HEAD?urlpath=lab%2Ftree%2Ftestcases%2Fpython)
+[![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/fabm-model/fabm.git/HEAD?urlpath=lab%2Ftree%2Ftestcases%2Fpython%2Fsimulation.ipynb)
 
 # Building the Python driver
 
