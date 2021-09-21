@@ -4,7 +4,7 @@ You can try pyfabm online without installing anything:
 
 [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/fabm-model/fabm.git/HEAD?urlpath=lab%2Ftree%2Ftestcases%2Fpython%2Fsimulation.ipynb)
 
-# Building the Python driver
+# Build and install
 
 First, obtain the FABM code from GitHub. You can either [download the latest official release of the source code as a zip or tar.gz file](../releases), or [check out the current developer's version of the code from its git repository](..) (recommended!)
 
