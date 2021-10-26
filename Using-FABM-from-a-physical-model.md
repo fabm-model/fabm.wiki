@@ -31,7 +31,7 @@ use fabm
 class (type_fabm_model), pointer :: model
 
 ! Initialize (reads FABM configuration from fabm.yaml)
-! After this the number of set of biogeochemical variables is fixed.
+! After this the number of biogeochemical variables is fixed.
 ! (access variable metadata in model%interior_state_variables, model%interior_diagnostic_variables)
 model => fabm_create_model()
 
@@ -118,7 +118,7 @@ use fabm
 class (type_fabm_model), pointer :: model
 
 ! Initialize (reads FABM configuration from fabm.yaml)
-! After this the number of set of biogeochemical variables is fixed.
+! After this the number of biogeochemical variables is fixed.
 ! (access variable metadata in model%interior_state_variables, model%interior_diagnostic_variables)
 model => fabm_create_model()
 
