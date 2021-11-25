@@ -52,7 +52,7 @@ end do
 ! Point FABM to environmental data, here shown for temperature
 ! Array temp(1:nz) is assumed to be allocated.
 ! Do this for all variables on FABM's standard variable list that the model can provide.
-! For this list, visit http://fabm.net/standard_variables
+! For this list, visit https://fabm.net/standard_variables
 call model%link_interior_data(fabm_standard_variables%temperature, temp)
 
 ! Complete initialization and check whether FABM has all dependencies fulfilled
@@ -139,7 +139,7 @@ end do
 ! Point FABM to environmental data, here shown for temperature
 ! Array temp with extents nx,ny,nz is assumed to be allocated.
 ! Do this for all variables on FABM's standard variable list that the model can provide.
-! For this list, visit http://fabm.net/standard_variables
+! For this list, visit https://fabm.net/standard_variables
 call model%link_interior_data(fabm_standard_variables%temperature, temp)
 
 ! Complete initialization and check whether FABM has all dependencies fulfilled
