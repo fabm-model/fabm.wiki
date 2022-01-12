@@ -13,6 +13,8 @@ The Framework for Aquatic Biogeochemical Models (FABM) is a Fortran 2003 program
 
 ![FABM](wiki/images/users.png)
 
+ FABM is suitable for operational use: it is a core component of the [Copernicus Marine Service](https://marine.copernicus.eu) (North-West European Shelf and Arctic).
+
  FABM is mature software that has been continuously developed since 2009. It is based on modern standards: it is coded in object-oriented Fortran 2003, has a build system based on [CMake](https://cmake.org), and uses [YAML](https://en.wikipedia.org/wiki/YAML) files for configuration. Every commit to the code is automatically tested with a range of compilers:
 
 [![Build and test](https://github.com/fabm-model/fabm/workflows/Build%20and%20test/badge.svg?branch=master)](https://github.com/fabm-model/fabm/actions)
