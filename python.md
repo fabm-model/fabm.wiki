@@ -58,7 +58,7 @@ model.dependencies['surface_downwelling_photosynthetic_radiative_flux'].value = 
 model.dependencies['downwelling_photosynthetic_radiative_flux'].value = 25.
 
 # Verify the model is ready to be used
-assert model.checkReady(), 'One or more model dependencies have not been fulfilled.'
+assert model.start(), 'One or more model dependencies have not been fulfilled.'
 
 # Time derivative
 def dy(y, t0):
