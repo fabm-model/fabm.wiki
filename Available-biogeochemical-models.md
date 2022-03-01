@@ -8,10 +8,10 @@ Biogeochemical models that are externally maintained can often be found on GitHu
 
 Note: this is by definition a non-exhaustive list, as people developing FABM models are not in any way required to advertise them. If you have developed FBAM-based biogeochemical models that you would like to see listed here, please let us know at jorn@bolding-bruggeman.com.
 
-| Name | Features | Directory, repository or contact | Reference | Applications |
-| --- | --- | --- | --- | --- |
-| ERSEM | ecosystem model for global to coastal applications, variable stoichiometry, detailed benthic system. Used in the [Copernicus Marine Service](https://marine.copernicus.eu) for the North West European Shelf  | https://github.com/pmlmodelling/ersem |  http://ersem.com | |
-| PISCES | | https://github.com/BoldingBruggeman/fabm-pisces | [10.5194/gmd-8-2465-2015](https://doi.org/10.5194/gmd-8-2465-2015) | |
+| Name | Features | Directory, repository or contact | Reference |
+| --- | --- | --- | --- |
+| ERSEM | ecosystem model for global to coastal applications, variable stoichiometry, detailed benthic system. Used in the [Copernicus Marine Service](https://marine.copernicus.eu) for the North West European Shelf  | https://github.com/pmlmodelling/ersem |  http://ersem.com |
+| PISCES | | https://github.com/BoldingBruggeman/fabm-pisces | [10.5194/gmd-8-2465-2015](https://doi.org/10.5194/gmd-8-2465-2015) |
 | MEDUSA| intermediate complexity biogeochemical model of the marine carbon cycle for climate change and ocean acidification studies. Used in the [UK Earth System Model](https://ukesm.ac.uk) | https://github.com/FABM-MEDUSA/fabm-medusa | [10.5194/gmd-6-1767-2013](https://doi.org/10.5194/gmd-6-1767-2013) |
 | MIZER | | https://github.com/pmlmodelling/fabm-mizer | [10.5281/zenodo.4593394](https://doi.org/10.5281/zenodo.4593394) |
 | Spectral | spectrally resolved direct and diffuse irradiance in atmosphere and oceans | https://github.com/pmlmodelling/fabm-spectral | [10.5281/zenodo.4594276](https://doi.org/10.5281/zenodo.4594276) |
