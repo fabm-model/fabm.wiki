@@ -1,4 +1,4 @@
-FABM is a framework, not a standalone program. It is compiled as part of the host (typically a hydrodynamic model), and it is there to handle biogeochemistry only. To run a simulation with FABM, set up the host model as you would normally do, then add FABM-specific settings to that setup. After that, run the host model as you would normally do. Thus, the FABM directory is used at the compilation stage only; at run-time, everything runs via the host. 
+FABM is a framework, not a standalone program. It is compiled as part of the host (typically a hydrodynamic model), and it is there to handle biogeochemistry only. To run a simulation with FABM, set up the host model as you would normally do, then add FABM-specific settings to that setup. After that, run the host model as usual. Thus, the FABM directory is used at the compilation stage only; at run-time, everything runs via the host. 
 
 # fabm.yaml
 
