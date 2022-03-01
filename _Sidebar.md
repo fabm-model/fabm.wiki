@@ -8,7 +8,7 @@ User guide
 1. [Obtaining the source code](Obtaining-the-source-code)
 2. [Building and installing](Building-and-installing)
 3. [Setting up a simulation](Setting-up-a-simulation)
-4. [Available biogeochemical models](Available-biogeochemical-models)
+4. [Available biogeochemical models](Biogeochemical-models-in-FABM)
 5. Specific hosts
    * [GOTM](GOTM)
    * [NEMO](NEMO)
