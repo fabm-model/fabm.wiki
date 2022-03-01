@@ -14,4 +14,4 @@ Note: this is by definition a non-exhaustive list, as people developing FABM mod
 | PISCES | | https://github.com/BoldingBruggeman/fabm-pisces | [10.5194/gmd-8-2465-2015](https://doi.org/10.5194/gmd-8-2465-2015) |
 | MEDUSA| intermediate complexity biogeochemical model of the marine carbon cycle for climate change and ocean acidification studies. Used in the [UK Earth System Model](https://ukesm.ac.uk) | https://github.com/FABM-MEDUSA/fabm-medusa | [10.5194/gmd-6-1767-2013](https://doi.org/10.5194/gmd-6-1767-2013) |
 | MIZER | | https://github.com/pmlmodelling/fabm-mizer | [10.5281/zenodo.4593394](https://doi.org/10.5281/zenodo.4593394) |
-| Spectral | spectrally resolved direct and diffuse irradiance in atmosphere and oceans | https://github.com/pmlmodelling/fabm-spectral | [10.5281/zenodo.4594276](https://doi.org/10.5281/zenodo.4594276) |
+| Spectral | spectrally resolved direct and diffuse irradiance in atmosphere and oceans, based on OASIM | https://github.com/pmlmodelling/fabm-spectral | [10.5281/zenodo.4594276](https://doi.org/10.5281/zenodo.4594276) |
