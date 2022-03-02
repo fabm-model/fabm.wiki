@@ -10,7 +10,7 @@ Note: this is a non-exhaustive list, as people developing FABM models are not in
 
 | Name | Features | Directory, repository or contact | Reference |
 | --- | --- | --- | --- |
-| BSEM| ecosystem model developed for the Black Sea; includes gelatinous zooplankton; part of the JRC modelling toolbox | [`src/models/jrc`](../tree/master/src/models) | [10.2760/220233](https://doi.org/10.2760/220233) |
+| BSEM| ecosystem model developed for the Black Sea; includes gelatinous zooplankton; part of the JRC modelling toolbox | [`src/models/jrc/bsem`](../tree/master/src/models/jrc/bsem) | [10.2760/220233](https://doi.org/10.2760/220233) |
 | ERSEM | ecosystem model for global to coastal applications; variable stoichiometry; detailed benthic system; used in the [Copernicus Marine Service](https://marine.copernicus.eu) for the North West European Shelf | https://github.com/pmlmodelling/ersem |  https://ersem.com, [10.5194/gmd-9-1293-2016](https://doi.org/10.5194/gmd-9-1293-2016) |
 | MEDUSA| intermediate complexity biogeochemical model of the marine carbon cycle for climate change and ocean acidification studies; used in the [UK Earth System Model](https://ukesm.ac.uk) | https://github.com/FABM-MEDUSA/fabm-medusa | [10.5194/gmd-6-1767-2013](https://doi.org/10.5194/gmd-6-1767-2013) |
 | MIZER | size-structured higher trophic level model, suitable for two-way coupling to biogeochemistry | https://github.com/pmlmodelling/fabm-mizer | [10.1111/2041-210X.12256](https://doi.org/10.1111/2041-210X.12256), [10.5281/zenodo.4593394](https://doi.org/10.5281/zenodo.4593394) |
