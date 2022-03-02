@@ -1,4 +1,4 @@
-FABM comes with a number of examples and third-party biogeochemical models. In addition, several people, research organizations and companies develop and maintain their own FABM-based biogeochemical models, which are often publicly available. This page provides a non-exhaustive overview of models available in/for FABM.
+FABM comes with a number of examples and third-party biogeochemical models. In addition, several people, research organizations and companies develop and maintain their own FABM-based biogeochemical models, which are often publicly available. This page provides a non-exhaustive overview of available models.
 
 [Configuration files](Setting-up-a-simulation) for the built-in biogeochemical models are provided in [the `testcases` directory](../tree/master/testcases); to use them, pick one of these and copy it to your model setup directory as [`fabm.yaml`](Setting-up-a-simulation). The source code for the built-in models is located in [the `src/models` directory](../tree/master/src/models).
 
