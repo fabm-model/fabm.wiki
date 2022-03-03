@@ -32,7 +32,7 @@ After the pyfabm package has been built and installed, you can access it from py
 # Examples
 
 In addition to examples below, pyfabm comes with several Jupyter Notebooks.
-These can be found at [`<FABMDIR>/testcases/python`](../tree/master/testcases/python).
+These can be found at [`<FABMDIR>/testcases/python`](../tree/master/testcases/python). You can also try them online: [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/fabm-model/fabm.git/HEAD?urlpath=lab%2Ftree%2Ftestcases%2Fpython%2Fsimulation.ipynb)
 
 ## Enumerating variables
 
