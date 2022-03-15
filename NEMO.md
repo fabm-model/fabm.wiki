@@ -7,4 +7,4 @@ NEMO-FABM couplers are developed and maintained by the [Plymouth Marine Laborato
 * [NEMO 3.6-FABM](https://github.com/pmlmodelling/NEMO3.6-FABM)
 * [NEMO 4.0-FABM](https://github.com/pmlmodelling/NEMO4.0-FABM)
 
-For more information, please constant [Gennadi Lessin](https://pml.ac.uk/People/Dr-Gennadi-Lessin).
+For more information, please contact [Gennadi Lessin](https://pml.ac.uk/People/Dr-Gennadi-Lessin).
