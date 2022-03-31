@@ -12,7 +12,7 @@
 * suspended particulate matter, mud and sand, interacting size classes: [`src/models/iow/spm/spm.F90`](../blob/master/src/models/iow/spm/spm.F90)
 * (near)instantaneous partitioning between dissolved and adsorbed phases: [`src/models/akvaplan/antiparasitic.F90`](../blob/master/src/models/akvaplan/antiparasitic.F90)
 
-A further overview of biogeochemical models implemented in FABM is available [here](Biogeochemical-models-in-FABM).
+An overview of biogeochemical models implemented in FABM is available [here](Biogeochemical-models-in-FABM).
 
 ## A few words in advance
 
