@@ -35,7 +35,7 @@ Updates
 [Support](Support)  
 [How to cite](How-to-cite)  
 [Licensing and copyright](Licensing-and-copyright)  
-[Acknowledgements](Acknowledgements)
+[Acknowledgements](Acknowledgements)  
 [Presentations](Presentations)
 
 [![Build and test](https://github.com/fabm-model/fabm/workflows/Build%20and%20test/badge.svg?branch=master)](https://github.com/fabm-model/fabm/actions)
