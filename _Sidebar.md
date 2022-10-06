@@ -31,11 +31,12 @@ Updates
 
    * [FABM API 1.0](FABM-1.0)
 
-[Tips and tricks](Tips-and-tricks)  
+[Tips and tricks](Tips-and-tricks)
 [Support](Support)  
 [How to cite](How-to-cite)  
 [Licensing and copyright](Licensing-and-copyright)  
 [Acknowledgements](Acknowledgements)
+[Presentations](Presentations)
 
 [![Build and test](https://github.com/fabm-model/fabm/workflows/Build%20and%20test/badge.svg?branch=master)](https://github.com/fabm-model/fabm/actions)
 [![DOI](https://zenodo.org/badge/47821762.svg)](https://zenodo.org/badge/latestdoi/47821762)
