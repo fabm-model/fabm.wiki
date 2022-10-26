@@ -31,7 +31,7 @@ Updates
 
    * [FABM API 1.0](FABM-1.0)
 
-[Tips and tricks](Tips-and-tricks)
+[Tips and tricks](Tips-and-tricks)  
 [Support](Support)  
 [How to cite](How-to-cite)  
 [Licensing and copyright](Licensing-and-copyright)  
