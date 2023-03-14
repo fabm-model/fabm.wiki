@@ -1,4 +1,4 @@
-You can ask questions about FABM in [discussions](.../discussions). This 
+You can ask questions about FABM in [discussions](../discussions). This 
 * users can for instance report problems when compiling or ask questions about `fabm.yaml`.
 * developers that are coding new biogeochemical models or are coupling FABM to new hydrodynamic models
 To start a new discussion, you will need to be logged in to GitHub.
