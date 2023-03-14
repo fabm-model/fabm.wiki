@@ -1,3 +1,3 @@
-You can ask questions about FABM in [Discussions](../discussions). This is a forum for both users, who may want to report problems when compiling or ask questions about `fabm.yaml`, and for developers that are coding new biogeochemical models or are coupling FABM to new hydrodynamic models. To start a new discussion, you will need to be logged in to GitHub.
+You can ask questions about FABM in [Discussions](../discussions). This is a forum for both users and developers: you can use it to report problems when compiling, to ask questions about `fabm.yaml`, or to discuss coding new biogeochemical models or couplers for hydrodynamic models. To start a new discussion, you will need to be logged in to GitHub.
 
 If you would like to report bugs in the FABM code or request new features, you can also [submit these as issue](../issues).
