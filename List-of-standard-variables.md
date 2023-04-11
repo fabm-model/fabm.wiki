@@ -1,5 +1,5 @@
 ## Interior variables
-|Variable|Units|Corresponding name in [CF convention](http://cfconventions.org/Data/cf-standard-names/28/build/cf-standard-name-table.html)|
+|Variable|Units|Corresponding name in [CF convention](https://cfconventions.org/Data/cf-standard-names/current/build/cf-standard-name-table.html)|
 |---|---|---|
 |alkalinity_expressed_as_mole_equivalent|mmol m-3|sea_water_alkalinity_expressed_as_mole_equivalent|
 |attenuation_coefficient_of_photosynthetic_radiative_flux|m-1||
