@@ -6,7 +6,7 @@ Externally maintained biogeochemical models can often be found in public code re
 
 ## Available models
 
-Note: this is a non-exhaustive list, as people developing FABM models are not in any way required to advertise them. If you have developed a FABM-based biogeochemical model that you would like to see listed here, please let us know on [the `fabm-users` mailing list](Support) or at jorn@bolding-bruggeman.com.
+Note: this is a non-exhaustive list, as people developing FABM models are not in any way required to advertise them. If you have developed a FABM-based biogeochemical model that you would like to see listed here, please let us know at [Discussions](../discussions) or at jorn@bolding-bruggeman.com.
 
 | Name | Features | Availability | Reference |
 | --- | --- | --- | --- |
