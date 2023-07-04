@@ -37,3 +37,34 @@ cmake_opts=<CMAKE-OPTIONS>
 
 ## Host access to biogeochemical parameters
 
+You can enumerate all active model instances and their parameters like this:
+
+
+```Fortran
+type (type_model_list_node), pointer :: instance
+type (type_key_value_pair),  pointer :: pair
+
+! Get pointer to the first model instance
+instance => model%root%children%first
+
+do while (associated(instance))
+   if (instance%model%user_created) then
+      print *, 'Instance ', trim(instance%model%name)
+      pair => instance%model%parameters%first
+      do while (associated(pair))
+         select type (value => pair%value)
+         class is (type_real_setting)
+            print *, '  ', trim(pair%name), ': ', value%pvalue
+         class is (type_integer_setting)
+            print *, '  ', trim(pair%name), ': ', value%pvalue
+         class is (type_logical_setting)
+            print *, '  ', trim(pair%name), ': ', value%pvalue
+         class is (type_string_setting)
+            print *, '  ', trim(pair%name), ': ', value%pvalue
+         end select
+         pair => pair%next
+      end do
+   end if
+   instance => instance%next
+end do
+```
