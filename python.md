@@ -45,7 +45,6 @@ for variable in model.state_variables:
 ## Run a simulation
 
 ```python
-import numpy as np
 import scipy.integrate
 from matplotlib import pyplot
 import pyfabm
@@ -68,8 +67,7 @@ def dy(t, y):
     return model.getRates()
 
 # Time-integrate over one year (note: FABM's internal time unit is seconds!)
-t = np.arange(0, 365.0, 1) * 86400
-result = scipy.integrate.solve_ivp(dy, [t[0], t[-1]], model.state, t_eval=t)
+result = scipy.integrate.solve_ivp(dy, [0.0, 365.0 * 86400], model.state)
 
 # Plot results
 fig, ax = pyplot.subplots()
