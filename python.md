@@ -38,14 +38,14 @@ These can be found at [`<FABMDIR>/testcases/python`](../tree/master/testcases/py
 
 ```python
 import pyfabm
-model = pyfabm.Model('fabm.yaml')
+model = pyfabm.Model("fabm.yaml")
 for variable in model.state_variables:
-   print('  %s = %s (%s)' % (variable.name, variable.long_name, variable.units))
+   print(f"  {variable.name} = {variable.long_name} ({variable.units})")
 ```
 ## Run a simulation
 
 ```python
-import numpy
+import numpy as np
 import scipy.integrate
 import pyfabm
 
@@ -58,22 +58,23 @@ model.dependencies['surface_downwelling_photosynthetic_radiative_flux'].value = 
 model.dependencies['downwelling_photosynthetic_radiative_flux'].value = 25.
 
 # Verify the model is ready to be used
-assert model.start(), 'One or more model dependencies have not been fulfilled.'
+assert model.start(), "One or more model dependencies have not been fulfilled."
 
 # Time derivative
-def dy(y, t0):
+def dy(t, y):
     model.state[:] = y
     return model.getRates()
 
-# Time-integrate over 200 days (note: FABM's internal time unit is seconds!)
-t = numpy.linspace(0, 200., 100)
-y = scipy.integrate.odeint(dy, model.state, t*86400)
+# Time-integrate over one year (note: FABM's internal time unit is seconds!)
+t = np.arange(0, 365.0, 1) * 86400
+result = scipy.integrate.solve_ivp(dy, [t[0], t[-1]], model.state, t_eval=t)
 
 # Plot results
-import pylab
-pylab.plot(t, y)
-pylab.legend([variable.path for variable in model.state_variables])
-pylab.show()
+from matplotlib import pyplot
+fig, ax = pyplot.subplots()
+ax.plot(result.t / 86400, result.y.T)
+ax.legend([variable.path for variable in model.state_variables])
+pyplot.show()
 ```
 
 # Included utilities
