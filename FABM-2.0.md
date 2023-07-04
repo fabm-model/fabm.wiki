@@ -1,4 +1,4 @@
-**This page describes the upcoming FABM 2.0 release, which is curretnyl available from branch `2.0rc1`.**
+**This page describes the upcoming FABM 2.0 release, which is currently available from branch `2.0rc1`.**
 
 FABM 2.0 is in most respects a minor release, but it includes a few backward-incompatible changes that warrant a new version number.
 These changes are described here.
@@ -7,7 +7,7 @@ These changes are described here.
 
 FABM 2.0 drops support for older releases (from 5 years or more ago) of cmake, gfortran, and Python.
 This has enabled simplication and clean-up of the code. More details are available [here](https://github.com/fabm-model/fabm/issues/39).
-The minimum supported versions are:
+The minimum supported versions now are:
 
 * cmake 3.12
 * gfortran 5.1 (only relevant if you use gfortran; other Fortran compilers are also fine, e.g., Intel, Cray, AMD)
@@ -20,7 +20,7 @@ pyfabm is now installed using normal Python conventions:
 ```pip install <FABMDIR>```
 
 The replaces the old installation mechanism that started that required you to create a build directory, call cmake, and build te "install" target.
-Underneath, the pip-based installation still calls cmake. Therefore, you do sill need to have cmake and a Fortran commpiler installed.
+Underneath, the pip-based installation calls cmake. Therefore, you do still need to have cmake and a Fortran commpiler installed.
 If you want to customize cmake options (e.g., to customize FABM_INSTITUTES, or manually specify the Fortran compiler to use), the easiest way to do this is to create a file named `setup.cfg` in the toplevel FABM directory, with contents
 
 ```
