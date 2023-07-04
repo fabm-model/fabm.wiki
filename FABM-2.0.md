@@ -7,7 +7,7 @@ FABM 2.0 [drops support for very old (> 5 years) versions of cmake, gfortran and
 
 **Developers:** biogeochemical models will not require changes to support FABM 2.0. Host models only [require changes if they directly access the metadata or value of biogeochemical parameters](#host-access-to-biogeochemical-parameters), which is extremely rare.
 
-**General:** FABM 2.0 now respects the (undocumented) top-level `require_initialization` attribute in `fabm.yaml`: if this attribute is `true`, all state variables defined by a model instance must be given an initial value in the instance's `initialization` section. Missing values with trigger a runtime error message. Previous versions of FABM ignored the this attribute altogether. The consequence of this change is that some `fabm.yaml` files will need to be updated by:
+**General:** FABM 2.0 now respects the (undocumented) top-level `require_initialization` attribute in `fabm.yaml`: if this attribute is `true`, all state variables defined by a model instance must be given an initial value in the instance's `initialization` section. Missing values will trigger a runtime error message. Previous versions of FABM ignored the this attribute altogether. The consequence of this change is that some `fabm.yaml` files will need to be updated by:
 * adding missing initial values, or,
 * removing `require_initialization: true` (or setting it to `false`)
 
