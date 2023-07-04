@@ -22,7 +22,7 @@ pyfabm is now installed using normal Python conventions:
 
 ```pip install <FABMDIR>```
 
-The replaces the old installation mechanism that started that required you to create a build directory, call cmake, and build te "install" target.
+The replaces the old installation mechanism that required you to create a build directory, call cmake, and build the "install" target.
 Underneath, the pip-based installation calls cmake. Therefore, you do still need to have cmake and a Fortran commpiler installed.
 If you want to customize cmake options (e.g., [to customize `FABM_INSTITUTES`](Tips-and-tricks#speed-up-compilation-by-including-only-a-subset-of-biogeochemical-models), or manually specify the Fortran compiler to use), the easiest way to do this is to create a file named `setup.cfg` in the toplevel FABM directory, with contents
 
