@@ -30,6 +30,7 @@ Developer guide
 Updates
 
    * [FABM API 1.0](FABM-1.0)
+   * [FABM API 2.0](FABM-2.0)
 
 [Tips and tricks](Tips-and-tricks)  
 [Support](Support)  
