@@ -72,3 +72,5 @@ do while (associated(instance))
    instance => instance%next
 end do
 ```
+
+You can detect which FABM version is used at compile time: preprocessor symbol `_FABM_API_VERSION_`, defined in `fabm_version.h`, is 2 for FABM 2.0, 1 for FABM 1.0, and 0 for earlier versions. Based on the value of this symbol, you can stop compilation and tell users to upgrade, or activae different code paths.
