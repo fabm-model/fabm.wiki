@@ -1,7 +1,10 @@
 **This page describes the upcoming FABM 2.0 release, which is currently available from branch `2.0rc1`.**
 
 FABM 2.0 is in most respects a minor release, but it includes a few backward-incompatible changes that warrant a new version number.
-These changes are described here.
+
+**Users:** FABM 2.0 drops support for very old (> 5 years) versions of cmake, gfortran and Python. This is unlikely to cause problems, as production systems generally have newer version of eahc of these installed. users of pyfabm will need to adopt the new (simpler) instlaltion mechanism.
+
+**Developers:** biogeochemical models will not require chnages to support FABM 2.0. Host models only require changes if they directly access the metadata or value of biogeochemical parameters, which is extremely rare.
 
 ## Deprecation of cmake < 3.12, gfortran < 5, python < 3.7
 
