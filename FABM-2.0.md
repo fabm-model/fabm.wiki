@@ -13,6 +13,9 @@ The minimum supported versions now are:
 * gfortran 5.1 (only relevant if you use gfortran; other Fortran compilers are also fine, e.g., Intel, Cray, AMD)
 * Python 3.7 (only relevant if you use pyfabm)
 
+To verify if you meet these requirements, you can execute `cmake --version`,  `gfortran --version`,  `python --version`.
+(NB on some systems, the latest Python will be `python3` rather than `python`)
+
 ## Installation of pyfabm
 
 pyfabm is now installed using normal Python conventions:
