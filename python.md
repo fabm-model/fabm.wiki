@@ -47,6 +47,7 @@ for variable in model.state_variables:
 ```python
 import numpy as np
 import scipy.integrate
+from matplotlib import pyplot
 import pyfabm
 
 # Create model (loads fabm.yaml)
@@ -71,7 +72,6 @@ t = np.arange(0, 365.0, 1) * 86400
 result = scipy.integrate.solve_ivp(dy, [t[0], t[-1]], model.state, t_eval=t)
 
 # Plot results
-from matplotlib import pyplot
 fig, ax = pyplot.subplots()
 ax.plot(result.t / 86400, result.y.T)
 ax.legend([variable.path for variable in model.state_variables])
