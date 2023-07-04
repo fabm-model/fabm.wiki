@@ -54,8 +54,9 @@ model = pyfabm.Model()
 
 # Configure the environment
 # Note: the set of environmental dependencies depends on the loaded biogeochemical model.
-model.dependencies['surface_downwelling_photosynthetic_radiative_flux'].value = 50.
-model.dependencies['downwelling_photosynthetic_radiative_flux'].value = 25.
+model.cell_thickness = 10.0
+model.dependencies["surface_downwelling_photosynthetic_radiative_flux"].value = 50.0
+model.dependencies["downwelling_photosynthetic_radiative_flux"].value = 25.0
 
 # Verify the model is ready to be used
 assert model.start(), "One or more model dependencies have not been fulfilled."
