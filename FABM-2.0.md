@@ -31,5 +31,5 @@ If you want to customize cmake options (e.g., [to customize `FABM_INSTITUTES`](T
 cmake_opts=<CMAKE-OPTIONS>
 ```
 
-## Host access to biogoechemical parameters
+## Host access to biogeochemical parameters
 
