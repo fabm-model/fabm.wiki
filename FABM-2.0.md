@@ -1,6 +1,7 @@
 **This page describes the upcoming FABM 2.0 release, which is currently available from branch `2.0rc1`.**
 
 FABM 2.0 is in most respects a minor release, but it includes a few backward-incompatible changes that warrant a new major version number.
+These changes are described here, along with information on how to migrate to the new release.
 
 **Users:**
 FABM 2.0 [drops support for very old (> 5 years) versions of cmake, gfortran and Python](#deprecation-of-cmake--312-gfortran--5-python--37). This is unlikely to cause problems, as most production systems have newer version of these packages installed. Users of pyfabm will need to adopt [the new (simpler) installation mechanism](#pyfabm-installation).
