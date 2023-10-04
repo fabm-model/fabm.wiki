@@ -19,7 +19,7 @@ This has enabled simplication and clean-up of the code. More details are availab
 The minimum supported versions now are:
 
 * cmake 3.12
-* gfortran 5.1 (only relevant if you use gfortran; other Fortran compilers are also fine, e.g., Intel, Cray, AMD)
+* gfortran 5.1 (only relevant if you use gfortran; other Fortran compilers are also fine, e.g., Intel, Cray, AMD, NVIDIA)
 * Python 3.7 (only relevant if you use pyfabm)
 
 To verify if your system meet these requirements, you can execute `cmake --version`,  `gfortran --version`,  `python --version`.
