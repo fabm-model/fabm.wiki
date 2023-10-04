@@ -59,13 +59,13 @@ do while (associated(instance))
       do while (associated(pair))
          select type (value => pair%value)
          class is (type_real_setting)
-            print *, '  ', trim(pair%name), ': ', value%pvalue
+            print *, '  ', pair%name, ': ', value%pvalue
          class is (type_integer_setting)
-            print *, '  ', trim(pair%name), ': ', value%pvalue
+            print *, '  ', pair%name, ': ', value%pvalue
          class is (type_logical_setting)
-            print *, '  ', trim(pair%name), ': ', value%pvalue
+            print *, '  ', pair%name, ': ', value%pvalue
          class is (type_string_setting)
-            print *, '  ', trim(pair%name), ': ', value%pvalue
+            print *, '  ', pair%name, ': ', value%pvalue
          end select
          pair => pair%next
       end do
