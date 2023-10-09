@@ -30,8 +30,8 @@ force=1
 debug=1
 ```
 
-`cmake_opts` contains any additional options that will be passed to cmake.
-`force=1` specifies that the build diecotry neess to be be emptied before each build.
+In this example, `cmake_opts` contains any additional options that will be passed to cmake.
+`force=1` specifies that the build directory needs to be be emptied before each build.
 `debug=1` specifies that FABM should be built in debug mode instead of release mode.
 
 After the pyfabm package has been built and installed, you can access it from python by typing `import pyfabm`.
