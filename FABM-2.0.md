@@ -1,4 +1,4 @@
-**This page describes the upcoming FABM 2.0 release, which is currently available from branch `2.0rc1`.**
+**The changes described below were merged into the master branch on 9 October 2023.**
 
 FABM 2.0 is in most respects a minor release, but it includes a few backward-incompatible changes that warrant a new major version number.
 These changes are described here, along with information on how to migrate to the new release.
