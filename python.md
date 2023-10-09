@@ -88,14 +88,12 @@ pyplot.show()
 
 pyfabm comes with a number of utilities:
 
-* **fabm_complete_yaml.py** takes a FABM configuration (fabm.yaml) and adds descriptions of all parameters and variables (e.g., long names, units) in comments at the end of each line.
-* **fabm_describe_model.py** takes a FABM configuration (fabm.yaml) and writes out a list of all variables contained in the resulting model.
-* **fabm_evaluate.py** evaluates a FABM configuration (fabm.yaml) for a particular set of inputs (state variables, environmental dependencies). The values of these inputs can be provided in a YAML file with key: value pairs, in a NetCDF file or on the command line with `-v`/`--values`. This script can be used to diagnose model behaviour under circumstances that are known to cause problems, e.g., they crash 3D simulations.
-* **fabm_stress_test.py** takes a FABM configuration (fabm.yaml) and verifies that the resulting biogeochemical model returns valid derivatives under a wide variety of inputs (state variables, environmental dependencies). Different tests can be run, using either random values or extremes for inputs, and running randomized or exhaustive tests.
-
-`make install` puts all above utilities in [your script directory](https://www.python.org/dev/peps/pep-0370/). This directory may be already in your PATH: try running `fabm_complete_yaml.py -h` (Linux, Mac) or `fabm_complete_yaml -h` (Windows) on the command line. If this fails, you will need to add the script directory to your path. Typically, it is `~/.local/bin` on Linux and Mac, and `%APPDATA%\Python\<PYTHON_VERSION>\Scripts` on Windows.
+* **fabm_complete_yaml** takes a FABM configuration (fabm.yaml) and adds descriptions of all parameters and variables (e.g., long names, units) in comments at the end of each line.
+* **fabm_describe_model** takes a FABM configuration (fabm.yaml) and writes out a list of all variables contained in the resulting model.
+* **fabm_evaluate** evaluates a FABM configuration (fabm.yaml) for a particular set of inputs (state variables, environmental dependencies). The values of these inputs can be provided in a YAML file with key: value pairs, in a NetCDF file or on the command line with `-v`/`--values`. This script can be used to diagnose model behaviour under circumstances that are known to cause problems, e.g., they crash 3D simulations.
+* **fabm_stress_test** takes a FABM configuration (fabm.yaml) and verifies that the resulting biogeochemical model returns valid derivatives under a wide variety of inputs (state variables, environmental dependencies). Different tests can be run, using either random values or extremes for inputs, and running randomized or exhaustive tests.
 
 Each of the utilities can be run on the command line with `-h` as argument; this will list information about the script and its command line arguments.
 
-Should you wan to use these scripts as example of how to use pyfabm: they can be found at [`<FABMDIR>/src/drivers/python/pyfabm/utils`](../tree/master/src/drivers/python/pyfabm/utils). 
+Should you wan to use these scripts as example of how to use pyfabm: they can be found at [`<FABMDIR>/src/pyfabm/utils`](../tree/master/src/drivers/python/pyfabm/utils). 
 
