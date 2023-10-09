@@ -20,7 +20,7 @@ python -m pip install <FABMDIR>
 
 where `<FABMDIR>` is the path to the FABM source code.
 
-If needed, you can customize the installation by creating a new `setup.cfg` in the FABM source directory.
+If needed, you can customize the installation by creating a `setup.cfg` file in the FABM source directory.
 This file could contain, for instance,
 
 ```
