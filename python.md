@@ -10,24 +10,32 @@ First, obtain the FABM code from GitHub. You can either [download the latest off
 
 You will need:
 * [CMake](http://www.cmake.org), version 3.0 or later
-* Python 2.7 or Python 3.4 or later
-* [pip](https://pip.pypa.io) (installed by default with Python 2 &ge; 2.7.9 or Python 3 &ge; 3.4)
-* [wheel](https://pypi.org/project/wheel/) (install with `python -m pip install --user wheel`)
+* Python 3.7 or later
 
-On Linux-like systems, pyfabm is built and installed by creating a new directory for building the code, executing cmake with the path to the source code, and then running "make install". For instance:
+To install, open a command line terminal and execute:
 
-```bash
-mkdir -p ~/build/python-fabm
-cd ~/build/python-fabm
-cmake <FABMDIR>/src/drivers/python
-make install
+```
+pyhton -m pip install <FABMDIR>
 ```
 
-The above `make install` creates the pyfabm package within the build directory, packs it in [wheel format](https://www.python.org/dev/peps/pep-0427/), and then calls pip to install it (by default pyfabm is installed in the [per user site-packages directory](https://www.python.org/dev/peps/pep-0370/)). To skip the installation step, use `make all` instead of `make install`. You can then still import pyfabm if you first add the build directory to your Python path (`sys.path.insert(0, '<BUILDDIR>')`.
+where `<FABMDIR>` is the path to the FABM source code.
 
-CMake will try to locate your default Python interpreter to create the pyfabm wheel and call pip. If CMake does not select the correct Python interpreter, you will need to set the `PYTHON_EXECUTABLE` variable to the full path of your Python interpreter. To do so when using cmake on the command line, add `-DPYTHON_EXECUTABLE=<PYTHONPATH>`; when using cmake-gui or ccmake, edit this variable in the user interface, then configure and generate.
+If needed, you can customize the installation by creating a new `setup.cfg` in the FABM source directory.
+This file could contain, for instance,
 
-After the pyfabm package has been built and installed, you can access it from python by typing `import pyfabm`. Please try this before continuing.
+```
+[build_ext]
+cmake_opts=-DFABM_EXTRA_INSTITUTES=foo -DFABM_MOPS_BASE="<FOODIR>"
+force=1
+debug=1
+```
+
+`cmake_opts` contains any additional options that will be passed to cmake.
+`force=1` specifies that the build diecotry neess to be be emptied before each build.
+`debug=1` specifies that FABM should be built in debug mode instead of release mode.
+
+After the pyfabm package has been built and installed, you can access it from python by typing `import pyfabm`.
+Please try this before continuing.
 
 # Examples
 
