@@ -6,9 +6,9 @@ You can try pyfabm online without installing anything:
 
 # Build and install
 
-First, obtain the FABM code from GitHub. You can either [download the latest official release of the source code as a zip or tar.gz file](../releases), or [check out the current developer's version of the code from its git repository](..) (recommended!)
+First, [get the FABM source code](Obtaining-the-source-code).
 
-You will need:
+To build pyfabm, you will need:
 * [CMake](http://www.cmake.org), version 3.12 or later
 * Python 3.7 or later
 
