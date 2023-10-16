@@ -74,5 +74,8 @@ At the top-level, the file contains a single `instances` element. Below this, ac
 
 * Indentation is used to create a hierarchy of information, as in the Python programming language. Indentation can consist of spaces only - tabs are _not_ permitted.
 * The comment character in YAML is #. On any given line, everything after and including the first # symbol is ignored.
-* Values are formatted as follows: strings do not require quotation, numeric values (integers or real numbers) use the usual numeric formats, Boolean values must be either `true` or `false` (case-insensitive)
+* Values are formatted as follows:
+  * strings do not require quotation (FABM does _not_ support quoted strings, even though the YAML specification itself does)
+  * numeric values (integers or real numbers) use the usual numeric formats
+  * Boolean values must be either `true` or `false` (case-insensitive)
 
