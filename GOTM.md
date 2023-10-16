@@ -6,7 +6,7 @@ The [General Ocean Turbulence Model](http://www.gotm.net) is a 1D water column m
 
 ## Download code
 
-We recommend you use [the latest stable release of the GOTM source code](https://github.com/gotm-model/code/releases). Make sure you download the source code including submodules and extract the code to a directory of you choice. Alternatively, you can obtain the latest developers' version directly from GOTM's git repository: `git clone --recursive https://github.com/gotm-model/code.git gotm`. This puts the soruce code in a new `gotm` directory.
+We recommend you use [the latest stable release of the GOTM source code](https://github.com/gotm-model/code/releases). Make sure you then download the source code _including submodules_ and extract the code to a directory of you choice. Alternatively, you can obtain the latest developers' version directly from GOTM's git repository: `git clone --recursive https://github.com/gotm-model/code.git gotm`. This puts the soruce code in a new `gotm` directory.
 
 ## Build
 
