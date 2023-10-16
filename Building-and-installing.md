@@ -73,27 +73,31 @@ FABM's default compilation settings are fine for most applications. The followin
 
 We regularly test two methods of compiling FABM on Windows. One is based on the GNU Fortran compiler through the freely available [MinGW-w64](http://mingw-w64.sourceforge.net) compiler suite. The other uses Intel Visual Fortran in combination with Visual Studio (both commercial software).
 
-## MinGW-w64: GNU Fortran on Windows
+## GNU Fortran
 
-A step by step procedure for downloading, installing and configuring MinGW-w64 to compile FABM on Windows:
+Here we install all build tools, including a Fortran compiler, from scratch.
 
-1. To install MinGW-w64, [download](http://sourceforge.net/projects/mingw-w64/) and run the installer.
-    * Note: in some cases, you may already have [MinGW](http://www.mingw.org) or [MinGW-w64](http://mingw-w64.sourceforge.net) on your system. For instance, the Enthought Python Distribution and Enthought Canopy already come with MinGW (in their "Scripts" directory). These can be used as is. They may also be in your path (test by executing "mingw32-make"). If so, the next step may be skipped.
-2. Add the MinGW install directory to the PATH.
-    * To do so on Windows Vista/7: click Start, left-click your user picture in the top right-hand corner of the start menu, click "Change my environment variables". Then, if PATH is not listed among user variables, click the "New..." button, enter "PATH" for "Variable name", and "%PATH%;&lt;mingw_install_dir&gt;\bin" for the variable value. If the PATH variable exists already, select it, click the "Edit..." button, and add ";&lt;mingw_install_dir&gt;\bin" to the end of the variable value. Replace &lt;mingw_install_dir&gt; with the directory where you installed MinGW-w64.
-3. Start "CMake (cmake-gui)" (make sure you have [CMake](http://www.cmake.org) 3.0 or later installed first).
-4. Browse the 'Where is the source code' to the desired source directory (see e.g. the above quick start instructions)
-5. Browse the 'Where to build the binaries' - e.g. C:\Users\<user name>\build\fabm-0d (replace "fabm-0d" with a name that is appropriate for the driver you want to build FABM for). WARNING: some versions of CMake (e.g., 3.0.2) generate invalid makefiles for MinGW if the build directory is on a remote server (i.e., a path starting with \\\\); to avoid problems, place it on a local or mounted network drive instead.
-6. Click the "Configure" button. This first time you do this, CMake asks you to select a build system generator; choose "MinGW Makefiles" and press the "Finish" button.
-7. Now all configuration variables for the build system are listed. You can change these according to your preferences. After changing any variable, press the "Configure" button again - additional settings may appear.
-8. If all configuration variables are set correctly, and you have clicked the "Configure" button until no new (red-coloured) configuration variables appear, press the 'Generate' button. This creates the MinGW make files.
-9. Open a command prompt (run "cmd") and cd to the build directory (not the src directory!) defined above.
-10. Type and run "mingw32-make install". Notes:
-    * This install files in the directory indicated by the CMake variable `CMAKE_INSTALL_PREFIX`, shown in CMake-Gui.
-    * To speed up the build process, you can do a parallel build by providing the argument -j N to mingw32-make, with N being the number of parallel jobs. This number is typically set equal to the number of cores of the machine you build on.
-    * The installed files are specific to the currently selected source directory and CMake settings. If you want to build and install again with other settings, you have to go through steps 5-10 again. Typically, you would want to do so in a new, separate build directory.
-
-Whenever you update the FABM source code by pulling in the latest version from the git repository, you have to rerun "mingw32-make install" in all build directories. It is not needed to rerun CMake itself.
+1. Ensure you have Anaconda: look for "Anaconda prompt" in the start menu. If this does not exist, you can install [Miniconda](https://conda.io/projects/conda/en/stable/user-guide/install/windows.html).
+2. Open a command line terminal by clicking "Anaconda prompt" in the start menu.
+3. Create an isolated environment with cmake and the Fortran compiler by executing
+   ```
+   conda create -n fabm -c conda-forge cmake m2w64-gcc-fortran m2w64-make
+   ```
+4. Activate the new environment:
+   ```
+   conda activate fabm
+   ```
+5. Create a new, empty directory to build FABM in, and enter it. For instance:
+   ```
+   mkdir build
+   cd build
+   ```
+6. Build FABM:
+   ```
+   cmake <FABMDIR> -DFABM_HOST=<HOSTNAME> -G "MinGW Makefiles" -DCMAKE_Fortran_COMPILER=gfortran"
+   cmake --build .
+   ```
+   Here, `<FABMDIR>` is the directory with the FABM source code and `<HOSTNAME>` is the name of the host you want to build FABM for.
 
 ## Intel Visual Fortran and Visual Studio
 
