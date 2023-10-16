@@ -5,7 +5,7 @@
 You will need:
 
 1. The [FABM source code](Obtaining-the-source-code)
-2. [CMake](https://cmake.org) 3.0 or later
+2. [CMake](https://cmake.org) 3.12 or later
 3. A [supported Fortran compiler](#supported-compilers)
 
 If you are embedding FABM in a hydrodynamic model, that may have additional requirements of its own. Discussing these is beyond the scope of this guide. However, it is worth noting that all Fortran codes that are used in your application - the hydrodynamic model, FABM itself, and any dependencies with a Fortran component - typically need to be built with the same compiler. This is a particular concern for prebuilt dependencies that are distributed as binary. This often includes the [NetCDF](http://www.unidata.ucar.edu/software/netcdf) library used by numerous hydrodynamic models. It can be particularly difficult to source suitable NetCDF libraries on Windows. For Intel Visual Fortran on Windows, we therefore provide [pre-compiled NetCDF 3 libraries](/BoldingBruggeman/netcdf3/releases).
@@ -46,7 +46,7 @@ FABM needs a compiler that supports at least the Fortran 2003 standard. The foll
 
 |Compiler|Notes|
 |---|---|
-|[gfortran](http://gcc.gnu.org/wiki/GFortran) (part of GCC)|4.7 and up. For versions below 5.0, you need to run cmake with `-DFABM_USE_IEEE_ARITHMETIC=OFF`. For 8.x you need to run cmake with `-DFABM_USE_CONTIGUOUS=OFF`.|
+|[gfortran](http://gcc.gnu.org/wiki/GFortran) (part of GCC)|5 and up. For 8.x you need to run cmake with `-DFABM_USE_CONTIGUOUS=OFF`.|
 |[Intel Fortran](https://software.intel.com/en-us/fortran-compilers)|12.1 and up|
 |Cray Fortran|8.3.4 and up; earlier versions might work but have not been tested|
 |[PGI Fortran](https://www.pgroup.com/products/community.htm)|18.10 and up; earlier versions might work but have not been tested. For some versions (at least 18.10) you may need to set `-DFABM_USE_DO_CONCURRENT=OFF`|
