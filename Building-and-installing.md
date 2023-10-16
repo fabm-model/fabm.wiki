@@ -110,8 +110,8 @@ Whenever you update the FABM source code (for instance, by pulling in the latest
 
    These are all freely available.
 2. Start "CMake (cmake-gui)" from the start menu.
-3. Set 'Where is the source code' to the directory with the FABM source code.
-4. Set 'Where to build the binaries' to an empty directory where FABM is to be built.
+3. Set "Where is the source code" to the directory with the FABM source code.
+4. Set "Where to build the binaries" to an empty directory where FABM is to be built.
 5. Click the "Configure" button. This first time you do this, CMake asks you to select a build system generator; select your version of Visual Studio and press OK.
 6. Now all configuration variables for the build system are listed and you can change them according to your preferences. After changing any variable, press the "Configure" button again - additional settings may appear.
 7. If all configuration variables are set correctly and you have clicked the "Configure" button until no new (red-colored) configuration variables appear, click the "Generate" button. This creates the Visual Studio solution.
