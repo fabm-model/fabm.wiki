@@ -103,8 +103,6 @@ Whenever you update the FABM source code (for instance, by pulling in the latest
 
 ## Intel Visual Fortran and Visual Studio
 
-If you have [Intel Visual Fortran](https://software.intel.com/en-us/fortran-compilers) with Visual Studio integration, you can use this to build FABM. Step by step:
-
 1. Ensure you have:
    * [CMake](http://www.cmake.org) 3.12 or later
    * [Microsoft Visual Studio](https://visualstudio.microsoft.com/vs/community/)
@@ -120,7 +118,7 @@ If you have [Intel Visual Fortran](https://software.intel.com/en-us/fortran-comp
 8. Click the "Open Project" button to open the generated solution in Visual Studio.
 9. To build and install the FABM libraries, right-click the "INSTALL" project in the solution explorer, and choose "Build" (if you only want to build, choose "Build", "Build Solution" in the top menu).
 
-Whenever you update the FABM source code (for instance, by pulling in the latest version from the git repository), you can re-open CMake, select the original build directory, and click "Configure", followed by "Generate". After that, you can rebuild (step 9 above) to update your FABM library.
+Whenever you update the FABM source code (for instance, by pulling in the latest version from the git repository), re-open CMake, select the original build directory and continue from step 5 above.
 
 # Step by step: Linux and Mac OS
 
