@@ -9,7 +9,7 @@ You can try pyfabm online without installing anything:
 First, [get the FABM source code](Obtaining-the-source-code).
 
 To build pyfabm, you will need:
-* [CMake](http://www.cmake.org), version 3.12 or later
+* [CMake](http://www.cmake.org) 3.12 or later
 * Python 3.7 or later
 
 To install, open a command line terminal and execute:
