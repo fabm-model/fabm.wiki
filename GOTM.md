@@ -8,6 +8,8 @@ The [General Ocean Turbulence Model](http://www.gotm.net) is a 1D water column m
 
 We recommend you use [the latest stable release of the GOTM source code](https://github.com/gotm-model/code/releases). Make sure you then download the source code _including submodules_ and extract the code to a directory of you choice. Alternatively, you can obtain the latest developers' version directly from GOTM's git repository: `git clone --recursive https://github.com/gotm-model/code.git gotm`. This puts the source code in a new `gotm` directory.
 
+Note that GOTM already comes with FABM; there is no need to get and build the FABM source code separately.
+
 ## Build
 
 To build GOTM, make sure you have [CMake](http://www.cmake.org) 3.12 or higher and [a supported Fortran compiler](Building-and-installing#supported-compilers). Then follow our [platform-specific instructions for running CMake](Building-and-installing); as source code directory, specify the directory where you clone GOTM (`gotm` in the above).
