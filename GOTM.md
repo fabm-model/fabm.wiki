@@ -12,7 +12,7 @@ Note that GOTM already comes with FABM; there is no need to get and build the FA
 
 ## Build
 
-To build GOTM, make sure you have [CMake](http://www.cmake.org) 3.12 or higher and [a supported Fortran compiler](Building-and-installing#supported-compilers). Then follow our [platform-specific instructions for running CMake](Building-and-installing); as source code directory, specify the directory where you clone GOTM (`gotm` in the above).
+To build GOTM, make sure you have [CMake](http://www.cmake.org) 3.12 or higher and [a supported Fortran compiler](Building-and-installing#supported-compilers). Then follow our [platform-specific instructions for running CMake](Building-and-installing).
 
 On Linux-like systems, building is typically achieved by executing something like:
 
