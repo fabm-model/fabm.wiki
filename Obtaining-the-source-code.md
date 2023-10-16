@@ -2,7 +2,7 @@ FABM code and test cases are available from [GitHub](https://github.com/fabm-mod
 
 ## Command line
 
-On most Linux-like systems (UNIX/Linux/Mac OS X), a Git client is already installed. On Windows, you can install [Git for Windows](https://gitforwindows.org).
+On most Linux-like systems (Linux/Mac), a Git client is already installed. On Windows, you can install [Git for Windows](https://gitforwindows.org).
 
 You can then obtain the FABM source code systems by opening a terminal window (Windows: command prompt) and executing: 
 
