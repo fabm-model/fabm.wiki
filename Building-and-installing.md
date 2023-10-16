@@ -116,7 +116,7 @@ If you have [Intel Visual Fortran](https://software.intel.com/en-us/fortran-comp
 4. Set 'Where to build the binaries' to an empty directory where FABM is to be built.
 5. Click the "Configure" button. This first time you do this, CMake asks you to select a build system generator; select your version of Visual Studio and press OK.
 6. Now all configuration variables for the build system are listed and you can change them according to your preferences. After changing any variable, press the "Configure" button again - additional settings may appear.
-7. If all configuration variables are set correctly and you have clicked the "Configure" button until no new (red-colored) configuration variables appear, click the 'Generate' button. This creates the Visual Studio solution.
+7. If all configuration variables are set correctly and you have clicked the "Configure" button until no new (red-colored) configuration variables appear, click the "Generate" button. This creates the Visual Studio solution.
 8. Click the "Open Project" button to open the generated solution in Visual Studio.
 9. To build and install the FABM libraries, right-click the "INSTALL" project in the solution explorer, and choose "Build" (if you only want to build, choose "Build", "Build Solution" in the top menu).
 
