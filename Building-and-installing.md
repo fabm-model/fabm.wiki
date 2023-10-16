@@ -99,22 +99,28 @@ Here we install all build tools, including a Fortran compiler, from scratch.
    ```
    Here, `<FABMDIR>` is the directory with the FABM source code and `<HOSTNAME>` is the name of the host you want to build FABM for.
 
+Whenever you update the FABM source code (for instance, by pulling in the latest version from the git repository), you can go back to your original build directory and rerun `cmake --build .` to update your FABM library.
+
 ## Intel Visual Fortran and Visual Studio
 
 If you have [Intel Visual Fortran](https://software.intel.com/en-us/fortran-compilers) with Visual Studio integration, you can use this to build FABM. Step by step:
 
-1. Start "CMake (cmake-gui)" (make sure you have [CMake](http://www.cmake.org) 3.0 or later installed first).
-2. Browse the 'Where is the source code' to the desired source directory. This is the root of the FABM repository when building FABM as library.
-3. Browse the 'Where to build the binaries' - e.g. C:\Users\<user name>\build\fabm-0d (replace "fabm-0d" with a name that is appropriate for the driver you want to build FABM for).
-4. Click the "Configure" button. This first time you do this, CMake asks you to select a build system generator; select your version of Visual Studio and press OK. Note that Visual Studio build system are generated either for 32-bit builds or for 64-bit architectures (the latter have Win64 appended to the generator name). You can choose either, with the following constraints:
-    * If you want to build FABM's python driver, it must be built for the same architecture used by your Python installation. If your python is 32-bit, select generator "Visual Studio &lt;some number and year&gt;". If your python is 64-bit, select "Visual Studio &lt;some number and year&gt; Win64". 
-    * If you want to build GOTM or FABM's 0d driver with NetCDF support, it is easiest to use the NetCDF libraries that come with GOTM (that's the default). These are 32-bit, so you then need to select a 32-bit generator.
-5. Now all configuration variables for the build system are listed and you can change them according to your preferences. After changing any variable, press the "Configure" button again - additional settings may appear.
-6. If all configuration variables are set correctly, and you have clicked the "Configure" button until no new (red-coloured) configuration variables appear, press the 'Generate' button. This creates the Visual Studio solution and projects.
-7. Open Visual Studio, and open the solution (<PROJECTNAME>.sln) that CMake has created in the build directory chosen in CMake.
-8. To build and install the FABM libraries, right-click the "INSTALL" project in the solution explorer, and choose "Build" (if you only want to build, choose "Build", "Build Solution" in the top menu).
+1. Ensure you have:
+   * [CMake](http://www.cmake.org) 3.12 or later
+   * [Microsoft Visual Studio](https://visualstudio.microsoft.com/vs/community/)
+   * [the Intel Fortran Compiler](https://www.intel.com/content/www/us/en/developer/articles/tool/oneapi-standalone-components.html#fortran)  
 
-Whenever you update the FABM source code by pulling in the latest version from the git repository, we advise that you re-open CMake, select the original build directory, and click Configure, followed by Generate. After that, you can choose "Build" in Visual Studio, which should then recompile any updated files.
+   These are all freely available.
+2. Start "CMake (cmake-gui)" from the start menu.
+3. Set 'Where is the source code' to the directory with the FABM source code.
+4. Set 'Where to build the binaries' to an empty directory where FABM is to be built.
+5. Click the "Configure" button. This first time you do this, CMake asks you to select a build system generator; select your version of Visual Studio and press OK.
+6. Now all configuration variables for the build system are listed and you can change them according to your preferences. After changing any variable, press the "Configure" button again - additional settings may appear.
+7. If all configuration variables are set correctly and you have clicked the "Configure" button until no new (red-colored) configuration variables appear, click the 'Generate' button. This creates the Visual Studio solution.
+8. Click the "Open Project" button to open the generated solution in Visual Studio.
+9. To build and install the FABM libraries, right-click the "INSTALL" project in the solution explorer, and choose "Build" (if you only want to build, choose "Build", "Build Solution" in the top menu).
+
+Whenever you update the FABM source code (for instance, by pulling in the latest version from the git repository), you can re-open CMake, select the original build directory, and click "Configure", followed by "Generate". After that, you can rebuild (step 9 above) to update your FABM library.
 
 # Step by step: Linux and Mac OS
 
@@ -141,3 +147,5 @@ Here we install all build tools, including a Fortran compiler, from scratch.
    cmake --build .
    ```
    Here, `<FABMDIR>` is the directory with the FABM source code and `<HOSTNAME>` is the name of the host you want to build FABM for.
+
+Whenever you update the FABM source code (for instance, by pulling in the latest version from the git repository), you can go back to your original build directory and rerun `cmake --build .` to update your FABM library.
