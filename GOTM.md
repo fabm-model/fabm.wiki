@@ -6,21 +6,11 @@ The [General Ocean Turbulence Model](http://www.gotm.net) is a 1D water column m
 
 ## Download code
 
-We recommend you use the latest (developer's) version of the GOTM source code. This can be obtained from [its Git repository](https://github.com/gotm-model/code):
-
-```bash
-git clone https://github.com/gotm-model/code.git gotm
-cd gotm
-git submodule update --init --recursive
-```
-
-This will create a new `gotm` directory with the GOTM source code. For details see [the GOTM website](http://www.gotm.net). The `git submodule` command is needed to pull in additional code bases that GOTM depends on, including FABM itself.
-
-Note that if you intend to use gotm-lake, that is, GOTM with support for inflows, outflows and hypsograph, you will need to switch to the "lake" branch after cloning the GOTM repository. To do so, execute `git checkout lake` from within the gotm directory.
+We recommend you use [the latest stable release of the GOTM source code](https://github.com/gotm-model/code/releases). Make sure you download the source code including submodules and extract the code to a directory of you choice. Alternatively, you can obtain the latest developers' version directly from GOTM's git repository: `git clone --recursive https://github.com/gotm-model/code.git gotm`. This puts the soruce code in a new `gotm` directory.
 
 ## Build
 
-To build GOTM, make sure you have [CMake](http://www.cmake.org) 3.0 or higher and [a supported Fortran compiler](Building-and-installing#supported-compilers). Then follow our [platform-specific instructions for running CMake](Building-and-installing); as source code directory, specify the directory where you clone GOTM (`gotm` in the above).
+To build GOTM, make sure you have [CMake](http://www.cmake.org) 3.12 or higher and [a supported Fortran compiler](Building-and-installing#supported-compilers). Then follow our [platform-specific instructions for running CMake](Building-and-installing); as source code directory, specify the directory where you clone GOTM (`gotm` in the above).
 
 On Linux-like systems, building is typically achieved by executing something like:
 
