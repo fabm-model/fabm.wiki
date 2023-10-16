@@ -71,7 +71,7 @@ FABM's default compilation settings are fine for most applications. The followin
 
 # Step by step: Windows
 
-We regularly test two methods of compiling FABM on Windows. One is based on the GNU Fortran compiler through the freely available [MinGW-w64](http://mingw-w64.sourceforge.net) compiler suite. The other uses Intel Visual Fortran in combination with Visual Studio (both commercial software).
+We regularly test two methods of compiling FABM on Windows. One is based on the GNU Fortran compiler available through Anaconda. The other uses Intel Visual Fortran in combination with Visual Studio.
 
 ## GNU Fortran
 
@@ -94,7 +94,7 @@ Here we install all build tools, including a Fortran compiler, from scratch.
    ```
 6. Build FABM:
    ```
-   cmake <FABMDIR> -DFABM_HOST=<HOSTNAME> -G "MinGW Makefiles" -DCMAKE_Fortran_COMPILER=gfortran"
+   cmake <FABMDIR> -DFABM_HOST=<HOSTNAME> -G "MinGW Makefiles" -DCMAKE_Fortran_COMPILER=gfortran
    cmake --build .
    ```
    Here, `<FABMDIR>` is the directory with the FABM source code and `<HOSTNAME>` is the name of the host you want to build FABM for.
