@@ -79,7 +79,7 @@ Here we install all build tools, including a Fortran compiler, from scratch.
 
 1. Ensure you have Anaconda: look for "Anaconda prompt" in the start menu. If this does not exist, you can install [Miniconda](https://conda.io/projects/conda/en/stable/user-guide/install/windows.html).
 2. Open a command line terminal by clicking "Anaconda prompt" in the start menu.
-3. Create an isolated environment with cmake and the Fortran compiler by executing
+3. Create an isolated environment with all necessary build tools by executing
    ```
    conda create -n fabm -c conda-forge cmake m2w64-gcc-fortran m2w64-make
    ```
