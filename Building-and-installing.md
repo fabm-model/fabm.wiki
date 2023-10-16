@@ -77,7 +77,7 @@ We regularly test two methods of compiling FABM on Windows. One is based on the 
 
 Here we install all build tools, including a Fortran compiler, from scratch.
 
-1. Ensure you have Anaconda: look for "Anaconda prompt" in the start menu. If this does not exist, you can install [Miniconda](https://conda.io/projects/conda/en/stable/user-guide/install/windows.html).
+1. Ensure you have Anaconda: look for "Anaconda prompt" in the start menu. If this does not exist, you can install [Miniconda](https://conda.io/projects/conda/en/stable/user-guide/install/windows.html) (no administrator permissions required).
 2. Open a command line terminal by clicking "Anaconda prompt" in the start menu.
 3. Create an isolated environment with all necessary build tools by executing
    ```
@@ -118,145 +118,26 @@ Whenever you update the FABM source code by pulling in the latest version from t
 
 # Step by step: Linux and Mac OS
 
-To check whether you have [CMake](http://www.cmake.org) installed, try executing `cmake --version`. If cmake is available, this command will also show its version number. Check this; you need 3.0 or higher. If `cmake` returns "command not found", cmake will need to be [installed first](https://cmake.org/install/) - this is generally easy, as CMake has no external dependencies.
+Here we install all build tools, including a Fortran compiler, from scratch.
 
-When using cmake, building happens in three phases: First you create a build configuration, then you build the source code, and finally you install it.
-
-## Creating a build configuration
-
-A build configuration is placed in a separate directory. The location of this directory is not relevant to either FABM or any host models that depend on FABM - it is your choice only. Whatever directory you choose, make sure that it is empty!
-
-CMake advocates 'out of source' builds. Here we create a FABM specific build directory in `$HOME`:
-
-```bash
-cd
-mkdir -p build/fabm
-cd build/fabm
-```
- 
-When you are in the directory where you want FABM to build, you run `cmake` with two arguments:
-
-* The path to the FABM source code. This is the root of the FABM repository.
-* The host to compile FABM for. This is specified by adding argument `-DFABM_HOST=<HOSTNAME>`, where `<HOSTNAME>` must match the name of one of the directories in src/drivers, e.g., mom5, fvcom, roms.
-
-Thus, if you have created the build directory as above, you can do:
-
-```bash
-# In the build directory:
-cmake <FABMDIR> -DFABM_HOST=mom5
-```
-
-This creates a set of make files that can be used to build FABM. 
-
-The build configuration can be customized by providing additional arguments to cmake:
-
-* CMake will do its best to detect a suitable Fortran compiler. If this fails, or if you want to manually specify another compiler, you can do so by adding `-DCMAKE_Fortran_COMPILER=<COMPILER>` in the call to cmake. Here, `<COMPILER>` is the Fortran compiler executable. We have found this to be necessary on Cray systems that use the `ftn` compiler wrapper scripts; specifying `-DCMAKE_Fortran_COMPILER=ftn` then assures the compiler is found.
-* By default, FABM is compiled as "release" version. That is, compiled code will be optimized to maximize performance and it will not contain debug information. If you instead want to compile a "debug" version, add argument `-DCMAKE_BUILD_TYPE=Debug`.
-* The build configuration defines where the compiled FABM files will be installed. By default, this is `~/local/fabm/<HOSTNAME>`, under which `lib` and `include` subdirectories will be created. If you want to change the installation directory, you can do so by adding `-DCMAKE_INSTALL_PREFIX=<PATH>` in the call to cmake. Here, `<PATH>` is the directory where the FABM files (include files, libraries) for the currently selected host should be installed.
-
-## Building
-
-After cmake has created your build configuration, building the code is usually easy:
-
-```bash
-make
-```
-
-This builds the FABM libraries (and for some hosts, executables). These are placed in the build configuration directory.
-
-## Installing
-
-Installation copies all files associated with FABM (libraries, Fortran module files) to their appropriate locations. This is done by executing:
-
-```bash
-make install
-```
-
-# Building FABM with multiple compilers
-
-The default installation directory of FABM (e.g., `~/local/fabm/<HOSTNAME>`) does not reference the name of the Fortran compiler used. Therefore, builds with different compilers will install in the same directory. If you consecutively build and install FABM with different Fortran compilers, only the final build/install will be left in the installation directory.
-
-If you want to provide simultaneous access to FABM versions built with different compilers (e.g., an ifort version and  gfortran version), this can be achieved by explicitly specifying the installation path with `-DCMAKE_INSTALL_PREFIX=<PATH>` in the call to cmake. Here, `<PATH>` is the directory where FABM should be installed. For instance, you could create separate build directories for ifort and gfortran builds, and run cmake with `-DCMAKE_INSTALL_PREFIX=~/local/fabm-gfortran/<HOSTNAME>` in the former, and cmake with `-DCMAKE_INSTALL_PREFIX=~/local/fabm-ifort/<HOSTNAME>` in the latter.
-
-A similar strategy can be used to provide simultaneous access to FABM versions with different build types, e.g., Release, Debug. In that case you would specify `-DCMAKE_INSTALL_PREFIX` and `-DCMAKE_BUILD_TYPE`.
-
-### Tips
-Below are two scripts that will configure and keep hosts 0d, gotm and python up to date for ifort and gfortran compilers. The script can very easy be modified according to other needs. Providing the command line argument 'clean' will not build but clean all targets.
-Putting the script in e.g. ~/build/fabm a simple '. ./build_all' will keep FABM updated.
-Note that NetCDF specific settings are obtained through nf-config - which most be in the path and properly invoked according to the chosen Fortran compiler. These scripts are only provided as inspiration.
-
-configure_all
-
-```bash
-#!/bin/sh
-
-# This script relies on environment variables:
-# * FABMDIR must be set to the path to the FABM source code
-# * GOTMDIR must be set to the path to the [GOTM](https://github.com/gotm-model/code) source code
-# Alternatively, you can set both these variables here.
-
-compilers="gfortran ifort"
-
-# 0d
-host=0d
-cd $host
-for compiler in $compilers; do
-   cd $compiler
-   cmake $FABMDIR -DCMAKE_Fortran_COMPILER=$compiler -DFABM_HOST=$host -DGOTM_BASE=$GOTMDIR
-   cd ..
-done
-cd ..
-
-# gotm
-host=gotm
-cd $host
-for compiler in $compilers; do 
-   cd $compiler
-   cmake $FABMDIR -DCMAKE_Fortran_COMPILER=$compiler -DFABM_HOST=$host
-   cd .. 
-done
-cd .. 
-
-# python
-host=python
-cd $host
-cmake $FABMDIR -DCMAKE_Fortran_COMPILER=$compiler -DFABM_HOST=$host
-cd ..
-```
-
-build_all
-
-```bash
-#!/bin/sh
-
-old=`pwd`
-cd ~/FABM/fabm-git
-git pull
-cd $old
-
-if [ "$1" != "" ]; then
-   action=$1
-   echo "doing a "$action 
-else
-   action=install
-fi
-
-np=-j8
-
-compilers="gfortran ifort"
-hosts="0d gotm"
-
-for host in $hosts; do
-  cd $host
-   for compiler in $compilers; do
-      cd $compiler
-      make $np $action
-      cd ..
-   done
-   cd ..
-done
-
-cd python
-make $np $action
-cd ..
-```
+1. Open a command line terminal
+2. Ensure you have Anaconda: execute `conda --version`. If this fails, you can install [Miniconda](https://docs.conda.io/projects/miniconda/en/latest/miniconda-install.html) (no root privileges required)
+3. Create an isolated environment with all necessary build tools by executing
+   ```
+   conda create -n fabm -c conda-forge cmake fortran-compiler
+   ```
+4. Activate the new environment:
+   ```
+   conda activate fabm
+   ```
+5. Create a new, empty directory to build FABM in, and enter it. For instance:
+   ```
+   mkdir build
+   cd build
+   ```
+6. Build FABM:
+   ```
+   cmake <FABMDIR> -DFABM_HOST=<HOSTNAME>
+   cmake --build .
+   ```
+   Here, `<FABMDIR>` is the directory with the FABM source code and `<HOSTNAME>` is the name of the host you want to build FABM for.
