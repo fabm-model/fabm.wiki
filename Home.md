@@ -2,7 +2,7 @@
 
 The Framework for Aquatic Biogeochemical Models (FABM) is a Fortran 2003 programming framework for biogeochemical models of marine and freshwater systems. It acts as match maker between a wide range of hydrodynamic and biogeochemical models, developed by research groups all over the world.
 
- FABM makes it possible to develop biogeochemical models as a set of stand-alone, process-specific modules. These can be combined at runtime to create custom-tailored models. This approach has been adopted to implement several large ecosystem models in FABM, including [ERSEM](http://ersem.com), (BFM)[http://www.bfm-community.eu/], [PISCES](https://www.pisces-community.org) (marine),
+ FABM makes it possible to develop biogeochemical models as a set of stand-alone, process-specific modules. These can be combined at runtime to create custom-tailored models. This approach has been adopted to implement several large ecosystem models in FABM, including [ERSEM](http://ersem.com), [BFM](http://www.bfm-community.eu), [PISCES](https://www.pisces-community.org) (marine),
  and [PCLake](https://projects.au.dk/wet/for-developers/) (freshwater). FABM has also been used to model suspended sediment, redox chemistry, microplastics, seagrass, [spectrally resolved irradiance](https://doi.org/10.5281/zenodo.4594276) and structured populations of [fish](https://doi.org/10.5281/zenodo.4593394) and bivalves.
 
 ![FABM](wiki/images/hosts_and_bgc_small.png)
