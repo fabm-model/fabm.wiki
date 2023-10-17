@@ -14,31 +14,36 @@ If you are embedding FABM in a hydrodynamic model, that may have additional requ
 
 *Before you begin:* if your target host is listed in the right-hand panel under "User guide", "Specific hosts", then start there as custom installation instructions are usually available. The following instructions show how to build FABM as a library, which can then be linked against when building the host itself.
 
-FABM uses a build system based on [CMake](http://www.cmake.org). CMake in turn generates platform-specific build systems, for instance makefiles on Linux, and Visual Studio solutions on Windows.
+FABM uses [CMake](http://www.cmake.org) to generate platform-specific build systems, for instance makefiles on Linux, and Visual Studio solutions on Windows. These quickstart instructions assume you already have CMake and a Fortran compiler installed. If this is not the case, take a look at the step-by-step instructions for [Linux and Mac](#step-by-step-linux-and-mac-os) or for [Windows](#step-by-step-windows).
 
-### Linux
+### Command line (Linux, Mac, Windows)
 
-```bash
-mkdir -p ~/build/fabm
-cd ~/build/fabm
-cmake <FABMDIR> -DFABM_HOST=<HOSTNAME>
-make install
-```
+1. Create an empty directory to build in and enter it:
+   ```bash
+   mkdir build
+   cd build
+2. Generate the build configuration:
+   ```
+   cmake <FABMDIR> -DFABM_HOST=<HOSTNAME>
+   ```
+   `<FABMDIR>` is the path to the directory with FABM source code. `<HOSTNAME>` is the name of the host that FABM is built for; it must match the name of one of the subdirectories under [`<FABMDIR>/src/drivers`](/fabm-model/fabm/tree/master/src/drivers).
+   CMake will try to auto-detect your Fortran compiler and tell you which one it has selected. If this is not the right one, override it by adding `-DCMAKE_Fortran_COMPILER=<COMPILER_EXECUTABLE>` in the call to cmake.
+3. Build and install FABM
+   ```
+   cmake --build . --target install
+   ```
+   This will create the FABM library and necessary include files at `~/local/fabm/<HOSTNAME>` on Linux and Mac, and at `%LOCALAPPDATA%\fabm\<HOSTNAME>` on Windows.
 
-This will create the FABM library and necessary include files at `~/local/fabm/<HOSTNAME>`.
+### CMake-GUI (typically on Windows)
 
-In the above, `<FABMDIR>` is the path to the directory with FABM source code. `<HOSTNAME>` is the name of the host that FABM is built for; it must match the name of one of the subdirectories under [`<FABMDIR>/src/drivers`](/fabm-model/fabm/tree/master/src/drivers). Cmake will try to auto-detect your Fortran compiler and tell you which one it has selected. If this is not the right one, override it by adding `-DCMAKE_Fortran_COMPILER=<COMPILER_EXECUTABLE>` in the call to cmake. Step-by-step instructions can be found [below](#step-by-step-linux-and-mac-os).
-
-### Windows
-
-* open "CMake (cmake-gui)"
-* set "Where is the source code" to `<FABMDIR>` and pick an empty directory for "Where to build the binaries"
-* Click "Configure" and select a Fortran compiler
-* Set `FABM_HOST` to the name of the host (hydrodynamic model) you want to build FABM for
-* Click "Generate"
-* Go to your build directory and either open your solution file (if you picked Visual Studio as compiler) or run `make`
-
-Step-by-step instructions can be found [below](#step-by-step-windows).
+1. open "CMake (cmake-gui)"
+2. set "Where is the source code" to `<FABMDIR>` and pick an empty directory for "Where to build the binaries"
+3. Click "Configure" and select a Fortran compiler
+4. Set `FABM_HOST` to the name of the host (hydrodynamic model) you want to build FABM for
+5. Click "Generate"
+6. Build:
+   * If using Visual Studio on Windows, click "Open Project" to open the generated solution. Then right-click `INSTALL` and choose "Build all"
+   * Otherwise, close cmkae-gui and run `cmake --build . --target install`
 
 # Supported compilers
 
