@@ -99,14 +99,17 @@ Here we install all build tools, including a Fortran compiler, from scratch. For
    mkdir build
    cd build
    ```
-6. Build FABM:
+6. Generate the build configuration:
    ```
    cmake <FABMDIR> -DFABM_HOST=<HOSTNAME> -G "MinGW Makefiles" -DCMAKE_Fortran_COMPILER=gfortran
-   cmake --build .
    ```
    Here, `<FABMDIR>` is the directory with the FABM source code and `<HOSTNAME>` is the name of the host you want to build FABM for.
+7. Build and install:
+   ```
+   cmake --build . --target install
+   ```
 
-Whenever you update the FABM source code (for instance, by pulling in the latest version from the git repository), you can go back to your original build directory and rerun `cmake --build .` to update your FABM library.
+Whenever you update the FABM source code (for instance, by pulling in the latest version from the git repository), you can go back to your original build directory and repeat step 7 to update your FABM library.
 
 ## Intel Visual Fortran and Visual Studio
 
@@ -146,11 +149,14 @@ Here we install all build tools, including a Fortran compiler, from scratch.
    mkdir build
    cd build
    ```
-6. Build FABM:
+6. Generate the build configuration:
    ```
    cmake <FABMDIR> -DFABM_HOST=<HOSTNAME>
-   cmake --build .
    ```
    Here, `<FABMDIR>` is the directory with the FABM source code and `<HOSTNAME>` is the name of the host you want to build FABM for.
+7. Build and install:
+   ```
+   cmake --build . --target install
+   ```
 
-Whenever you update the FABM source code (for instance, by pulling in the latest version from the git repository), you can go back to your original build directory and rerun `cmake --build .` to update your FABM library.
+Whenever you update the FABM source code (for instance, by pulling in the latest version from the git repository), you can go back to your original build directory and repeat step 7 to update your FABM library.
