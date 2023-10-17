@@ -33,6 +33,7 @@ FABM uses [CMake](http://www.cmake.org) to generate platform-specific build syst
    cmake --build . --target install
    ```
    This will create the FABM library and necessary include files at `~/local/fabm/<HOSTNAME>` on Linux and Mac, and at `%LOCALAPPDATA%\fabm\<HOSTNAME>` on Windows.
+If you subsequently update the FABM source code, you only need to repeat step 3.
 
 ### CMake-GUI (typically on Windows)
 
