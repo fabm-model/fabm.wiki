@@ -2,19 +2,19 @@
 
 ## Prerequisites
 
-You will need:
+FABM is written in Fortran and uses CMake to generate platform-specific build configurations. Therefore, you will need:
 
 1. The [FABM source code](Obtaining-the-source-code)
 2. [CMake](https://cmake.org) 3.12 or later
 3. A [supported Fortran compiler](#supported-compilers)
+
+If you are starting on a system without cmake and/or a Fortran compiler, take a look at the step-by-step instructions for [Linux and Mac](#step-by-step-linux-and-mac-os) or for [Windows](#step-by-step-windows).
 
 If you are embedding FABM in a hydrodynamic model, that may have additional requirements of its own. Discussing these is beyond the scope of this guide. However, it is worth noting that all Fortran codes that are used in your application - the hydrodynamic model, FABM itself, and any dependencies with a Fortran component - typically need to be built with the same compiler. This is a particular concern for prebuilt dependencies that are distributed as binary. This often includes the [NetCDF](http://www.unidata.ucar.edu/software/netcdf) library used by numerous hydrodynamic models. It can be particularly difficult to source suitable NetCDF libraries on Windows. For Intel Visual Fortran on Windows, we therefore provide [pre-compiled NetCDF 3 libraries](/BoldingBruggeman/netcdf3/releases).
 
 ## Building and installing
 
 *Before you begin:* if your target host is listed in the right-hand panel under "User guide", "Specific hosts", then start there as custom installation instructions are usually available. The following instructions show how to build FABM as a library, which can then be linked against when building the host itself.
-
-FABM uses [CMake](http://www.cmake.org) to generate platform-specific build systems, for instance makefiles on Linux, and Visual Studio solutions on Windows. These quickstart instructions assume you already have CMake and a Fortran compiler installed. If this is not the case, take a look at the step-by-step instructions for [Linux and Mac](#step-by-step-linux-and-mac-os) or for [Windows](#step-by-step-windows).
 
 ### Command line (Linux, Mac, Windows)
 
