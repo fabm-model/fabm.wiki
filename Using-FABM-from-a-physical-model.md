@@ -1024,31 +1024,4 @@ do while (associated(instance))
    end if
    instance => instance%next
 end do
-
-
-
-use fabm_properties
-
-class (type_property), pointer :: property
-
-property => model%root%parameters%first
-do while (associated(property))
-   ! Each parameter ("property" object) has the following attributes:
-   ! - name: short name [string]
-   ! - long_name: descriptive name [string]
-   ! - units: units [string]
-   ! - value: parameter value [data type depends on type of "property" object]
-   ! - default: default parameter value provided by the BGC model that registered the parameters [data type depends on type of "property" object]
-   ! - has_default: whether a default value has been provided during registration [logical]
-   select type (property)
-   class is (type_real_property)
-      write (*,*) property%name, property%long_name, property%value, property%units
-   class is (type_integer_property)
-      write (*,*) property%name, property%long_name, property%value
-   class is (type_logical_property)
-      write (*,*) property%name, property%long_name, property%value
-   class is (type_string_property)
-      write (*,*) property%name, property%long_name, property%value
-   end select
-   property => property%next
-end do
+```
