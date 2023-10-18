@@ -1,8 +1,35 @@
 # About GOTM
 
-The [General Ocean Turbulence Model](http://www.gotm.net) is a 1D water column model for marine and limnological applications.
+The [General Ocean Turbulence Model](https://www.gotm.net) is a 1D water column model for marine and limnological applications.
+
+# Installing
+
+Pre-built versions of the latest stable release of GOTM are available for Windows, Linux and Mac.
+These include the latest stable release of FABM. Unless you want to modify the GOTM or FABM source code yourself,
+we recommend using such a pre-built version:
+
+1. Ensure you have Anaconda:
+   - Linux/Mac: execute `conda --version` in a terminal
+   - Windows: look for "Anaconda prompt" in the start menu
+
+   If you *do not* have Anaconda, install Miniconda on [Linux](https://conda.io/projects/conda/en/stable/user-guide/install/linux.html), [Windows](https://conda.io/projects/conda/en/stable/user-guide/install/windows.html), or [Mac](https://conda.io/projects/conda/en/stable/user-guide/install/macos.html).
+
+2. Open a terminal (Windows: "Anaconda prompt" in the start menu) and create an isolated `gotm` environment with GOTM:
+    ```
+    conda create -n gotm -c conda-forge gotm
+    ```
+    If you experience problems, we recommend you first execute `conda update conda` to ensure your conda is up to date.
+    Should this fail because of lack of permissions, we recommend you install Miniconda as described under step 1. After
+    you have an up-to-date conda, retry the `conda create ...` command.
+
+3. Activate the `gotm` environment whenever you want to use GOTM:
+    ```
+    conda activate gotm
+    ```
 
 # Building GOTM-FABM from scratch
+
+If you want to modify the GOTM or FABM source code, for instance, in order to use new or modified biogeochemical models, you will need to build GOTM-FABM yourself.
 
 ## Download code
 
@@ -12,7 +39,7 @@ Note that GOTM already comes with FABM; there is no need to get and build the FA
 
 ## Build
 
-To build GOTM, make sure you have [CMake](http://www.cmake.org) 3.12 or higher and [a supported Fortran compiler](Building-and-installing#supported-compilers). Then follow our [platform-specific instructions for running CMake](Building-and-installing).
+To build GOTM, make sure you have [CMake](https://cmake.org) 3.12 or higher and [a supported Fortran compiler](Building-and-installing#supported-compilers). Then follow our [platform-specific instructions for running CMake](Building-and-installing).
 
 On Linux-like systems, building is typically achieved by executing something like:
 
