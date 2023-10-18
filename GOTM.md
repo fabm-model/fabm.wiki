@@ -30,7 +30,7 @@ we recommend using such a pre-built version:
 
 # Building GOTM-FABM from scratch
 
-If you want to modify the GOTM or FABM source code, for instance, in order to use new or modified biogeochemical models, you will need to build GOTM-FABM yourself.
+If you want to modify the GOTM or FABM source code, for instance, to use new or modified biogeochemical models, you will need to build GOTM-FABM yourself.
 
 ## Download code
 
