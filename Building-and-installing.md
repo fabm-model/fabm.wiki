@@ -36,7 +36,7 @@ If you are embedding FABM in a hydrodynamic model, that may have additional requ
 
 If you subsequently update the FABM source code, you only need to repeat step 3.
 
-### CMake-GUI (typically on Windows)
+### CMake GUI (typically used on Windows)
 
 1. open "CMake (cmake-gui)"
 2. set "Where is the source code" to `<FABMDIR>` and pick an empty directory for "Where to build the binaries"
