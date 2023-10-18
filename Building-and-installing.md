@@ -39,13 +39,14 @@ If you subsequently update the FABM source code, you only need to repeat step 3.
 ### CMake GUI (typically used on Windows)
 
 1. open "CMake (cmake-gui)" from the start menu (Windows) or by typing `cmake-gui` in a terminal.
-2. set "Where is the source code" to the directory with FABM source code and pick an empty directory for "Where to build the binaries" (referred to as `<BUILDIR>` below)
+2. set "Where is the source code" to the directory with FABM source code and pick an empty directory for "Where to build the binaries"
 3. Click "Configure" and select a Fortran compiler
 4. Set `FABM_HOST` to the name of the host (hydrodynamic model) you want to build FABM for. It must match the name of one of the subdirectories under [`<FABMDIR>/src/drivers`](/fabm-model/fabm/tree/master/src/drivers).
 5. Click "Generate"
 6. Build:
    * If using Visual Studio on Windows, click "Open Project" to open the generated solution. Then right-click `INSTALL` and choose "Build all"
    * Otherwise, close CMake GUI and run `cmake --build <BUILDIR> --target install`
+     `<BUILDIR>` is the directory you selected for "Where to build the binaries" (step 2 above)
 
 # Supported compilers
 
