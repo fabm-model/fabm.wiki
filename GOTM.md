@@ -14,7 +14,7 @@ we recommend using such a pre-built version:
 
    If you *do not* have Anaconda, install Miniconda on [Linux](https://conda.io/projects/conda/en/stable/user-guide/install/linux.html), [Windows](https://conda.io/projects/conda/en/stable/user-guide/install/windows.html), or [Mac](https://conda.io/projects/conda/en/stable/user-guide/install/macos.html).
 
-2. Open a terminal (Windows: "Anaconda prompt" in the start menu) and create an isolated `gotm` environment with GOTM:
+2. Open a terminal (Windows: "Anaconda prompt" in the start menu) and create an isolated environment with GOTM:
     ```
     conda create -n gotm -c conda-forge gotm
     ```
