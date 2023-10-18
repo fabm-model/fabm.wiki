@@ -990,6 +990,7 @@ While the host model should not need the parameters of biogeochemical models for
 
 ```fortran
 use fabm_types
+use yaml_settings
 
 type (type_model_list_node), pointer :: instance
 type (type_key_value_pair),  pointer :: pair
