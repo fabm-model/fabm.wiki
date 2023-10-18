@@ -45,8 +45,7 @@ If you subsequently update the FABM source code, you only need to repeat step 3.
 5. Click "Generate"
 6. Build:
    * If using Visual Studio on Windows, click "Open Project" to open the generated solution. Then right-click `INSTALL` and choose "Build all"
-   * Otherwise, close CMake GUI and run `cmake --build <BUILDIR> --target install`
-     `<BUILDIR>` is the directory you selected for "Where to build the binaries" (step 2 above)
+   * Otherwise, close CMake GUI and run `cmake --build <BUILDIR> --target install`, with `<BUILDIR>` being the directory you selected for "Where to build the binaries" (step 2 above)
 
 # Supported compilers
 
