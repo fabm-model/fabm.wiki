@@ -22,10 +22,11 @@ we recommend using such a pre-built version:
     Should this fail because of lack of permissions, we recommend you install Miniconda as described under step 1. After
     you have an up-to-date conda, retry the `conda create ...` command.
 
-3. Activate the `gotm` environment whenever you want to use GOTM:
+3. Activate the `gotm` environment in your terminal whenever you want to use GOTM:
     ```
     conda activate gotm
     ```
+    You should now be able to run GOTM. For instance, try `gotm --version`.
 
 # Building GOTM-FABM from scratch
 
