@@ -32,32 +32,37 @@ we recommend using such a pre-built version:
 
 ## Building from scratch
 
-If you want to modify the GOTM or FABM source code, for instance, to use new or modified biogeochemical models, you will need to build GOTM-FABM yourself.
+If you want to modify the GOTM or FABM source code, for instance, to use new or modified biogeochemical models, you will need to build GOTM-FABM yourself:
 
-### Download code
+1. Make sure you have:
+   * [CMake](https://cmake.org) 3.12 or higher
+   * [a supported Fortran compiler](Building-and-installing#supported-compilers)
+   * [NetCDF](https://www.unidata.ucar.edu/software/netcdf/) with Fortran support
 
-We recommend you use [the latest stable release of the GOTM source code](https://github.com/gotm-model/code/releases). Make sure you then download the source code _including submodules_ and extract the code to a directory of you choice. Alternatively, you can obtain the latest developers' version directly from GOTM's git repository: `git clone --recursive https://github.com/gotm-model/code.git gotm`. This puts the source code in a new `gotm` directory.
+2. Download the source code
 
-Note that GOTM already comes with FABM (under `extern/fabm`); there is no need to get and build the FABM source code separately.
+   We recommend you use [the latest stable release of the GOTM source code](https://github.com/gotm-model/code/releases). Make sure you then download the source code _including submodules_ and extract the code to a directory of you choice. Alternatively, you can obtain the latest developers' version directly from GOTM's git repository: `git clone --recursive https://github.com/gotm-model/code.git gotm`. This puts the source code in a new `gotm` directory.
 
-### Build
+   Note that GOTM already comes with FABM (under `extern/fabm`); there is no need to get and build the FABM source code separately.
 
-To build GOTM, make sure you have [CMake](https://cmake.org) 3.12 or higher and [a supported Fortran compiler](Building-and-installing#supported-compilers). Then follow our [platform-specific instructions for running CMake](Building-and-installing).
+3. In an terminal, create an empty directory to build GOTM in, and enter it
+   ```
+   mkdir build
+   cd build
+   ```
 
-On Linux-like systems, building is typically achieved by executing something like:
+4. Create the build configuration:
+   ```
+   cmake <GOTMDIR>
+   ```
+   Here, `<GOTMDIR>` is the directory with the GOTM source code.
 
-```bash
-mkdir -p ~/build/gotm
-cd ~/build/gotm
-cmake <GOTMDIR>
-make install
-```
+5. Build and install
+   ```
+   cmake --build . --target install
+   ```
 
-This will produce a GOTM executable at `~/local/gotm/bin/gotm`.
-
-The location of the build directory is arbitrary; the above `~/build/gotm` is merely a suggestion.
-
-On Windows you can perform the same steps through [the "CMake (cmake-gui)" program](Building-and-installing#step-by-step-windows).
+   This will produce a GOTM executable at `~/local/gotm/bin/gotm` on Linux and Mac, and `%LOCALAPPDATA%\gotm\bin\gotm` on Windows.
 
 # Setting up a simulation with FABM support
 
