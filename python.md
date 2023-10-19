@@ -38,6 +38,7 @@ First, [get the FABM source code](Obtaining-the-source-code).
 
 To build pyfabm, you will need:
 * [CMake](http://www.cmake.org) 3.13 or later
+* A [supported Fortran compiler](Building-and-installing#supported-compilers)
 * Python 3.7 or later
 
 To install, open a command line terminal and execute:
