@@ -7,7 +7,7 @@ The [General Ocean Turbulence Model](https://www.gotm.net) is a 1D water column 
 ## Getting GOTM from Anaconda
 
 Pre-built versions of the latest stable release of GOTM are available for Windows, Linux and Mac.
-These include the latest stable release of FABM. Unless you want to modify the GOTM or FABM source code yourself,
+These include [the latest stable release of FABM](https://github.com/fabm-model/fabm/releases). Unless you want to modify the GOTM or FABM source code yourself,
 we recommend using such a pre-built version:
 
 1. Ensure you have Anaconda:
