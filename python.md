@@ -6,10 +6,10 @@ You can try pyfabm online without installing anything:
 
 # Installing
 
-## Pre-built versions from Anaconda
+## Getting pyfabm from Anaconda
 
-Pre-built versions pyfabm are available for Windows, Linux and Mac. These are based on [the lastest stable FABM release](https://github.com/fabm-model/fabm/releases).
-Unless you want to modify the FABM source code or the underlying biogeohcemicla models, we recommend using such a pre-built version:
+Pre-built versions of pyfabm are available for Windows, Linux and Mac. These are based on [the lastest stable FABM release](https://github.com/fabm-model/fabm/releases).
+Unless you want to modify the FABM source code or the underlying biogeochemical models, we recommend using such a pre-built version:
 
 1. Ensure you have Anaconda:
    - Linux/Mac: execute `conda --version` in a terminal
