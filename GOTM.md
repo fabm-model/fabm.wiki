@@ -38,7 +38,7 @@ If you want to modify the GOTM or FABM source code, for instance, to use new or 
 
 We recommend you use [the latest stable release of the GOTM source code](https://github.com/gotm-model/code/releases). Make sure you then download the source code _including submodules_ and extract the code to a directory of you choice. Alternatively, you can obtain the latest developers' version directly from GOTM's git repository: `git clone --recursive https://github.com/gotm-model/code.git gotm`. This puts the source code in a new `gotm` directory.
 
-Note that GOTM already comes with FABM; there is no need to get and build the FABM source code separately.
+Note that GOTM already comes with FABM (under `extern/fabm`); there is no need to get and build the FABM source code separately.
 
 ### Build
 
