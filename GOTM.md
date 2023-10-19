@@ -39,6 +39,8 @@ If you want to modify the GOTM or FABM source code, for instance, to use new or 
    * [a supported Fortran compiler](Building-and-installing#supported-compilers)
    * [NetCDF](https://www.unidata.ucar.edu/software/netcdf/) with Fortran support
 
+   If needed, you can obtain these from Anaconda with `conda install -c conda-forge cmake fortran-compiler netcdf-fortran` on Linux and Mac, or `conda install -c conda-forge cmake m2w64-toolchain netcdf-fortran` on Windows.
+
 2. Download the source code
 
    We recommend you use [the latest stable release of the GOTM source code](https://github.com/gotm-model/code/releases). Make sure you then download the source code _including submodules_ and extract the code to a directory of you choice. Alternatively, you can obtain the latest developers' version directly from GOTM's git repository: `git clone --recursive https://github.com/gotm-model/code.git gotm`. This puts the source code in a new `gotm` directory.
