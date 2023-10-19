@@ -4,7 +4,33 @@ You can try pyfabm online without installing anything:
 
 [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/fabm-model/fabm.git/HEAD?urlpath=lab%2Ftree%2Ftestcases%2Fpython%2Fsimulation.ipynb)
 
+# Installing
+
+Pre-built versions pyfabm are available for Windows, Linux and Mac. These are based on the lastest stable FABM release.
+Unless you want to modify the FABM source code or the underlying biogeohcemicla models, we recommend using such a pre-built version:
+
+1. Ensure you have Anaconda:
+   - Linux/Mac: execute `conda --version` in a terminal
+   - Windows: look for "Anaconda prompt" in the start menu
+
+   If you *do not* have Anaconda, install Miniconda on [Linux](https://conda.io/projects/conda/en/stable/user-guide/install/linux.html), [Windows](https://conda.io/projects/conda/en/stable/user-guide/install/windows.html), or [Mac](https://conda.io/projects/conda/en/stable/user-guide/install/macos.html).
+
+2. Open a terminal (Windows: "Anaconda prompt" in the start menu) and create an isolated environment with pyfabm:
+    ```
+    conda create -n fabm -c conda-forge pyfabm
+    ```
+    If you experience problems, we recommend you first execute `conda update conda` to ensure your conda is up to date.
+    Should this fail because of lack of permissions, we recommend you install Miniconda as described under step 1. After
+    you have an up-to-date conda, retry the `conda create ...` command.
+
+3. Activate the `fabm` environment in your terminal whenever you want to use pyfabm:
+    ```
+    conda activate fabm
+    ```
+
 # Build and install
+
+If you want to modify the FABM source code, for instance, to use new or modified biogeochemical models, you will need to build pyfabm yourself.
 
 First, [get the FABM source code](Obtaining-the-source-code).
 
