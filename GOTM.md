@@ -4,6 +4,8 @@ The [General Ocean Turbulence Model](https://www.gotm.net) is a 1D water column 
 
 # Installing
 
+## Getting GOTM from Anaconda
+
 Pre-built versions of the latest stable release of GOTM are available for Windows, Linux and Mac.
 These include the latest stable release of FABM. Unless you want to modify the GOTM or FABM source code yourself,
 we recommend using such a pre-built version:
@@ -28,17 +30,17 @@ we recommend using such a pre-built version:
     ```
     You should now be able to run GOTM. For instance, try `gotm --version`.
 
-# Building GOTM-FABM from scratch
+## Building from scratch
 
 If you want to modify the GOTM or FABM source code, for instance, to use new or modified biogeochemical models, you will need to build GOTM-FABM yourself.
 
-## Download code
+### Download code
 
 We recommend you use [the latest stable release of the GOTM source code](https://github.com/gotm-model/code/releases). Make sure you then download the source code _including submodules_ and extract the code to a directory of you choice. Alternatively, you can obtain the latest developers' version directly from GOTM's git repository: `git clone --recursive https://github.com/gotm-model/code.git gotm`. This puts the source code in a new `gotm` directory.
 
 Note that GOTM already comes with FABM; there is no need to get and build the FABM source code separately.
 
-## Build
+### Build
 
 To build GOTM, make sure you have [CMake](https://cmake.org) 3.12 or higher and [a supported Fortran compiler](Building-and-installing#supported-compilers). Then follow our [platform-specific instructions for running CMake](Building-and-installing).
 
