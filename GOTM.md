@@ -45,7 +45,7 @@ If you want to modify the GOTM or FABM source code, for instance, to use new or 
 
    Note that GOTM already comes with FABM (under `extern/fabm`); there is no need to get and build the FABM source code separately.
 
-3. In an terminal, create an empty directory to build GOTM in, and enter it
+3. In a terminal, create an empty directory to build GOTM in, and enter it
    ```
    mkdir build
    cd build
