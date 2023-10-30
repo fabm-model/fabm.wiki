@@ -9,7 +9,7 @@ These changes are described here, along with information on how to migrate to th
 * Cmake must always be called on the top-level FABM directory (`<FABMDIR>`); it can no longer be called on `<FABMDIR>/src` (this was already deprecated with the release of FABM v1.0).
 
 **Developers:**
-* biogeochemical models will not require changes to support FABM 2.0. Host models only [require changes if they directly access the metadata or value of biogeochemical parameters](#host-access-to-biogeochemical-parameters), which is rare.
+* biogeochemical models do not require changes to support FABM 2.0. Host models only [require changes if they directly access the metadata or value of biogeochemical parameters](#host-access-to-biogeochemical-parameters), which is rare.
 
 **General:**
 * FABM 2.0 now respects the (undocumented) top-level `require_initialization` attribute in `fabm.yaml`: if this attribute is `true`, FABM verifies that all state variables defined by a model instance are given an initial value in its `initialization` section. Missing values will trigger a runtime error. Previous versions of FABM ignored the `require_initialization` attribute altogether. The consequence of this change is that some `fabm.yaml` files will need to be updated by (1) adding missing initial values, or, (2) removing `require_initialization: true` (or setting it to `false`)
