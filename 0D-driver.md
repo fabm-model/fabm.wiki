@@ -6,7 +6,7 @@ FABM's 0d driver allows you to run FABM models in a "fully-mixed box", under arb
 
 To build the 0d driver from source, you will need:
 
-1. [The FABM source code](Obtaining-the-source-code)
+1. The [FABM source code](Obtaining-the-source-code)
 2. [CMake](https://cmake.org) 3.12 or later
 3. A [supported Fortran compiler](Building-and-installing#supported-compilers)
 4. The source code of the General Ocean Turbulence Model (GOTM), which is used for input-output, time integration and calculation of density and solar radiation. You will need [the latest stable release of GOTM](https://github.com/gotm-model/code/releases); the developers' version (master branch) will *not* work. Make sure you download the GOTM source code including submodules.
