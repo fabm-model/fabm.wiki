@@ -2,7 +2,7 @@
 
 The 0d driver allows you to run FABM models in a "fully-mixed box", under arbitrary (time-varying) environmental forcing.
 
-It builds on functionality of the General Ocean Turbulence Model (GOTM), specifically, modules for input-output, time integration, calculation of density and solar radiation. Therefore, the [the source code of the latest stable release of GOTM](https://github.com/gotm-model/code/releases) is needed when you build the 0D driver.
+It builds on functionality of the General Ocean Turbulence Model (GOTM) for input-output, time integration algorithms and calculation of density and solar radiation. Therefore, the [the source code of the latest stable release of GOTM](https://github.com/gotm-model/code/releases) is needed when you build the 0D driver.
 
 
 | CMake setting | value |
