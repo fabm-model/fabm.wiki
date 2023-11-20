@@ -64,7 +64,7 @@ If you want to modify the GOTM or FABM source code, for instance, to use new or 
    cmake --build . --target install
    ```
 
-   This will produce a GOTM executable at `~/local/gotm/bin/gotm` on Linux and Mac, and `%LOCALAPPDATA%\gotm\bin\gotm` on Windows.
+   This will produce a GOTM executable at `~/local/gotm/bin/gotm` on Linux and Mac, and `%LOCALAPPDATA%\gotm\bin\gotm.exe` on Windows.
 
 # Setting up a simulation with FABM support
 
