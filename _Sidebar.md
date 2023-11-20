@@ -20,6 +20,7 @@ User guide
    * [GETM](GETM)
    * [BROM-transport](BROM-transport)
    * [Python](python)
+   * [0D box model](0D-driver)
 
 Developer guide
 
