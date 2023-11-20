@@ -1,6 +1,6 @@
-# FABM's 0D driver
+# FABM box model
 
-The 0d driver allows you to run FABM models in a "fully-mixed box", under arbitrary (time-varying) environmental forcing.
+FABM's 0d driver allows you to run FABM models in a "fully-mixed box", under arbitrary (time-varying) environmental forcing.
 
 ## Prerequisites
 
