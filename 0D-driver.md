@@ -15,7 +15,8 @@ In a terminal window, the following usualy suffices to build:
 
 ```bash
 mkdir build
-cmake -S <FABMDIR>/src/drivers/0d -B build -DGOTM_BASE=<GOTMDIR>
+cd build
+cmake <FABMDIR>/src/drivers/0d -DGOTM_BASE=<GOTMDIR>
 cmake --build . --target install
 ```
 
