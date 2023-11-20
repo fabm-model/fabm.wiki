@@ -8,7 +8,7 @@ To build the 0d driver from source, you will need:
 
 1. [CMake](https://cmake.org) 3.12 or later
 2. A [supported Fortran compiler](Building-and-installing#supported-compilers)
-3. The source code of the General Ocean Turbulence Model (GOTM), which is used for input-output, time integration algorithms and calculation of density and solar radiation. You will need [the latest stable release of GOTM](https://github.com/gotm-model/code/releases); the developers' version (master branch) will *not* work. Make sure you download the GOTM source code including submodules.
+3. The source code of the General Ocean Turbulence Model (GOTM), which is used for input-output, time integration and calculation of density and solar radiation. You will need [the latest stable release of GOTM](https://github.com/gotm-model/code/releases); the developers' version (master branch) will *not* work. Make sure you download the GOTM source code including submodules.
 4. If you build with NetCDF output support (the default; see also the `FABM_USE_NetCDF` option below), you will need the NetCDF library with its Fortran library interfaces. For Windows, this is included with GOTM.
 
 ## Building
