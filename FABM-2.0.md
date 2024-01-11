@@ -15,13 +15,13 @@ These changes are described here, along with information on how to migrate to th
 **General:**
 * FABM 2.0 now respects the (previously undocumented) top-level `require_initialization` attribute in `fabm.yaml`: if this attribute is `true`, FABM verifies that all state variables defined by a model instance are given an initial value in its `initialization` section. Missing values will trigger a runtime error. Previous versions of FABM ignored the `require_initialization` attribute altogether. The consequence of this change is that some `fabm.yaml` files will need to be updated by (1) adding missing initial values, or, (2) removing `require_initialization: true` (or setting it to `false`)
 
-## Deprecation of cmake < 3.12, gfortran < 5, python < 3.7
+## Deprecation of cmake < 3.13, gfortran < 5, python < 3.7
 
 FABM 2.0 drops support for older releases (from 5 years or more ago) of cmake, gfortran, and Python.
 This has enabled simplication and clean-up of the code. More details are available [here](https://github.com/fabm-model/fabm/issues/39).
 The minimum supported versions now are:
 
-* cmake 3.12
+* cmake 3.13 (NB releases of FABM v2 prior to 2024-01-11 required 3.14)
 * gfortran 5.1 (only relevant if you use gfortran; other Fortran compilers are also fine, e.g., Intel, Cray, AMD, NVIDIA)
 * Python 3.7 (only relevant if you use pyfabm)
 
