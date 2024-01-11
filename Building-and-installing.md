@@ -5,7 +5,7 @@
 FABM is written in Fortran and uses CMake to generate platform-specific build configurations. Therefore, you will need:
 
 1. The [FABM source code](Obtaining-the-source-code)
-2. [CMake](https://cmake.org) 3.12 or later
+2. [CMake](https://cmake.org) 3.13 or later
 3. A [supported Fortran compiler](#supported-compilers)
 
 If you are starting on a system without cmake and/or a Fortran compiler, take a look at the step-by-step instructions for [Linux and Mac](#step-by-step-linux-and-mac-os) or for [Windows](#step-by-step-windows).
@@ -114,7 +114,7 @@ Whenever you update the FABM source code (for instance, by pulling in the latest
 ## Intel Visual Fortran and Visual Studio
 
 1. Ensure you have:
-   * [CMake](https://cmake.org) 3.12 or later
+   * [CMake](https://cmake.org) 3.13 or later
    * [Microsoft Visual Studio](https://visualstudio.microsoft.com/vs/community/)
    * [the Intel Fortran Compiler](https://www.intel.com/content/www/us/en/developer/articles/tool/oneapi-standalone-components.html#fortran)  
 
