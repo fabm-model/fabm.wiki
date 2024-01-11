@@ -35,7 +35,7 @@ we recommend using such a pre-built version:
 If you want to modify the GOTM or FABM source code, for instance, to use new or modified biogeochemical models, you will need to build GOTM-FABM yourself:
 
 1. Make sure you have:
-   * [CMake](https://cmake.org) 3.12 or higher
+   * [CMake](https://cmake.org) 3.13 or higher
    * [a supported Fortran compiler](Building-and-installing#supported-compilers)
    * [NetCDF](https://www.unidata.ucar.edu/software/netcdf/) with Fortran support
 
