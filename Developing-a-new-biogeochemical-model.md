@@ -188,7 +188,7 @@ This model will compile but does nothing. You can now:
 
 ### Making the model available
 
-To make FABM aware of your new model, two lines must be added to your library, `src/models/INSTITUTE/model_library.F90`: 
+To make FABM aware of your new model, two lines must be added to your library, `src/models/INSTITUTE/INSTITUTE_model_library.F90`: 
 
 ```FORTRAN
 module INSTITUTE_model_library
