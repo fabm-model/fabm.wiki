@@ -11,7 +11,7 @@ These changes are described here, along with information on how to migrate to th
 **Developers:**
 * Biogeochemical models do not require changes to support FABM 2.0.
 * Host models [require source code changes if they directly access the metadata or value of biogeochemical parameters](#host-access-to-biogeochemical-parameters), which is rare.
-* When building host models against a precompiled FABM installation, at least some compilers now require module files from both `<FABM_BASE>/include` and `<FABM_BASE>/include/yaml`. The latter is new - you may therefore have to add it to your list of include directories when building the host model. Try this if you get error messages about missing `yaml_settings.mod`.
+* When building host models against a precompiled FABM installation, at least some compilers now require module files from both `<FABM_BASE>/include` and `<FABM_BASE>/include/yaml`. The latter is new - you may therefore have to add it to your list of include directories when building the host model. Try this if you get error messages about opening the `yaml_settings` module file.
 
 **General:**
 * FABM 2.0 now respects the (previously undocumented) top-level `require_initialization` attribute in `fabm.yaml`: if this attribute is `true`, FABM verifies that all state variables defined by a model instance are given an initial value in its `initialization` section. Missing values will trigger a runtime error. Previous versions of FABM ignored the `require_initialization` attribute altogether. The consequence of this change is that some `fabm.yaml` files will need to be updated by (1) adding missing initial values, or, (2) removing `require_initialization: true` (or setting it to `false`)
