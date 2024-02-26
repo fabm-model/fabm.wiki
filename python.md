@@ -54,7 +54,7 @@ This file could contain, for instance,
 
 ```
 [build_ext]
-cmake_opts=-DFABM_EXTRA_INSTITUTES=foo -DFABM_MOPS_BASE="<FOODIR>"
+cmake_opts=-DFABM_EXTRA_INSTITUTES=foo -DFABM_FOO_BASE="<FOODIR>"
 force=1
 debug=1
 ```
