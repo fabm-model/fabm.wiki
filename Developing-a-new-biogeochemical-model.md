@@ -113,7 +113,7 @@ add_library(fabm_models_INSTITUTE OBJECT
             INSTITUTE_model_library.F90
            )
 
-add_dependencies(fabm_models_INSTITUTE fabm_base)
+target_link_libraries(fabm_models_INSTITUTE PRIVATE fabm_base)
 ```
 
 As before, `INSTITUTE` needs to be replaced by your chosen institute name.
