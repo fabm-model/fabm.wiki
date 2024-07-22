@@ -10,7 +10,7 @@ You can then obtain the FABM source code systems by opening a terminal window (W
 git clone https://github.com/fabm-model/fabm.git
 ```
 
-This will create a new `fabm` directory in the current working directory, containing among others a subdirectory `src` with the Fortran source code and a subdirectory `testcases` with example configuration files.
+This will create a new `fabm` directory in the current working directory, containing among others the subdirectory [`src`](https://github.com/fabm-model/fabm/tree/master/src) with the Fortran source code and the subdirectory [`testcases`](https://github.com/fabm-model/fabm/tree/master/testcases) with example configuration files.
 
 After you have successfully downloaded the FABM source code, you can at any later time update to its latest version by executing `git pull` from anywhere within the `fabm` directory. 
 
