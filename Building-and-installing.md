@@ -102,7 +102,7 @@ Here we install all build tools, including a Fortran compiler, from scratch. For
    cmake --build build --target install
    ```
 
-Whenever you update the FABM source code (for instance, by pulling in the latest version from the git repository), you need to repeat step 6 to update your FABM library.
+Whenever you update the FABM source code (for instance, by pulling in the latest version from the git repository), you need to repeat steps 4 and 6 to update your FABM library.
 
 ## Intel Visual Fortran and Visual Studio
 
