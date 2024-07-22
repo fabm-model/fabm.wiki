@@ -47,21 +47,15 @@ If you want to modify the GOTM or FABM source code, for instance, to use new or 
 
    Note that GOTM already comes with FABM (under `extern/fabm`); there is no need to get and build the FABM source code separately.
 
-3. In a terminal, create an empty directory to build GOTM in, and enter it
+3. Create the build configuration in anew directory named `build`:
    ```
-   mkdir build
-   cd build
-   ```
-
-4. Create the build configuration:
-   ```
-   cmake <GOTMDIR>
+   cmake -S <GOTMDIR> -B build
    ```
    Here, `<GOTMDIR>` is the directory with the GOTM source code.
 
-5. Build and install
+4. Build and install
    ```
-   cmake --build . --target install
+   cmake --build build --target install
    ```
 
    This will produce a GOTM executable at `~/local/gotm/bin/gotm` on Linux and Mac, and `%LOCALAPPDATA%\gotm\bin\gotm.exe` on Windows.
