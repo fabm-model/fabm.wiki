@@ -18,23 +18,19 @@ If you are embedding FABM in a hydrodynamic model, that may have additional requ
 
 ### Command line (Linux, Mac, Windows)
 
-1. Create an empty directory to build in and enter it:
-   ```bash
-   mkdir build
-   cd build
-2. Generate the build configuration:
+1. Generate the build configuration in a new directory named `build`:
    ```
-   cmake <FABMDIR> -DFABM_HOST=<HOSTNAME>
+   cmake -S <FABMDIR> -B build -DFABM_HOST=<HOSTNAME>
    ```
    `<FABMDIR>` is the path to the directory with FABM source code. `<HOSTNAME>` is the name of the host that FABM is built for; it must match the name of one of the subdirectories under [`<FABMDIR>/src/drivers`](/fabm-model/fabm/tree/master/src/drivers).
    CMake will try to auto-detect your Fortran compiler and tell you which one it has selected. If this is not the right one, override it by adding `-DCMAKE_Fortran_COMPILER=<COMPILER_EXECUTABLE>` in the call to cmake.
-3. Build and install:
+2. Build and install:
    ```
-   cmake --build . --target install
+   cmake --build build --target install
    ```
    This will create the FABM library and necessary include files at `~/local/fabm/<HOSTNAME>` on Linux and Mac, and at `%LOCALAPPDATA%\fabm\<HOSTNAME>` on Windows.
 
-If you subsequently update the FABM source code, you only need to repeat step 3.
+If you subsequently update the FABM source code, you only need to repeat step 2.
 
 ### CMake GUI (typically used on Windows)
 
