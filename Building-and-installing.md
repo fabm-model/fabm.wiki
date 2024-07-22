@@ -14,7 +14,7 @@ If you are embedding FABM in a hydrodynamic model, that may have additional requ
 
 ## Building and installing
 
-*Before you begin:* if your target host is listed in the right-hand panel under "User guide", "Specific hosts", then start there as custom installation instructions are usually available. The following instructions show how to build FABM as a library, which can then be linked against when building the host itself.
+*Before you begin:* if your target host is listed in the right-hand panel under "User guide", "Specific hosts", then start there, as custom installation instructions are usually available. The following instructions show how to build FABM as a library, which can then be linked against when building the host itself.
 
 ### Command line (Linux, Mac, Windows)
 
