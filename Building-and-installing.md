@@ -52,11 +52,11 @@ FABM needs a compiler that supports at least the Fortran 2003 standard. The foll
 |[gfortran](https://gcc.gnu.org/fortran/) (part of [GCC](https://gcc.gnu.org/))|5 and up. For 8.x you need to run cmake with `-DFABM_USE_CONTIGUOUS=OFF`.|
 |[Intel Fortran Compiler Classic (ifort)](https://software.intel.com/en-us/fortran-compilers)|2021.1 and up; many earlier older versions work as well, but are not freely available and therefore not tested|
 |[Intel Fortran Compiler (ifx)](https://software.intel.com/en-us/fortran-compilers)|2023.2 and up|
-|[NVIDIA HPC SDK](https://developer.nvidia.com/hpc-sdk)|20.7 and up; earlier versions might work but have not been tested.|
-|[AMD Optimizing Compiler Collection](https://developer.amd.com/amd-aocc/) (Classic Flang)|3.2 and up; earlier versions might work but have not been tested.|
+|[NVIDIA HPC SDK](https://developer.nvidia.com/hpc-sdk)|20.7 and up; earlier versions may work but have not been tested.|
+|[AMD Optimizing Compiler Collection](https://developer.amd.com/amd-aocc/) (Classic Flang)|3.2 and up; earlier versions may work but have not been tested.|
 |[Flang](https://flang.llvm.org)|19 and up; earlier versions do not work|
-|Cray Fortran|8.3.4 and up; earlier versions might work but have not been tested|
-|PGI Fortran (replaced by NVIDIA HPC SDK)|18.10 and up; earlier versions might work but have not been tested. For some versions (at least 18.10) you may need to set `-DFABM_USE_DO_CONCURRENT=OFF`|
+|Cray Fortran|8.3.4 and up; earlier versions may work but have not been tested|
+|PGI Fortran (replaced by NVIDIA HPC SDK)|18.10 and up; earlier versions may work but have not been tested. For some versions (at least 18.10) you may need to set `-DFABM_USE_DO_CONCURRENT=OFF`|
 |[NAG Fortran](https://www.nag.co.uk/content/nag-fortran-compiler)|7.0 (build 7019) and up|
 
 If you do not have a Fortran compiler yet: gfortran is freely available for all platforms. On Windows, it can be installed as part of [MinGW-w64](http://mingw-w64.org). On Linux, it can typically be installed from the package manager, often as part of GCC.  On Mac OS, it may be easiest to install it through a separate package management system such as [MacPorts](https://www.macports.org). You could also consider installing the free [Intel Fortran compiler](https://www.intel.com/content/www/us/en/developer/articles/tool/oneapi-standalone-components.html#fortran) instead of gfortran.
