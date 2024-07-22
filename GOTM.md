@@ -14,7 +14,7 @@ we recommend using such a pre-built version:
    - Linux/Mac: execute `conda --version` in a terminal
    - Windows: look for "Anaconda prompt" in the start menu
 
-   If you *do not* have Anaconda, [install Miniconda](https://docs.anaconda.com/miniconda/).
+   If you *do not* have Anaconda, [install Miniconda](https://docs.anaconda.com/miniconda/). This does not require root/administrator privileges.
 
 2. Open a terminal (Windows: "Anaconda prompt" in the start menu) and create an isolated environment with GOTM:
     ```
