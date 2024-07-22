@@ -15,14 +15,14 @@ Unless you want to modify the FABM source code or the underlying biogeochemical 
    - Linux/Mac: execute `conda --version` in a terminal
    - Windows: look for "Anaconda prompt" in the start menu
 
-   If you do *not* have Anaconda, [install Miniconda](https://docs.anaconda.com/miniconda/). This does not require root/administrator privileges.
+   If you do *not* have Anaconda, [install Miniconda](https://docs.anaconda.com/miniconda/miniconda-install/). This does not require root/administrator privileges.
 
 2. Open a terminal (Windows: "Anaconda prompt" in the start menu) and create an isolated environment with pyfabm:
     ```
     conda create -n fabm -c conda-forge pyfabm
     ```
     If you experience problems, we recommend you first execute `conda update conda` to ensure your conda is up to date.
-    Should this fail because of lack of permissions, we recommend you [install Miniconda](https://docs.anaconda.com/miniconda/). After
+    Should this fail because of lack of permissions, we recommend you [install Miniconda](https://docs.anaconda.com/miniconda/miniconda-install/). After
     you have an up-to-date conda, retry the `conda create ...` command.
 
 3. Activate the `fabm` environment in your terminal whenever you want to use pyfabm:
