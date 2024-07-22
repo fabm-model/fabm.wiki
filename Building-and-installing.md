@@ -55,7 +55,7 @@ FABM needs a compiler that supports at least the Fortran 2003 standard. The foll
 |[NVIDIA HPC SDK](https://developer.nvidia.com/hpc-sdk)|20.7 and up; earlier versions may work but have not been tested.|
 |[AMD Optimizing Compiler Collection](https://developer.amd.com/amd-aocc/) (Classic Flang)|3.2 and up; earlier versions may work but have not been tested.|
 |[Flang](https://flang.llvm.org) (part of [LLVM](https://llvm.org/))|19 and up; earlier versions do not work|
-|Cray Fortran|15.0.0 and up; some earlier versions used to work as well, but are no longer available and therefore not tested.|
+|Cray Fortran|15.0.0 and up; some earlier versions used to work as well (e.g., 12.0.3 worked provided the level of interprocedural optimization was reduced with  `-h ipa2`), but these are no longer available and therefore not tested.|
 |PGI Fortran (replaced by NVIDIA HPC SDK)|18.10 and up; earlier versions may work but have not been tested. For some versions (at least 18.10) you may need to set `-DFABM_USE_DO_CONCURRENT=OFF`|
 |[NAG Fortran](https://www.nag.co.uk/content/nag-fortran-compiler)|7.0 (build 7019) and up|
 
