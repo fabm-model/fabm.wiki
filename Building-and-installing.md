@@ -50,12 +50,12 @@ FABM needs a compiler that supports at least the Fortran 2003 standard. The foll
 |Compiler|Notes|
 |---|---|
 |[gfortran](https://gcc.gnu.org/fortran/) (part of [GCC](https://gcc.gnu.org/))|5 and up. For 8.x you need to run cmake with `-DFABM_USE_CONTIGUOUS=OFF`.|
-|[Intel Fortran Compiler Classic (ifort)](https://software.intel.com/en-us/fortran-compilers)|2021.1 and up; many earlier older versions work as well, but are no longer available for testing,|
+|[Intel Fortran Compiler Classic (ifort)](https://software.intel.com/en-us/fortran-compilers)|2021.1 and up; many earlier older versions used to work as well, but are no longer freely available and therefore not tested.|
 |[Intel Fortran Compiler (ifx)](https://software.intel.com/en-us/fortran-compilers)|2023.2 and up|
 |[NVIDIA HPC SDK](https://developer.nvidia.com/hpc-sdk)|20.7 and up; earlier versions may work but have not been tested.|
 |[AMD Optimizing Compiler Collection](https://developer.amd.com/amd-aocc/) (Classic Flang)|3.2 and up; earlier versions may work but have not been tested.|
 |[Flang](https://flang.llvm.org) (part of [LLVM](https://llvm.org/))|19 and up; earlier versions do not work|
-|Cray Fortran|15.0.0 and up; some earlier versions used to work, but are no longer available for testing|
+|Cray Fortran|15.0.0 and up; some earlier versions used to work as well, but are no longer available and therefore not tested.|
 |PGI Fortran (replaced by NVIDIA HPC SDK)|18.10 and up; earlier versions may work but have not been tested. For some versions (at least 18.10) you may need to set `-DFABM_USE_DO_CONCURRENT=OFF`|
 |[NAG Fortran](https://www.nag.co.uk/content/nag-fortran-compiler)|7.0 (build 7019) and up|
 
