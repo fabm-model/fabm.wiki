@@ -92,22 +92,17 @@ Here we install all build tools, including a Fortran compiler, from scratch. For
    ```
    conda activate fabm
    ```
-5. Create a new, empty directory to build FABM in, and enter it. For instance:
+5. Generate the build configuration in anew directory named `build`:
    ```
-   mkdir build
-   cd build
-   ```
-6. Generate the build configuration:
-   ```
-   cmake <FABMDIR> -DFABM_HOST=<HOSTNAME> -G "MinGW Makefiles" -DCMAKE_Fortran_COMPILER=gfortran
+   cmake -S <FABMDIR> -B build -DFABM_HOST=<HOSTNAME> -G "MinGW Makefiles" -DCMAKE_Fortran_COMPILER=gfortran
    ```
    Here, `<FABMDIR>` is the directory with the FABM source code and `<HOSTNAME>` is the name of the host you want to build FABM for.
-7. Build and install:
+6. Build and install:
    ```
-   cmake --build . --target install
+   cmake --build build --target install
    ```
 
-Whenever you update the FABM source code (for instance, by pulling in the latest version from the git repository), you can go back to your original build directory and repeat step 7 to update your FABM library.
+Whenever you update the FABM source code (for instance, by pulling in the latest version from the git repository), you need to repeat step 6 to update your FABM library.
 
 ## Intel Visual Fortran and Visual Studio
 
@@ -142,19 +137,14 @@ Here we install all build tools, including a Fortran compiler, from scratch.
    ```
    conda activate fabm
    ```
-5. Create a new, empty directory to build FABM in, and enter it. For instance:
+5. Generate the build configuration in a new directory named `build`:
    ```
-   mkdir build
-   cd build
-   ```
-6. Generate the build configuration:
-   ```
-   cmake <FABMDIR> -DFABM_HOST=<HOSTNAME>
+   cmake -S <FABMDIR> -B build -DFABM_HOST=<HOSTNAME>
    ```
    Here, `<FABMDIR>` is the directory with the FABM source code and `<HOSTNAME>` is the name of the host you want to build FABM for.
-7. Build and install:
+6. Build and install:
    ```
-   cmake --build . --target install
+   cmake --build build --target install
    ```
 
-Whenever you update the FABM source code (for instance, by pulling in the latest version from the git repository), you can go back to your original build directory and repeat step 7 to update your FABM library.
+Whenever you update the FABM source code (for instance, by pulling in the latest version from the git repository), you need to repeat step 6 to update your FABM library.
