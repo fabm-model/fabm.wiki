@@ -49,7 +49,7 @@ FABM needs a compiler that supports at least the Fortran 2003 standard. The foll
 
 |Compiler|Notes|
 |---|---|
-|[gfortran](https://gcc.gnu.org/fortran/) (part of GCC)|5 and up. For 8.x you need to run cmake with `-DFABM_USE_CONTIGUOUS=OFF`.|
+|[gfortran](https://gcc.gnu.org/fortran/) (part of [GCC](https://gcc.gnu.org/))|5 and up. For 8.x you need to run cmake with `-DFABM_USE_CONTIGUOUS=OFF`.|
 |[Intel Fortran Compiler Classic (ifort)](https://software.intel.com/en-us/fortran-compilers)|12.1 and up|
 |[Intel Fortran Compiler (ifx)](https://software.intel.com/en-us/fortran-compilers)|2023.2 and up|
 |Cray Fortran|8.3.4 and up; earlier versions might work but have not been tested|
