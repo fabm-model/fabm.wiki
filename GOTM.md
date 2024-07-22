@@ -47,7 +47,7 @@ If you want to modify the GOTM or FABM source code, for instance, to use new or 
 
    Note that GOTM already comes with FABM (under `extern/fabm`); there is no need to get and build the FABM source code separately.
 
-3. Create the build configuration in anew directory named `build`:
+3. Create the build configuration in a new directory named `build`:
    ```
    cmake -S <GOTMDIR> -B build
    ```
