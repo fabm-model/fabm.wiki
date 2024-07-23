@@ -20,4 +20,4 @@ On Windows, a graphical client such as [TortoiseGit](https://tortoisegit.org) ca
 
 After Git for Windows and TortoiseGit are installed, you obtain the FABM source code by right-clicking in Windows Explorer within the directory where you want to place the source code directory, and choosing "Git Clone...". In the window that appears, set "URL" to `https://github.com/fabm-model/fabm.git`, set "Directory" to the path where you want the source code (recommended: `<CURRENT_DIRECTORY>\fabm`) and click OK. This should download the latest code.
 
-If you have successfully downloaded the FABM source code, you will at any later time be able to update to its latest version by right-clicking the directory with the source code, choosing "Git Sync...", and clicking the "Pull" button.
+If you have successfully downloaded the FABM source code, you will at any later time be able to update to its latest version by right-clicking the directory with the source code, choosing "TortoiseGit", "Sync...", and clicking the "Pull" button.
