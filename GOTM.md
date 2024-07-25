@@ -4,7 +4,7 @@ The [General Ocean Turbulence Model](https://www.gotm.net) is a 1D water column 
 
 Support for data assimilation in GOTM is implemented in [EAT](https://doi.org/10.5194/gmd-17-5619-2024).
 
-Support for sensitivity analysis and calibration is implemented in [parsac](https://github.com/BoldingBruggeman/parsac).
+Support for sensitivity analysis and calibration with GOTM is implemented in [parsac](https://github.com/BoldingBruggeman/parsac).
 
 # Installing
 
