@@ -6,7 +6,7 @@ These changes are described here, along with information on how to migrate to th
 **Users:**
 * FABM 2.0 [drops support for very old (> 5 years) versions of cmake, gfortran and Python](#deprecation-of-cmake--312-gfortran--5-python--37). This is unlikely to cause problems, as most production systems have newer versions of these packages installed.
 * Users of pyfabm will need to adopt [the new (simpler) installation mechanism](#pyfabm-installation).
-* CMake must always be called on the top-level FABM directory (`<FABMDIR>`); it can no longer be called on `<FABMDIR>/src` (this was already deprecated with the release of FABM v1.0).
+* CMake must always be called on the top-level FABM directory (`<FABMDIR>`); it can no longer be called on `<FABMDIR>/src` (this was already deprecated with the release of FABM 1.0).
 * When building host models against a precompiled FABM installation, at least some compilers now require module files from both `<FABM_BASE>/include` and `<FABM_BASE>/include/yaml`. The latter is new - you may therefore have to add it to your list of include directories when building the host model. Try this if you get error messages about opening the `yaml_settings` module file.
 
 **Developers:**
