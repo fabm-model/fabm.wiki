@@ -18,7 +18,7 @@ The workshop will cuver numerous recent developments in and around FABM, includi
 
 ## Cost
 
-The cost per participant is X EUR, plus accommodation (to be booked and paid separately)
+The cost per participant is X EUR. This covers the workshop organization, meeting room, coffee, tea and lunch. It does /not/ include accommodation, which is possible on-site  but to be booked and paid separately to the venue.
 
 ## Registration
 
