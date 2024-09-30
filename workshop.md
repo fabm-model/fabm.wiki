@@ -1,6 +1,7 @@
 # FABM workshop 2025
 
-We are planning a one-week workshop for FABM users and developers in spring 2025.
+We are planning a one-week workshop for FABM users and developers, held from 16 June till 23 June in Eupen, Belgium.
+
 This workshop will cover most aspects of FABM use and development, including:
 
 * implementing new biogeochemical and ecological models
@@ -14,6 +15,10 @@ The workshop will cover numerous recent developments in and around FABM, includi
 
 ## Venue
 
+We will stay in [Kloster Heidberg in Eupen, Belgium](https://www.klosterheidberg.be). This provides the meeting room and also offer accommodation. We anticipate that most participants will wan to stay on-site.
+
+Kloster Heidberg is a three minute walk from the Eupen railway station,w hich can be reached by direct train from Brussels South Station (1 hour 45 minutes)
+
 ## Travel
 
 The workshop will start Monday 9:00 and continue until Friday 17:00 (five full days).
@@ -22,10 +27,12 @@ As this day is reserved for participants working on their own use cases, this is
 
 ## Cost
 
-The cost per participant is X EUR. This covers the workshop organization, meeting room, coffee, tea and lunch. It does _not_ include accommodation, which is possible on-site  but to be booked and paid separately to the venue.
+The cost per participant is 950 EUR. This covers the workshop organization, meeting room, coffee and tea, lunch, and two dinners (Monday, Wednesday). It does _not_ include accommodation. We recommend staying on-site, which can be booked and paid separately to the venue (95 EUR for a single room, 115 EUR for a double).
 
 ## Registration
 
 We are aiming to have between 20 and 30 participants. To secure your place, we ask you register by emailing your contact details to X@bolding-bruggeman.com, and to pay a 100 EUR deposit. This deposit will be fully refunded if the workshop does not go ahead. After you register via email, you will be sent an invoice for the deposit.
+
+If you have specific dietary requirements, please mention these in your registration e-mail.
 
 Registration will remain open until 15 November 2024.
