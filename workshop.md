@@ -25,7 +25,7 @@ As this day is reserved for working on your own use cases, this is possible with
 
 ## Cost
 
-The cost per participant is &euro; 950. This covers the workshop organization, meeting room, coffee and tea, lunch, and two dinners (Monday, Wednesday). It does _not_ include accommodation. We recommend staying on-site, which will be bookable and payable separately to the venue (&euro; 95 for a single room, &euro; 115 for a double). Further information about room bookings will be provided in the email confirming your registration.
+The cost per participant is &euro; 950. This covers the workshop organization, meeting room, coffee and tea, lunch, and two dinners (Monday, Wednesday). It does _not_ include accommodation. We recommend staying on-site, which will be bookable and payable separately to the venue (&euro; 95 per night for a single room, &euro; 115 for a double). Further information about room bookings will be provided in the email confirming your registration.
 
 ## Registration
 
