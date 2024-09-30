@@ -9,3 +9,7 @@ This workshop will cover most aspects of FABM use and development, including:
 * sensitivity analysis, calibration and data assimilation
 
 These topics will be introduced over the first three days of the workshop (Monday - Wednesday). The remaining two days are reserved for working on your own use cases - model development, application, or analysis. All supported by FABM experts.
+
+## Registration
+
+We are aiming to have between 20 and 30 participants. To secure your place, we ask you register by emailing your contact details to X@bolding-bruggeman.com, and to pay a 100 EUR deposit. This deposit will be fully refunded if the workshop does not go ahead.
