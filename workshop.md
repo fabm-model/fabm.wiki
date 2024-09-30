@@ -33,4 +33,4 @@ We aim to have between 20 and 30 participants. To secure your place, we ask you 
 
 If you have specific dietary requirements, please mention these in your registration e-mail.
 
-Registration will remain open until 15 November 2024.
+Registration will remain open until we have 30 participants or until 15 November 2024, whichever comes first.
