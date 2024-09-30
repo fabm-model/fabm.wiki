@@ -16,6 +16,10 @@ The workshop will cover numerous recent developments in and around FABM, includi
 
 ## Travel
 
+The workshop will start Monday 9:00 and continue until Friday 17:00 (five full days).
+We anticipate that some participants may want to travel back on Friday and threfore leave early.
+As this day is reserved for participants working on their own use cases, this is possible without missing any part of the plenary program.
+
 ## Cost
 
 The cost per participant is X EUR. This covers the workshop organization, meeting room, coffee, tea and lunch. It does _not_ include accommodation, which is possible on-site  but to be booked and paid separately to the venue.
