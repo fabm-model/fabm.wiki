@@ -29,7 +29,7 @@ The cost per participant is 950 EUR. This covers the workshop organization, meet
 
 ## Registration
 
-We are aiming to have between 20 and 30 participants. To secure your place, we ask you register by emailing your contact details to workshop@bolding-bruggeman.com, and to pay a 100 EUR deposit. This deposit will be fully refunded if the workshop does not go ahead. After you register via email, you will be sent an invoice for the deposit.
+We are aiming to have between 20 and 30 participants. To secure your place, we ask you register by emailing your contact details to workshop2025@bolding-bruggeman.com, and to pay a 100 EUR deposit. This deposit will be fully refunded if the workshop does not go ahead. After you register via email, you will be sent an invoice for the deposit.
 
 If you have specific dietary requirements, please mention these in your registration e-mail.
 
