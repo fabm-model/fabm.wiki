@@ -11,7 +11,7 @@ This workshop will cover most aspects of FABM use and development, including:
 
 These topics will be introduced over the first three days of the workshop (Monday - Wednesday). The remaining two days are reserved for working on your own use cases - model development, application, or analysis, all supported by FABM experts.
 
-The workshop will cover numerous recent developments in and around FABM, including new tools and models being developed within the projects [OceanICU](https://ocean-icu.eu) and [NECCTON](https://neccton.eu).
+The workshop will cover numerous recent developments in and around FABM, including new tools and models being developed within the European projects [OceanICU](https://ocean-icu.eu) and [NECCTON](https://neccton.eu).
 
 ## Venue and travel
 
