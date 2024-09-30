@@ -17,7 +17,7 @@ The workshop will cover numerous recent developments in and around FABM, includi
 
 We will stay in [Kloster Heidberg in Eupen, Belgium](https://www.klosterheidberg.be). This provides the meeting room and also offer accommodation. We anticipate that most participants will wan to stay on-site.
 
-Kloster Heidberg is a three minute walk from the Eupen railway station,w hich can be reached by direct train from Brussels South Station (1 hour 45 minutes)
+Kloster Heidberg is a three minute walk from the Eupen railway station, which can be reached by direct train from Brussels South Station (1 hour 45 minutes)
 
 ## Travel
 
