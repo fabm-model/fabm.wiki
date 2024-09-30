@@ -23,7 +23,7 @@ Kloster Heidberg is a three-minute walk from the Eupen railway station, which ca
 
 The workshop will start Monday 9:00 and continue until Friday 17:00 (five full days).
 We anticipate that some participants may want to travel back on Friday and therefore leave early.
-As this day is reserved for participants working on their own use cases, this is possible without missing any part of the plenary program.
+As this day is reserved for working on your own use cases, this is possible without missing any part of the plenary program.
 
 ## Cost
 
