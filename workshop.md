@@ -1,6 +1,6 @@
 # FABM workshop 2025
 
-We are planning to organize a one-week workshop for FABM users and developers in spring 2025.
+We are planning a one-week workshop for FABM users and developers in spring 2025.
 This workshop will cover most aspects of FABM use and development, including:
 
 * implementing new biogeochemical and ecological models
