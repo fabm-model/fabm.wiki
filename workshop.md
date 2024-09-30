@@ -1,6 +1,6 @@
 # FABM workshop 2025
 
-We are planning a one-week workshop for FABM users and developers, held from 16 June till 23 June in Eupen, Belgium.
+We are planning a one-week workshop for FABM users and developers, held from 16 June till 20 June in Eupen, Belgium.
 
 This workshop will cover most aspects of FABM use and development, including:
 
