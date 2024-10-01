@@ -32,7 +32,7 @@ The cost per participant is &euro; 950 excl. VAT (&euro; 1149.50 incl. VAT). Thi
 
 ## Registration
 
-We aim to have between 20 and 30 participants. To secure your place, we ask you register by emailing your contact details to workshop2025@bolding-bruggeman.com, and to pay a deposit of &euro; 100 excl. VAT (&euro; 121 incl. VAT). This deposit will be fully refunded if the workshop does not go ahead. After you register via email, you will be sent an invoice for the deposit.
+We aim to have between 20 and 30 participants. To secure your place, we ask you register by emailing your contact details to workshop2025@bolding-bruggeman.com, and to pay a deposit of &euro; 100 excl. VAT (&euro; 121 incl. VAT). This deposit will be fully refunded if the workshop does not go ahead. After you register via email, you will be sent an invoice for the deposit. To make sure we can invoice correctly, please include your full name, email address, postal address and VAT number (if applicable).
 
 If you have specific dietary requirements, please mention these in your registration e-mail.
 
