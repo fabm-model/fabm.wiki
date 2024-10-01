@@ -1,6 +1,6 @@
 # FABM workshop 2025
 
-We are planning a one-week workshop for FABM users and developers, held from 16 June till 20 June 2025 in Eupen, Belgium.
+We are planning a one-week workshop for FABM users and developers, held 16-20 June 2025 in Eupen, Belgium.
 This workshop is being organized by Bolding & Bruggeman, the main developers behind FABM, and will be led by [Jorn Bruggeman](https://orcid.org/0000-0003-2493-2323), [Karsten Bolding](https://orcid.org/0000-0001-8465-3196) and [Nicolas Schnedler-Meyer](https://orcid.org/0000-0002-9725-9646).
 
 The workshop will cover most aspects of FABM use and development, including:
