@@ -28,11 +28,11 @@ As this day is reserved for working on your own use cases, this is possible with
 
 ## Cost
 
-The cost per participant is &euro; 950 ex. VAT. This covers the workshop organization, meeting room, coffee and tea, lunch, and two dinners (Monday, Wednesday). It does _not_ include accommodation. We recommend staying on-site, which will be bookable and payable separately to the venue (&euro; 95 per night for a single room, &euro; 115 for a double). Further information about room bookings will be provided in the email confirming your registration.
+The cost per participant is &euro; 950 excl. VAT (&euro; 1149.50 incl. VAT). This covers the workshop organization, meeting room, coffee and tea, lunch, and two dinners (Monday, Wednesday). It does _not_ include accommodation. We recommend staying on-site, which will be bookable and payable separately to the venue (&euro; 95 per night for a single room, &euro; 115 for a double). Further information about room bookings will be provided in the email confirming your registration.
 
 ## Registration
 
-We aim to have between 20 and 30 participants. To secure your place, we ask you register by emailing your contact details to workshop2025@bolding-bruggeman.com, and to pay a deposit of &euro; 100 excl. VAT. This deposit will be fully refunded if the workshop does not go ahead. After you register via email, you will be sent an invoice for the deposit.
+We aim to have between 20 and 30 participants. To secure your place, we ask you register by emailing your contact details to workshop2025@bolding-bruggeman.com, and to pay a deposit of &euro; 100 excl. VAT (&euro; 121 incl. VAT). This deposit will be fully refunded if the workshop does not go ahead. After you register via email, you will be sent an invoice for the deposit.
 
 If you have specific dietary requirements, please mention these in your registration e-mail.
 
