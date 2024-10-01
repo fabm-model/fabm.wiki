@@ -14,6 +14,8 @@ These topics will be introduced over the first three days of the workshop (Monda
 
 The workshop will cover [numerous recent developments](AMEMR2024.pdf) in and around FABM, including new tools and models being developed within the European projects [OceanICU](https://ocean-icu.eu) and [NECCTON](https://neccton.eu).
 
+Participants will work on their own laptops (Linux, Mac or Windows). Instructions on how to install all necessary software will be provided at least one week before the workshop. All necessary software is open source and freely available; no root or admin privileges will be needed for installation.
+
 ## Venue and travel
 
 We will stay in [Kloster Heidberg in Eupen, Belgium](https://www.klosterheidberg.be/en/) ([Google Maps](https://www.google.com/maps/place/Kloster-Heidberg/@50.6336224,6.0409407,15z/data=!4m5!3m4!1s0x0:0x8d04e48f57e81d3b!8m2!3d50.6336224!4d6.0409407)). This provides the meeting room and also offers accommodation. We anticipate that most participants will want to stay on-site.
