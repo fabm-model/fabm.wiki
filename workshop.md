@@ -14,7 +14,7 @@ These topics will be introduced over the first three days of the workshop (Monda
 
 The workshop will cover [numerous recent developments](AMEMR2024.pdf) in and around FABM, including new tools and models being developed within the European projects [OceanICU](https://ocean-icu.eu) and [NECCTON](https://neccton.eu).
 
-Participants will work on their own laptops (Linux, Mac or Windows). Instructions on how to install all necessary software will be provided at least one week before the workshop. All necessary software is open source and freely available; no root or administrator privileges will be needed for installation.
+Participants will work on their own computers (Linux, Mac or Windows). Instructions on how to install all necessary software will be provided at least one week before the workshop. All necessary software is open source and freely available; no root or administrator privileges will be needed for installation.
 
 ## Venue and travel
 
