@@ -40,7 +40,7 @@ When you register, please include:
 * your full name
 * email address
 * postal address (to be listed on the invoice)
-* VAT number (if applicable; it will be listed on the invoice)
+* VAT number (if applicable; it will be included on the invoice)
 * specific dietary requirements, if any
 
 If you have specific topics (tools/regions/models) you would like to work on during the workshop, please mention those too. We will consider that when fine-tuning the program.
