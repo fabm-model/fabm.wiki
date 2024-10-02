@@ -39,7 +39,7 @@ We aim to have between 20 and 30 participants. To secure your place, we ask you 
 When you register, please include:
 * your full name
 * email address
-* postal address
+* postal address (to be listed on the invoice)
 * VAT number (if applicable; it will be listed on the invoice)
 * specific dietary requirements, if any
 
