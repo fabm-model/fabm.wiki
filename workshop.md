@@ -47,3 +47,6 @@ If you have specific topics (tools/regions/models) you would like to work on dur
 
 Registration will remain open until we have 30 participants or until 15 November 2024, whichever comes first.
 
+## Further information
+
+If you have questions about the workshop, please send these to workshop2025@bolding-bruggeman.com.
