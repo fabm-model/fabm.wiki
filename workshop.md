@@ -12,7 +12,7 @@ The workshop will cover most aspects of FABM use and development, including:
 
 These topics will be introduced over the first three days of the workshop (Monday - Wednesday). The remaining two days are reserved for working on your own use cases - model development, application, or analysis - while supported by FABM experts.
 
-The workshop will cover [numerous recent developments](AMEMR2024.pdf) in and around FABM, including new tools and models being developed within the European projects [OceanICU](https://ocean-icu.eu) and [NECCTON](https://neccton.eu).
+The workshop will cover [numerous recent developments](AMEMR2024.pdf) in and around FABM, including new tools and models being developed within the European projects [OceanICU](https://ocean-icu.eu) and [NECCTON](https://neccton.eu). A range of state-of-the-art aquatic ecosystem models will be available for use, including ERSEM, BFM, PISCES, iHAMOCC, ERGOM, ECOSMO, MOPS.
 
 Participants will work on their own computers (Linux, Mac or Windows). Instructions on how to install all necessary software will be provided at least one week before the workshop. All necessary software is open source and freely available; no root or administrator privileges will be needed for installation.
 
