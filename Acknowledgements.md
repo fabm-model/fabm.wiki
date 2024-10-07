@@ -6,4 +6,4 @@ Development of FABM 2.0 was supported by the European Union’s Horizon 2020 res
 
 Development of multithreading functionality (OpenMP-based) in FABM was supported by the project [BEST-Siberian](https://sites.google.com/view/best-siberian/), funded by the Research Council of Norway.
 
-Further development of FABM between 2023 and 2026 is supported by Horizon Europe Research and Innovation Actions through the project [NECCTON (grant number  101081273)](https://www.neccton.eu).
+Further development of FABM between 2023 and 2026 is supported by Horizon Europe Research and Innovation Actions through the project [NECCTON (grant number  101081273)](https://neccton.eu).
