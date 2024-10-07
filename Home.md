@@ -1,17 +1,23 @@
-![FABM](wiki/images/FABM_1.jpg) 
+<p align="center" width="100%">
+  <img src="wiki/images/FABM_1.jpg"/>
+</p>
 
 The Framework for Aquatic Biogeochemical Models (FABM) is a Fortran 2003 programming framework for biogeochemical models of marine and freshwater systems. It acts as match maker between a wide range of hydrodynamic and biogeochemical models, developed by research groups all over the world.
 
  FABM makes it possible to develop biogeochemical models as a set of stand-alone, process-specific modules. These can be combined at runtime to create custom models tailored to a specific subject or region. This modular approach has been adopted to implement several large ecosystem models in FABM, including [ERSEM](http://ersem.com), [BFM](http://www.bfm-community.eu), [PISCES](https://www.pisces-community.org) (marine),
  and [WET/PCLake](https://projects.au.dk/wet/for-developers/) (freshwater). FABM has also been used to model suspended sediment, redox chemistry, microplastics, seagrass, [spectrally resolved irradiance](https://doi.org/10.5281/zenodo.4594276) and structured populations of [fish](https://doi.org/10.5281/zenodo.4593394) and bivalves.
 
-![FABM](wiki/images/hosts_and_bgc_small_v2.png)
+<p align="right" width="100%">
+  <img src="wiki/images/hosts_and_bgc_small_v2.png"/>
+</p>
 
  FABM has been coupled to many hydrodynamic models including GOTM, ROMS, NEMO, MOM, HYCOM, FVCOM and SCHISM. It works from 1D to 3D, on any scale from lakes and estuaries to global, it handles structured and unstructured grids and any type of vertical coordinate including isopycnal. FABM can be [directly accessed from Python](https://fabm.net/python) and also comes with a stand-alone box model driver.
 
  FABM is used across the world by a large number of research groups:
 
-![FABM](wiki/images/users.png)
+<p align="right" width="100%">
+  <img src="wiki/images/users.png"/>
+</p>
 
  FABM is suitable for operational use: it is a core component of the [Copernicus Marine Service](https://marine.copernicus.eu) (European North-West Shelf and Arctic).
 
