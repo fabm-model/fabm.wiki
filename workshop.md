@@ -18,7 +18,9 @@ Participants will work on their own computers (Linux, Mac or Windows). Instructi
 
 ## Venue and travel
 
-![Luftansicht](https://github.com/user-attachments/assets/5643267f-6132-4d5c-80ff-91737ed617ae)
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/5643267f-6132-4d5c-80ff-91737ed617ae"/>
+</p>
 
 We will stay in [Kloster Heidberg in Eupen, Belgium](https://www.klosterheidberg.be/en/) ([Google Maps](https://www.google.com/maps/place/Kloster-Heidberg/@50.6336224,6.0409407,15z/data=!4m5!3m4!1s0x0:0x8d04e48f57e81d3b!8m2!3d50.6336224!4d6.0409407)). This provides the meeting room and also offers accommodation. We anticipate that most participants will want to stay on-site.
 
