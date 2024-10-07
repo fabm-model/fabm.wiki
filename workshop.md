@@ -45,7 +45,7 @@ When you register, please include:
 
 If you have specific topics (tools/regions/models) you would like to work on during the workshop, please mention those too. We will consider that when fine-tuning the program.
 
-Registration will remain open until we have 30 participants or until 15 November 2024, whichever comes first.
+Registration will remain open until we reach 30 participants or until 15 November 2024, whichever comes first.
 
 ## Further information
 
