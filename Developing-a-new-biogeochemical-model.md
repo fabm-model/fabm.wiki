@@ -729,6 +729,7 @@ As in the `do` subroutine, all logic that calculates and sets the rate of moveme
   1. `_GET_` statements that retrieve the value of state variables and/or environmental dependencies 
   2. Expressions that calculate the rate of movement 
   3. For each pelagic state variable that has a time- and/or space varying rate of vertical movement, a `_ADD_VERTICAL_VELOCITY_(VARIABLEID, VELOCITY)` statement that provides the rate of movement. The target state variable is identified by its identifier `VARIABLEID`, which must be of type [`type_state_variable_id`](#state-variables). The rate of movement, `VELOCITY`, must be given in m s<sup>-1</sup>, with negative values indicating movement towards the bottom (e.g., sinking), and positive values indicating movement towards the surface (e.g., floating). 
+  4. For each diagnostic variable registered with `source=source_get_vertical_movement`, a `_SET_DIAGNOSTIC_(VARIABLEID, VALUE)` statement that transfers the calculated diagnostic value to FABM. Here, `VARIABLEID` is an identifier of type [`type_diagnostic_variable_id`](#diagnostic-variables). `VALUE` is the value that you want the diagnostic to take; it must be of type `real(rk)`.
 
 Any local variables that are used need to be declared between `_DECLARE_ARGUMENTS_GET_VERTICAL_MOVEMENT_` and `_LOOP_BEGIN_`. 
 
