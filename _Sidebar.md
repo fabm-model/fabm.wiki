@@ -41,5 +41,5 @@ Updates
 [Presentations](Presentations)  
 [Workshops](workshop)
 
-[![Build and test](https://github.com/fabm-model/fabm/workflows/Build%20and%20test/badge.svg?branch=master)](https://github.com/fabm-model/fabm/actions)
+[![Build and test](https://github.com/fabm-model/fabm/actions/workflows/fabm.yml/badge.svg?branch=master)](https://github.com/fabm-model/fabm/actions/workflows/fabm.yml)
 [![DOI](https://zenodo.org/badge/47821762.svg)](https://zenodo.org/badge/latestdoi/47821762)
