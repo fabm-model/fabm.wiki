@@ -11,7 +11,7 @@ We will cover most aspects of FABM use and development, including:
 * using testbeds: from 0D box models and 1D water columns, to 3D regional and global ocean circulation
 * sensitivity analysis, calibration and data assimilation (all in a 1D testbed)
 
-These topics will be introduced over the first three days of the workshop (Monday - Wednesday). The remaining two days are reserved for working on your own use cases - model development, application, or analysis - while supported by FABM experts.
+These topics will be introduced over the first three days of the workshop. The remaining two days are reserved for working on your own use cases - model development, application, or analysis - while supported by FABM experts.
 
 The workshop will cover [numerous recent developments](AMEMR2024.pdf) in and around FABM, including new tools and models being developed within the European projects [OceanICU](https://ocean-icu.eu) and [NECCTON](https://neccton.eu). A range of state-of-the-art aquatic ecosystem models will be available for use, including ERSEM, BFM, PISCES, iHAMOCC, ERGOM, ECOSMO, MOPS.
 
