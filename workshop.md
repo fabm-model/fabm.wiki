@@ -1,6 +1,6 @@
 # FABM workshop 2025
 
-**Update 14 November:** *We have now reached the maximum number of participants for the workshop. If you are sitll interested to join, please let us know as soon a possible. You will then be placed on a waiting list. A place may then be offered to you at a later stage.*
+**Update 14 November:** *We have now reached the maximum number of participants for the workshop. If you are still interested to join, please let us know as soon a possible. You will then be placed on a waiting list. A place may then be offered to you at a later stage.*
 
 We are planning a one-week workshop for current and aspiring users of [the Framework for Aquatic Biogeochemical Models](https://github.com/fabm-model/fabm/wiki) (FABM) from 16 to 20 June 2025 in [Eupen, Belgium](https://en.wikipedia.org/wiki/Eupen).
 This workshop is being organized by Bolding & Bruggeman, the main developers behind FABM, and will be led by [Jorn Bruggeman](https://orcid.org/0000-0003-2493-2323), [Karsten Bolding](https://orcid.org/0000-0001-8465-3196) and [Nicolas Schnedler-Meyer](https://orcid.org/0000-0002-9725-9646).
