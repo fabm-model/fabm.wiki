@@ -1,6 +1,6 @@
 ## About FVCOM
 
-The [Finite Volume Community Ocean Model](http://fvcom.smast.umassd.edu/fvcom/) is a 3D unstructured grid model particularly suited for (but not limited to) coastal applications.
+The [Finite Volume Community Ocean Model](https://www.fvcom.org) is a 3D unstructured grid model particularly suited for (but not limited to) coastal applications.
 
 A FVCOM-FABM coupler is developed and maintained by the [Plymouth Marine Laboratory](https://www.pml.ac.uk) and available [on GitHub](https://github.com/UK-FVCOM-Usergroup/uk-fvcom) (branch FVCOM-FABM).
 
