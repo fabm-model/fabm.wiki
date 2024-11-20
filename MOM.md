@@ -1,6 +1,6 @@
 # About MOM
 
-The [Modular Ocean Model](http://mom-ocean.org) is a 3D structured grid ocean model.
+The [Modular Ocean Model](https://mom-ocean.github.io/) is a 3D structured grid ocean model.
 
 A FABM coupler for MOM5 is developed and maintained by Bolding & Bruggeman ApS. (the authors of FABM).
 A version of MOM5 with the FABM coupler integrated is distributed from [a separate repository on GitHub](https://github.com/BoldingBruggeman/mom). This is a fork of the official MOM5 repository; the only changes
