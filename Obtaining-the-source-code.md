@@ -1,5 +1,7 @@
 FABM code and test cases are available from [GitHub](https://github.com/fabm-model/fabm). We recommend you get the code from there with a [Git](https://git-scm.com) client; that will enable you to stay up to date with the code in the future. Alternatively, you can download the last release of the code as a compressed file from the [releases section](https://github.com/fabm-model/fabm/releases).
 
+**Before you begin**: there is also [the "FABM-plus" distribution](https://github.com/fabm-model/fabm-plus) that combines FABM with [a number of popular, externally maintained biogeochemical models](https://github.com/fabm-model/fabm-plus/tree/master/extern) (e.g., PISCES, ERSEM, BFM). This is a drop-in replacement for the standard FABM and can be obtained by (1) substituting `https://github.com/fabm-model/fabm-plus.git` for `https://github.com/fabm-model/fabm.git` in the instructions below and (2) adding the `--recurse-submodules` argment to `git clone`.
+
 ## Command line
 
 On most Linux-like systems (Linux/Mac), a Git client is already installed. On Windows, you can install [Git for Windows](https://gitforwindows.org).
