@@ -712,6 +712,10 @@ call model%prepare_inputs()
 
 This routine operates on the entire active spatial domain and therefore does not take any arguments.
 
+`prepare_inputs` take several optional arguments related to the model time. These _must_ be provided to enable certain FABM features. Specifically:
+* to enable FABM's built-in time filters, which for instance calculate running means of inputs on the request of a biogeochemical model, you need to provide argument `t` that describes the model time. This is a real-valued variable. FABM will internally convert this variable to seconds since some reference time (often the model start time) by multiplying it with the `seconds_per_time_unit` argument provided to `set_domain`. This is an optional argument that must have been provided as well to enbale time filtering.
+
+
 ### Fluxes and source terms at the water surface
 
 Call `model%get_surface_sources(`[`<HORIZONTAL_LOCATION>`](#location-arguments)`, flux_sf, sms_sf)` to get fluxes of pelagic state variables over the air-water interface (`flux_sf`) as well as source terms of surface-attached state variables (`sms_sf`). Both have typically have units matter m<sup>-2</sup> s<sup>-1</sup>: fluxes for pelagic state variables have unit "variable units × m s<sup>-1</sup>", source terms for surface-attached variables have unit "variable units s<sup>-1</sup>". For `flux_sf`, a positive value indicates a flux into the water; a negative value indicates a flux out of the water. **Important**: FABM _increments_ rather than _sets_ arguments `flux_sf` and `sms_sf`; therefore, you will typically want to initialize these arguments to zero before calling `get_surface_sources`.
