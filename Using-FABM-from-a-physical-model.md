@@ -704,10 +704,10 @@ To let FABM models set their initial state, call `model%initialize_state(`[`<LOC
 
 ### Prepare inputs
 
-Call `model%prepare_inputs()` to let FABM compute any fields it needs to later compute source terms and fluxes across the surface or bottom. Commonly, this includes the interior light field, which in turn might require light attenuation or other inputs.
+Call `model%prepare_inputs` to let FABM compute any fields it needs to later compute source terms and fluxes across the surface or bottom. Commonly, this includes the interior light field, which in turn might require light attenuation or other inputs.
 
 ```fortran
-call model%prepare_inputs([`t`] [,year, month, day, seconds])
+call model%prepare_inputs([t] [,year, month, day, seconds])
 ```
 
 This routine operates on the entire active spatial domain and therefore does not take any spatial indices.
