@@ -539,10 +539,12 @@ This routine reads FABM's run-time configuration and stores it in the `model` ob
 Provide FABM with the extents of the spatial domain: 
 
 ```fortran
-call model%set_domain(<DOMAINSIZE>)
+call model%set_domain(<DOMAINSIZE> [seconds_per_time_unit])
 ```
 
 Here, `<DOMAINSIZE>` is a placeholder for a comma-separated set of 0, 1 or more integers, one per spatial dimension; the number of integers must equal the value of [`_FABM_DIMENSION_COUNT_`](#specifying-the-spatial-context). For instance, in the 1D water column model GOTM, `<DOMAINSIZE>` is `nlev`, which specifies the number of layers in the water column. For the 3D model MOM4, `<DOMAINSIZE>` is `iec-isc+1,jec-jsc+1,nz`, with `isc` and `jsc` specifying the start index of the x- and y dimensions of the computational domain, `iec` and `jec` specifying the end index of the x and y dimensions of the computational domain, and `nz` specifying the number of vertical layers.
+
+`seconds_per_time_unit` is an optional argument that is used in conjunction with [the model time provided to `prepare_inputs`](#Prepare_inputs) to enable FABM's built-in time filters. These can be used, for instance, to calculate running means of model inputs. the product of `seconds_per_time_unit` and the `t` argument provided to `prepare_inputs` must have units of seconds.
 
 ### Set the index of the bottom layer
 
