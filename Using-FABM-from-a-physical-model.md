@@ -707,13 +707,14 @@ To let FABM models set their initial state, call `model%initialize_state(`[`<LOC
 Call `model%prepare_inputs()` to let FABM compute any fields it needs to later compute source terms and fluxes across the surface or bottom. Commonly, this includes the interior light field, which in turn might require light attenuation or other inputs.
 
 ```fortran
-call model%prepare_inputs()
+call model%prepare_inputs([`t`] [,year, month, day, seconds])
 ```
 
-This routine operates on the entire active spatial domain and therefore does not take any arguments.
+This routine operates on the entire active spatial domain and therefore does not take any spatial indices.
 
 `prepare_inputs` take several optional arguments related to the model time. These _must_ be provided to enable certain FABM features. Specifically:
-* to enable FABM's built-in time filters, which for instance calculate running means of inputs on the request of a biogeochemical model, you need to provide argument `t` that describes the model time. This is a real-valued variable. FABM will internally convert this variable to seconds since some reference time (often the model start time) by multiplying it with the `seconds_per_time_unit` argument provided to `set_domain`. This is an optional argument that must have been provided as well to enbale time filtering.
+* to enable FABM's built-in time filters, which for instance can calculate running means of inputs on the request of a biogeochemical model, you need to provide argument `t` that describes the model time. This is a real-valued variable. FABM will internally convert this variable to seconds since some reference time (often the model start time) by multiplying it with the `seconds_per_time_unit` argument provided to [`set_domain`](#tell-fabm-about-the-spatial-domain). This is an optional argument that must have been provided as well to enable time filtering.
+* to enable FABM's scheduler, which decides which processes to evaluate based on the model time (e.g. to update expensive diagnostics only at the start of every model month), you need to provide the model time with arguments `year`, `month`, `day`, `seconds`. The first three are integers, the last is real-valued to allow sub-second resolution.
 
 
 ### Fluxes and source terms at the water surface
