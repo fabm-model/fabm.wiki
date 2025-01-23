@@ -39,6 +39,8 @@ The cost per participant is &euro; 950 excl. VAT (&euro; 1149.50 incl. VAT). Thi
 
 ## Registration
 
+Registration is now closed as we have reach the maximum of 30 participants.
+<!--
 We aim to have between 20 and 30 participants. To secure your place, we ask you register by emailing your contact details to workshop2025@bolding-bruggeman.com, and to pay a deposit of &euro; 100 excl. VAT (&euro; 121 incl. VAT). This deposit will be fully refunded if the workshop does not go ahead. After you register via email, you will be sent an invoice for the deposit.
 
 When you register, please include:
@@ -51,7 +53,7 @@ When you register, please include:
 If you have specific topics (tools/regions/models) you would like to work on during the workshop, please mention those too. We will consider that when fine-tuning the program.
 
 Registration will remain open until we reach 30 participants or until 15 November 2024, whichever comes first.
-
+-->
 ## Further information
 
 If you have questions about the workshop, please send these to workshop2025@bolding-bruggeman.com.
