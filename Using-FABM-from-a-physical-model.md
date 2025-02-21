@@ -161,7 +161,7 @@ end do
 ! Prepare all fields FABM needs to compute source terms (e.g., light)
 call model%prepare_inputs()
 
-! In the below, dy and w local to the j,k point being processed.
+! In the loops below, dy and w are local to the j,k point being processed.
 ! They would therefore need to be processed further within the loop to be included in
 ! the host's advection-diffusion-reaction treatment.
 ! Alternatively, the could be declared as (4D) global variables that are built up
