@@ -87,15 +87,15 @@ Here we install all build tools, including a Fortran compiler, from scratch. For
 2. Open a command line terminal by clicking "Anaconda prompt" in the start menu.
 3. Create an isolated environment with all necessary build tools by executing
    ```
-   conda create -n fabm -c conda-forge cmake m2w64-gcc-fortran m2w64-make
+   conda create -n fabm -c conda-forge cmake gfortran ninja
    ```
 4. Activate the new environment:
    ```
    conda activate fabm
    ```
-5. Generate the build configuration in anew directory named `build`:
+5. Generate the build configuration in a new directory named `build`:
    ```
-   cmake -S <FABMDIR> -B build -DFABM_HOST=<HOSTNAME> -G "MinGW Makefiles" -DCMAKE_Fortran_COMPILER=gfortran
+   cmake -S <FABMDIR> -B build -DFABM_HOST=<HOSTNAME> -G Ninja -DCMAKE_Fortran_COMPILER=x86_64-w64-mingw32-gfortran
    ```
    Here, `<FABMDIR>` is the directory with the FABM source code and `<HOSTNAME>` is the name of the host you want to build FABM for.
 6. Build and install:
