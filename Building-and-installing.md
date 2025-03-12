@@ -132,7 +132,7 @@ Here we install all build tools, including a Fortran compiler, from scratch.
 2. Ensure you have Anaconda: execute `conda --version`. If this fails, you can install [Miniconda](https://docs.conda.io/projects/miniconda/en/latest/miniconda-install.html) (no root privileges required)
 3. Create an isolated environment with all necessary build tools by executing
    ```
-   conda create -n fabm -c conda-forge cmake fortran-compiler
+   conda create -n fabm -c conda-forge cmake gfortran ninja
    ```
 4. Activate the new environment:
    ```
@@ -140,7 +140,7 @@ Here we install all build tools, including a Fortran compiler, from scratch.
    ```
 5. Generate the build configuration in a new directory named `build`:
    ```
-   cmake -S <FABMDIR> -B build -DFABM_HOST=<HOSTNAME>
+   cmake -S <FABMDIR> -B build -DFABM_HOST=<HOSTNAME> -G Ninja -DCMAKE_Fortran_COMPILER=gfortran
    ```
    Here, `<FABMDIR>` is the directory with the FABM source code and `<HOSTNAME>` is the name of the host you want to build FABM for.
 6. Build and install:
