@@ -51,7 +51,7 @@ FABM needs a compiler that supports at least the Fortran 2003 standard. The foll
 |---|---|
 |[gfortran](https://gcc.gnu.org/fortran/) (part of [GCC](https://gcc.gnu.org/))|5 and up. For 8.x you need to run cmake with `-DFABM_USE_CONTIGUOUS=OFF`.|
 |[Intel Fortran Compiler Classic (ifort)](https://software.intel.com/en-us/fortran-compilers)|2021.1 and up; many earlier older versions used to work as well, but are no longer freely available and therefore not tested.|
-|[Intel Fortran Compiler (ifx)](https://software.intel.com/en-us/fortran-compilers)|2023.2 and up|
+|[Intel Fortran Compiler (ifx)](https://software.intel.com/en-us/fortran-compilers)|2023.2 and up; earlier versions [do not work](https://community.intel.com/t5/Intel-Fortran-Compiler/ICE-with-ifx-2022-1-0-segmentation-violation-signal-raised/m-p/1409887)|
 |[NVIDIA HPC SDK](https://developer.nvidia.com/hpc-sdk)|20.7 and up (earlier versions were released as PGI Fortran)|
 |[AMD Optimizing Compiler Collection](https://developer.amd.com/amd-aocc/) (Classic Flang)|3.2 and up; earlier versions may work but have not been tested.|
 |[Flang](https://flang.llvm.org) (part of [LLVM](https://llvm.org/))|19 and up; earlier versions do not work|
