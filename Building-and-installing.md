@@ -59,7 +59,7 @@ FABM needs a compiler that supports at least the Fortran 2003 standard. The foll
 |PGI Fortran (replaced by NVIDIA HPC SDK)|18.10 and up; earlier versions may work but have not been tested. For some versions (at least 18.10) you may need to set `-DFABM_USE_DO_CONCURRENT=OFF`|
 |[NAG Fortran](https://www.nag.co.uk/content/nag-fortran-compiler)|7.0 (build 7019) and up|
 
-If you do not have a Fortran compiler yet: gfortran is freely available for all platforms. On Windows, it can be installed as part of [MinGW-w64](http://mingw-w64.org). On Linux, it can typically be installed from the package manager, often as part of GCC.  On Mac OS, it may be easiest to install it through a separate package management system such as [MacPorts](https://www.macports.org). You could also consider installing the free [Intel Fortran compiler](https://www.intel.com/content/www/us/en/developer/articles/tool/oneapi-standalone-components.html#fortran) instead of gfortran.
+If you do not have a Fortran compiler yet: gfortran can be installed on all platforms (Windows, Mac, Linux) using Anaconda: `conda install -c conda-forge gfortran`. If you do not have Anaconda yet (the `conda` command fails), you could consider installing [Miniconda](https://docs.anaconda.com/miniconda/) first. Other Fortran compilers are also freely available, for instance the [Intel Fortran compiler](https://www.intel.com/content/www/us/en/developer/tools/oneapi/fortran-compiler-download.html).
 
 If you experience problems with any of the above compilers, or have found that FABM also compiles successfully with another compiler, please report this in [the Discussions section](../discussions).
 
