@@ -719,7 +719,7 @@ The ordering of the calls described below is important. It has to be chosen so t
 
 Note 1: the early call to `check_*_state` in step 3 requires that you make the sequence of `prepare_inputs`, `get_{interior,bottom,surface}_sources`, `finalize_outputs` calls once at model start-up, after state initialization, to ensure any diagnostics used by `check_*_state` have been assigned a value.
 
-Note 2: output would ideally be done in between step 7 and 8. This is the _only_ moment that all variables - environment, state, mask, diagnostics, source, fluxes, vertical velocities are in sync.
+Note 2: output would ideally be done in between step 7 and 8. This is the _only_ moment that all variables - environment, state, mask, diagnostics, source, fluxes, vertical velocities - are in sync.
 
 ### Prepare inputs
 
