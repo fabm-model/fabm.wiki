@@ -704,6 +704,21 @@ To let FABM models set their initial state, call `model%initialize_state(`[`<LOC
 
 ## During the simulation
 
+### About call order
+
+The ordering of the calls described below is important. It has to be chosen so that FABM sees a state, environment, mask and bottom indices (if applicable) that are in sync and representative for the time for which you want FABM's sources, fluxes, diagnostics and vertical velocities. In practice, the following order often works well:
+
+1. The host ensures that all data sent to FABM is in sync and at the desired time level. That means all environmental data sent with `link_*_data`, all state variable values sent with `link_*_state_data`, as well as the mask and bottom indices (where applicable). For fields that are constant in time (the mask and bottom indices in many hosts), no action is needed here.
+2. For all fields that are sent to FABM and maintained at multiple time levels (typical for hosts that use multi-step integration methods, e.g., leapfrog, Runge-Kutta, Adams-Bashford): call `link_*_data` (environment variables) and/or `link_*_state_data` (state variables). If the mask and bottom indices are time-varying and also maintained at multiple time levels (not common), also relink those with `set_mask` and `set_bottom_index`.
+4. Call `check_*_state` with `repair=.true.` so that in the upcoming calls, all state variables will be within their registered bounds.
+5. Call `prepare_inputs`
+6. Call `get_{interior,bottom,surface}_sources` across the whole domain. The order in which you call these three routines and the order in which you process the grid points across the domain does not matter.
+7. Call `finalize_outputs`
+8. Call `get_vertical_movement`
+9. Let the host time-integrate the state variables using the obtained sources, also applying transports and vertical movement. The method by which this is done (e.g., numerical schemes, operator splitting vs. source splitting) is up to the host. 
+
+Note 1: the early call to `check_*_state` requires that you make the sequence of `prepare_inputs`, `get_{interior,bottom,surface}_sources`, `finalize_outputs` calls once at model start-up, after state initialization, to ensure any diagnostics used by `check_*_state` have been assigned a value.
+
 ### Prepare inputs
 
 Call `model%prepare_inputs` to let FABM compute any fields it needs to later compute source terms and fluxes across the surface or bottom. Commonly, this includes the interior light field, which in turn might require light attenuation or other inputs.
