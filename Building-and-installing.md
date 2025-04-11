@@ -81,7 +81,7 @@ We regularly test two methods of compiling FABM on Windows. One is based on the 
 
 ## GNU Fortran
 
-Here we install all build tools, including a Fortran compiler, from scratch. For this purpose we use Anaconda. It is also possible to install the compiler ([MinGW-w64](https://www.mingw-w64.org)) and other tools ([CMake](https://cmake.org)) manually, but that its beyond the scope of this guide.
+Here we install all build tools, including a Fortran compiler, from scratch. For this purpose we use Anaconda. It is also possible to install the compiler ([MinGW-w64](https://www.mingw-w64.org)) and other tools ([CMake](https://cmake.org)) manually, but that is beyond the scope of this guide.
 
 1. Ensure you have Anaconda: look for "Anaconda prompt" in the start menu. If this does not exist, you can install [Miniconda](https://conda.io/projects/conda/en/stable/user-guide/install/windows.html) (no administrator permissions required).
 2. Open a command line terminal by clicking "Anaconda prompt" in the start menu.
