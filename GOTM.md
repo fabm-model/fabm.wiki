@@ -43,7 +43,7 @@ If you want to modify the GOTM or FABM source code, for instance, to use new or 
    * [a supported Fortran compiler](Building-and-installing#supported-compilers)
    * [NetCDF](https://www.unidata.ucar.edu/software/netcdf/) with Fortran support
 
-   If needed, you can obtain these from Anaconda with `conda install -c conda-forge cmake fortran-compiler netcdf-fortran` on Linux and Mac, or `conda install -c conda-forge cmake m2w64-toolchain netcdf-fortran` on Windows.
+   If needed, you can obtain these from Anaconda with `conda install -c conda-forge cmake gfortran netcdf-fortran`.
 
 2. Download the source code
 
