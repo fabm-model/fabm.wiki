@@ -78,7 +78,7 @@ We recommend that you put your new model in a directory _outside_ the FABM sourc
 At build time, you can point FABM to this external directory to ensure it is included.
 The FABM source code thus does not need to be modified at all.
 
-To get started quickly, you can copy FABM's `src/models/template` directory from
+To get started quickly, you can copy FABM's [`src/models/template`](../tree/master/src/models/template) directory from
 the FABM source code to a new location. This will become the place where you create
 your own biogeochemical models.
 
