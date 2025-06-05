@@ -61,7 +61,7 @@ Biogeochemical model code is independent of the spatial domain that the model wi
 
     This is needed because preprocessor macros may translate into multiple statements at compile time. In this case, a logical if would apply to the first statement only; subsequent statements would be executed independent of `CONDITION`.
 
-## Getting started
+## Starting from scratch
 
 FABM identifies models by the combination of an _institute name_ and
 a _model name_, for instance, "pml/carbonate" for the carbonate system module of the
