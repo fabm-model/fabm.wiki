@@ -118,6 +118,9 @@ instances:
 
 This tells FABM to activate one copy of your model (`INSTITUTE/MODELNAME`), under arbitrary name `mod1`.
 
+When this succeeds, you are ready to add [variables](#adding-variables), [parameters](#adding-parameters)
+and [process rates and diagnostics](#providing-process-rates-and-diagnostics).
+
 ## Adding variables
 
 FABM distinguishes three types of model variables, each allowing different types of access: 
