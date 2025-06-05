@@ -70,7 +70,7 @@ They can only contain lower-case letters and underscores.
 An institute name is often the established acronynm for your institute,
 but it can also indicate a private individual (e.g., your initials followed by your last name)
 or some other organizational entity such as a cross-institute collaboration.
-It must be different from any of the names listed [here](https://github.com/fabm-model/fabm/blob/master/src/CMakeLists.txt#L4-L27).
+It must be different from any of the names listed [here](../blob/master/src/CMakeLists.txt#L4-L27).
 
 ### Set up the code
 
@@ -131,12 +131,12 @@ FABM distinguishes three types of model variables, each allowing different types
 * [diagnostic variables](#diagnostic-variables): you can set the variable value (but not read it!)
 * [dependencies](#external-dependencies): you can read the variable value
 
-All variables must be registered in the model's `initialize` subroutine. Registration is done by calling a _variable registration subroutine_, which sets an _identifier_ that may be used later to access the variable value. Variable identifiers must be stored as member of the model's derived type, `type_INSTITUTE_MODELNAME`. 
+All variables must be registered in the model's `initialize` subroutine. Registration is done by calling a _variable registration subroutine_, which sets an _identifier_ that may be used later to access the variable value. Variable identifiers must be stored as member of [the model's derived type](../blob/master/src/models/template/mymodel.F90#L11-L16). 
 
 In general, adding a variable thus involves: 
 
-  * adding the variable identifier to the model's derived type, `type_INSTITUTE_MODELNAME`. 
-  * adding a call to a variable registration subroutine in the `initialize` subroutine. 
+  * adding the variable identifier to [the model's derived type](../blob/master/src/models/template/mymodel.F90#L11-L16). 
+  * adding a call to a variable registration subroutine in [the `initialize` subroutine](../blob/master/src/models/template/mymodel.F90#L20-L25).
 
 ### State variables
 
