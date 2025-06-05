@@ -125,7 +125,7 @@ and [process rates and diagnostics](#providing-process-rates-and-diagnostics).
 
 FABM distinguishes three types of model variables, each allowing different types of access: 
 
-* [state variables](#state-variables): you can read the variable value and provide its local rate of change (source minus sink terms)
+* [state variables](#state-variables): you can read the variable value and provide its local rate of change (sources minus sinks)
 * [diagnostic variables](#diagnostic-variables): you can set the variable value (but not read it!)
 * [dependencies](#external-dependencies): you can read the variable value
 
