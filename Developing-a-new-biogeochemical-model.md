@@ -88,7 +88,7 @@ The copied template directory contains three files:
 * `mymodel.F90` is the source code for a new, empty biogeochemical model
 
 We now need to update these files with your chosen institute and model name:
-* rename `mymodel.F90`, replacing `model` with your chosen model name
+* rename `mymodel.F90`, replacing `mymodel` with your chosen model name
 * In all three files, replace all mentions of `template` with your institute name and `mymodel` with your model name
 
 ### Compile
