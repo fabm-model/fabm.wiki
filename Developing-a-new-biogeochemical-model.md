@@ -108,7 +108,8 @@ and `<FABMDIR>` is the directory with the FABM source code.
 
 ### Testing the empty model
 
-The new model is activated in a FABM simulation by creating a [`fabm.yaml` file](Setting-up-a-simulation) that references your new model, e.g.,
+The new model is activated in a FABM simulation by creating a [`fabm.yaml` file](Setting-up-a-simulation) that references your new model.
+For instance:
 
 ```YAML
 instances:
