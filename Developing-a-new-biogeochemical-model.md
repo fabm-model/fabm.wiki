@@ -83,9 +83,9 @@ the FABM source code to a new location. This will become the place where you cre
 your own biogeochemical models.
 
 The copied template directory contains three files:
-* `CMakeLists.txt` specifies the source files that need to be compiled
-* `model_library.F90` is the entry point for FABM to look for named models associated with your institute
-* `mymodel.F90` is the source code for a new, empty biogeochemical model
+* [`CMakeLists.txt`](../blob/master/src/models/template/CMakeLists.txt) specifies the source files that need to be compiled
+* [`model_library.F90`](../blob/master/src/models/template/model_library.F90) is the entry point for FABM to look for named models associated with your institute
+* [`mymodel.F90`](../blob/master/src/models/template/mymodel.F90) is the source code for a new, empty biogeochemical model
 
 We now need to update these files with your chosen institute and model name:
 * rename `mymodel.F90`, replacing `mymodel` with your chosen model name
