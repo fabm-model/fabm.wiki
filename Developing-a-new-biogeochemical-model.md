@@ -95,7 +95,7 @@ We now need to update these files with your chosen institute and model name:
 
 You can now compile FABM with your model included, as described under [Building and installing](Building-and-installing).
 To use your new directory, you will need to specify `-DFABM_EXTRA_INSTITUTES=<INSTITUTE> -DFABM_<INSTITUTE>_BASE=<DIR>` when you compile FABM,
-where `<NAME>` is yor chosen institute name and `<DIR>` is your copy of the `template` directory.
+where `<INSTITUTE>` is yor chosen institute name and `<DIR>` is your copy of the `template` directory.
 For instance:
 
 ```
@@ -103,20 +103,21 @@ cmake -B <BUILDDIR> -S <FABMDIR> -DFABM_EXTRA_INSTITUTES=<INSTITUTE> -DFABM_<INS
 cmake --build <BUILDDIR>
 ```
 
-Where `<BUILDDIR>` is a new directory (existing and empty, or to be created) where build files can be stored,
+where `<BUILDDIR>` is a new directory (existing and empty, or to be created) where build files can be stored,
 and `<FABMDIR>` is the directory with the FABM source code.
 
 ### Testing the empty model
 
-At this point, FABM should compile with the new (empty) model (see [Building and installing](Building-and-installing)). The new model may be activated in a FABM simulation by creating a [`fabm.yaml` file](Setting-up-a-simulation) that references your new model, e.g.,
+The new model is activated in a FABM simulation by creating a [`fabm.yaml` file](Setting-up-a-simulation) that references your new model, e.g.,
 
 ```YAML
 instances:
-  mymodel:
+  mod1:
     model: INSTITUTE/MODELNAME 
 ```
 
-Here, `mymodel` is an arbitrary identifier for your model that you can choose yourself. It will be used as prefix for your model's variable names.
+Here, `mod1` is an arbitrary identifier for your model that you can choose yourself. It will be used as prefix for your model's variable names.
+`INSTITUTE` and `MODELNAME` are your chosen institute and model names.
 
 ## Adding variables
 
