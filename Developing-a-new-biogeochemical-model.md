@@ -74,7 +74,7 @@ It must be different from any of the names listed [here](https://github.com/fabm
 
 ### Set up the code
 
-We recommend that you put your new model in a directory _outside_ the FABM source code directory.
+We recommend that you put your new model in a directory _outside_ the FABM source tree.
 At build time, you can point FABM to this external directory to ensure it is included.
 The FABM source code thus does not need to be modified at all.
 
