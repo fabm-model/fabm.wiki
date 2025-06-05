@@ -116,8 +116,7 @@ instances:
     model: INSTITUTE/MODELNAME 
 ```
 
-Here, `mod1` is an arbitrary identifier for your model that you can choose yourself. It will be used as prefix for your model's variable names.
-`INSTITUTE` and `MODELNAME` are your chosen institute and model names.
+This tells FABM to activate one copy of your model (`INSTITUTE/MODELNAME`), under arbitrary name `mod1`.
 
 ## Adding variables
 
