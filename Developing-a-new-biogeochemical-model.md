@@ -61,175 +61,50 @@ Biogeochemical model code is independent of the spatial domain that the model wi
 
     This is needed because preprocessor macros may translate into multiple statements at compile time. In this case, a logical if would apply to the first statement only; subsequent statements would be executed independent of `CONDITION`.
 
-## Create an institute directory for your model
+## Getting started
 
-In FABM, `src/models` contains subdirectories for each institute or individual contributing one or more biogeochemical models. The first time you add a model, you will have to create this "institute directory". To do so, first choose a short, descriptive identifier that describes your institute, or alternatively, yourself. This identifier can consist of lower-case letters only (no underscores). For an institute, the chosen name is usually its accepted acronym. For individuals, the convention is to use the initials followed by the last name (lower case letters only, no periods). In this document, the chosen institute (or individual) name will be referred to by `INSTITUTE`. 
+FABM identifies models by the combination of an _institute name_ and
+a _model name_, for instance, "pml/carbonate" for the carbonate system module of the
+Plymouth Marine Laboratory. You need to choose both these names now.
+They can only contain lower-case letters and underscores.
+An institute name is often the established acronynm for your institute,
+but it can also indicate a private individual (e.g., your initials followed by your last name)
+or some other organizational entity such as a cross-institute collaboration.
+It must be different from any of the names listed [here](https://github.com/fabm-model/fabm/blob/master/src/CMakeLists.txt#L4-L27).
 
-### Adding necessary files
+### Set up the code
 
-The institute directory at minimum needs to contain two files. First, it needs to contain a file with the name `INSTITUTE_model_library.F90`. This file is the starting point for FABM when it wants to create a new model. Initially, it should contain the following:
+We recommend that you put your new model in a directory _outside_ the FABM source code directory.
+At build time, you can point FABM to this external directory to ensure it is included.
+The FABM source code thus does not need to be modified at all.
 
-```FORTRAN
-module INSTITUTE_model_library
+To get started quickly, you can copy FABM's `src/models/template` directory from
+the FABM source code to a new location. This will become the place where you create
+your own biogeochemical models.
 
-   use fabm_types, only: type_base_model_factory, type_base_model
+The copied template directory contains three files:
+* `CMakeLists.txt` specifies the source files that need to be compiled
+* `model_library.F90` is the entry point for FABM to look for named models associated with your institute
+* `mymodel.F90` is the source code for a new, empty biogeochemical model
 
-   ! Add use statements for new models here
+We now need to update these files with your chosen institute and model name:
+* rename `mymodel.F90`, replacing `model` with your chosen model name
+* In all three files, replace all mentions of `template` with your institute name and `mymodel` with your model name
 
-   implicit none
+### Compile
 
-   private
+You can now compile FABM with your model included, as described under [Building and installing](Building-and-installing).
+To use your new directory, you will need to specify `-DFABM_EXTRA_INSTITUTES=<INSTITUTE> -DFABM_<INSTITUTE>_BASE=<DIR>` when you compile FABM,
+where `<NAME>` is yor chosen institute name and `<DIR>` is your copy of the `template` directory.
+For instance:
 
-   type, extends(type_base_model_factory) :: type_factory
-   contains
-      procedure :: create
-   end type
-
-   type (type_factory), save, target, public :: INSTITUTE_model_factory
-
-contains
-
-   subroutine create(self, name, model)
-
-      class (type_factory), intent(in) :: self
-      character(*),         intent(in) :: name
-      class (type_base_model), pointer :: model
-
-      select case (name)
-         ! Add case statements for new models here
-      end select
-
-   end subroutine create
-
-end module
+```
+cmake -B <BUILDDIR> -S <FABMDIR> -DFABM_EXTRA_INSTITUTES=<INSTITUTE> -DFABM_<INSTITUTE>_BASE=<DIR>
+cmake --build <BUILDDIR>
 ```
 
-The module and factory name must appear exactly as shown above, that is, they must equal `INSTITUTE_model_library` and `INSTITUTE_model_factory`, respectively. The build system depends on this! Note that `INSTITUTE` needs to be replaced with your chosen institute name.
-
-Second, your institute directory needs to contain a file with the name `CMakeLists.txt`. This file contains compilation instructions for CMake, which include a list of all source files to compile. It  should initially contain the following:
-
-```CMake
-add_library(fabm_models_INSTITUTE OBJECT
-            INSTITUTE_model_library.F90
-           )
-
-target_link_libraries(fabm_models_INSTITUTE PRIVATE fabm_base)
-```
-
-As before, `INSTITUTE` needs to be replaced by your chosen institute name.
-
-### Making FABM aware of the new directory 
-
-FABM uses a build system based on [CMake](http://www.cmake.org), which uses a master configuration file `src/CMakeLists.txt`. In this file, each institute must be referenced in the variable `DEFAULT_INSTITUTES`, near the top of the file:
-
-```CMake
-set(DEFAULT_INSTITUTES
-    aed          # Aquatic Eco Dynamics, University of Western Australia
-    au           # University of Aarhus
-    bb           # Bolding & Burchard
-    examples     # Examples supplied with FABM itself
-    gotm         # Models ported from original GOTM/BIO library
-    hzg          # Helmholtz-Zentrum Geesthacht
-    iow          # Leibniz Institute for Baltic Sea Research
-    klimacampus  # KlimaCampus Hamburg
-    metu         # Middle East Technical University
-    msi          # Marine Systems Institute, Tallinn University of Technology
-    niva         # Norsk Institutt for Vannforskning
-    pml          # Plymouth Marine Laboratory
-   )
-```
-
-Your institute needs to be added to this list in order for CMake to use your institute-specific CMakeLists.txt. Please add the corresponding line while preserving alphabetical order.
-
-By adding your institute here, FABM will *automatically* reference your model library (specifically, it will auto-generate `fabm_library.F90` with the necessary references). This *requires* that your module and factory are named as described above (`INSTITUTE_model_library` and `INSTITUTE_model_factory`).
-
-## Creating an empty model
-
-Now that you have an institute directory, you can create a Fortran source file for your model. This requires choosing a short, descriptive name for the model, consisting of lower-case letters and underscores only; in this document, the name will be referred to by `MODELNAME`.
-
-You can organize the code in your institute directory any way you like. The simplest scenario is described here: a new model is added directly below the institute directory in a file called `MODELNAME.F90`. Thus, its full path in the FABM source tree is `src/models/INSTITUTE/MODELNAME.F90`. To get started, you can add the following code to this file to create an empty model:
-
-```FORTRAN
-#include "fabm_driver.h"
-
-module INSTITUTE_MODELNAME
-
-   use fabm_types
-
-   implicit none
-
-   private
-
-   type, extends(type_base_model), public :: type_INSTITUTE_MODELNAME
-      ! Add variable identifiers and parameters here.
-   contains
-      procedure :: initialize
-      ! Reference model procedures here.
-   end type
-
-contains
-
-   subroutine initialize(self, configunit)
-      class (type_INSTITUTE_MODELNAME), intent(inout), target :: self
-      integer,                          intent(in)            :: configunit
- 
-      ! Register model parameters and variables here.
-   end subroutine initialize
-
-   ! Add model subroutines here.
-
-end module
-```
-
-This model will compile but does nothing. You can now:
-
-* Add parameters and variables: declare them as part of your model's derived type, register them from the `initialize` subroutine.
-* Add subroutines to provide sink and source terms, surface fluxes, bottom fluxes, vertical movement, etc.: add each subroutine to the module body below the `initialize` subroutine, then make it part of your model's derived type with a `procedure` statement as is done for `initialize`.
-
-### Making the model available
-
-To make FABM aware of your new model, two lines must be added to your library, `src/models/INSTITUTE/INSTITUTE_model_library.F90`: 
-
-```FORTRAN
-module INSTITUTE_model_library
-
-   use fabm_types, only: type_base_model_factory, type_base_model
-
-   use INSTITUTE_MODELNAME
-   ! Add use statements for new models here
-
-   ...
-
-contains
-
-   subroutine create(self, name, model)
-
-      ...
-
-      select case (name)
-         case ('MODELNAME'); allocate(type_INSTITUTE_MODELNAME::model)
-         ! Add new case statements for new models here
-      end select
-
-   end subroutine create
-
-end module
-```
-
-Note the two newly added lines above, both of which mention INSTITUTE_MODELNAME. The first line references the Fortran module that contains your new model with "use INSTITUTE_MODELNAME", the second line links your model name to its associated derived type: "case ('MODELNAME'); allocate(type_INSTITUTE_MODELNAME::model)".
-
-### Including the model during compilation
-
-Your own CMakeLists.txt file, `src/models/INSTITUTE/CMakeLists.txt`, specifies the Fortran source files that need to be compiled. Your model source file(s) must be added as part of the add_library command, for instance:
-
-```CMake
-add_library(fabm_models_INSTITUTE OBJECT
-            INSTITUTE_model_library.F90
-            MODELNAME.F90
-           )
-```
-
-The model source file is added here with the line "MODELNAME.F90". Note that paths to source files must be given relative to the institute directory.
+Where `<BUILDDIR>` is a new directory (existing and empty, or to be created) where build files can be stored,
+and `<FABMDIR>` is the directory with the FABM source code.
 
 ### Testing the empty model
 
