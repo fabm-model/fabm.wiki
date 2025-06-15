@@ -95,7 +95,7 @@ We now need to update these files with your chosen institute and model name:
 
 You can now compile FABM with your model included, as described under [Building and installing](Building-and-installing).
 To use your new directory, you will need to specify `-DFABM_EXTRA_INSTITUTES=<INSTITUTE> -DFABM_<INSTITUTE>_BASE=<DIR>` when you compile FABM,
-where `<INSTITUTE>` is yor chosen institute name and `<DIR>` is your copy of the `template` directory.
+where `<INSTITUTE>` is your chosen institute name and `<DIR>` is your copy of the `template` directory.
 
 For instance, to compile the FABM library with your new model:
 
