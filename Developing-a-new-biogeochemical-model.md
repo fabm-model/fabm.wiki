@@ -107,13 +107,16 @@ cmake --build <BUILDDIR>
 where `<BUILDDIR>` is a new directory (existing and empty, or to be created) where build files can be stored,
 and `<FABMDIR>` is the directory with the FABM source code.
 
-To compile [pyfabm](https://fabm.net/python) with your new model, the extra arguments must be set in `<FABMDIR>/setup.cfg` instead, by adding the line:
+To compile [pyfabm](https://fabm.net/python) with your new model, the extra arguments must be set in the file `<FABMDIR>/setup.cfg` instead. This file must include a `[build_ext]` section with a parameter `cmake_opts=-DFABM_EXTRA_INSTITUTES=<INSTITUTE> -DFABM_<INSTITUTE>_BASE=<DIR>`. For instance, the file could contain:
 
 ```
+[build_ext]
 cmake_opts=-DFABM_EXTRA_INSTITUTES=<INSTITUTE> -DFABM_<INSTITUTE>_BASE=<DIR>
 ```
 
 You then rebuild pyfabm with `pip install <FABMDIR>`.
+
+Other hosts built on top of pyfabm often use a similar mechanism. For instance, the equivalnt file in [pygetm](https://github.com/BoldingBruggeman/getm-rewrite) is `<PYGETMDIR>/python/setup.cfg` and in [fabmos](https://github.com/BoldingBruggeman/fabmos) it is `<FABMOSDIR./setup.cfg`.
 
 ### Testing the empty model
 
