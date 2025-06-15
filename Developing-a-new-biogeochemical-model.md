@@ -96,7 +96,8 @@ We now need to update these files with your chosen institute and model name:
 You can now compile FABM with your model included, as described under [Building and installing](Building-and-installing).
 To use your new directory, you will need to specify `-DFABM_EXTRA_INSTITUTES=<INSTITUTE> -DFABM_<INSTITUTE>_BASE=<DIR>` when you compile FABM,
 where `<INSTITUTE>` is yor chosen institute name and `<DIR>` is your copy of the `template` directory.
-For instance:
+
+For instance, to compile the FABM library with your new model:
 
 ```
 cmake -B <BUILDDIR> -S <FABMDIR> -DFABM_EXTRA_INSTITUTES=<INSTITUTE> -DFABM_<INSTITUTE>_BASE=<DIR>
@@ -105,6 +106,14 @@ cmake --build <BUILDDIR>
 
 where `<BUILDDIR>` is a new directory (existing and empty, or to be created) where build files can be stored,
 and `<FABMDIR>` is the directory with the FABM source code.
+
+To compile [pyfabm](https://fabm.net/python] with your new model, the extra arguments must be set in `<FABMDIR>/setup.cfg` instead, by adding the line:
+
+```
+cmake_opts=-DFABM_EXTRA_INSTITUTES=<INSTITUTE> -DFABM_<INSTITUTE>_BASE=<DIR>
+```
+
+You then rebuild pyfabm with `pip install <FABMDIR>`.
 
 ### Testing the empty model
 
