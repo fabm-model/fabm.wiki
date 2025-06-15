@@ -116,7 +116,7 @@ cmake_opts=-DFABM_EXTRA_INSTITUTES=<INSTITUTE> -DFABM_<INSTITUTE>_BASE=<DIR>
 
 You then rebuild pyfabm with `pip install <FABMDIR>`.
 
-Other hosts built on top of pyfabm often use a similar mechanism. For instance, the equivalnt file in [pygetm](https://github.com/BoldingBruggeman/getm-rewrite) is `<PYGETMDIR>/python/setup.cfg` and in [fabmos](https://github.com/BoldingBruggeman/fabmos) it is `<FABMOSDIR./setup.cfg`.
+Other hosts built on top of pyfabm often use a similar mechanism. For instance, the equivalent file in [pygetm](https://github.com/BoldingBruggeman/getm-rewrite) is `<PYGETMDIR>/python/setup.cfg` and in [fabmos](https://github.com/BoldingBruggeman/fabmos/wiki) it is `<FABMOSDIR./setup.cfg`.
 
 ### Testing the empty model
 
