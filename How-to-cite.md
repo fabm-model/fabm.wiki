@@ -2,7 +2,7 @@
 
 If you would like to refer to FABM in publications, please cite: 
 
-Bruggeman, J., Bolding, K., 2014. A general framework for aquatic biogeochemical models. Environmental Modelling &amp; Software 61: 249–265. DOI: [10.1016/j.envsoft.2014.04.002](http://dx.doi.org/10.1016/j.envsoft.2014.04.002)
+Bruggeman, J., Bolding, K., 2014. A general framework for aquatic biogeochemical models. Environmental Modelling &amp; Software 61: 249–265. DOI: [10.1016/j.envsoft.2014.04.002](http://doi.org/10.1016/j.envsoft.2014.04.002)
 
 [![FABM citation count](https://api.elsevier.com/content/abstract/citation-count?doi=10.1016/j.envsoft.2014.04.002&apiKey=5a56364528dbc3c4beaf4c589fa22af0&httpAccept=image/jpeg)](https://www.scopus.com/inward/citedby.uri?partnerID=HzOxMe3b&amp;scp=84908262412&amp;origin=inward)
 
