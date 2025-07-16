@@ -57,3 +57,6 @@ Registration will remain open until we reach 30 participants or until 15 Novembe
 ## Further information
 
 If you have questions about the workshop, please send these to workshop2025@bolding-bruggeman.com.
+
+## Post workshop
+Spencer Gardner has provided an  with commands and file listings that could be of help if you want to redo the workshop. Once again thanks for a very enjoyable workshop.
