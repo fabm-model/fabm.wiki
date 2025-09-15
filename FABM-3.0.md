@@ -2,6 +2,8 @@
 
 FABM 3.0 is in most respects a minor release and it is _fully backwards compatible_ with all biogeochemical models and couplers that worked with FABM 2.0. It is released with a new version number only because it adds new features to the Application Programming Interfaces for coupling physical models (the "host API").
 
+As part of this release, the preprocessor variable `_FABM_API_VERSION_` in `fabm_version.h` increases from 2 to 3. This allows a coupler to distinguish whether it is being built against FABM ≤ 2 or FABM 3. It can then use the version-3-specific features described below in sections encapsulated by `#if _FABM_API_VERSION_ > 2` ... `#endif`. The resulting code will be compatible with FABM 3 as well as earlier versions.
+
 ## Host API extensions
 
 FABM 3.0 adds a new `part_of_state` member (a logical) to diagnostic variables. Variable for which this flag is `.true.` should be included in any snapshot of the model state, for instance in restart files.
