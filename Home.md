@@ -16,7 +16,7 @@ The Framework for Aquatic Biogeochemical Models (FABM) is a Fortran 2003 program
  FABM is used across the world by a large number of research groups:
 
 <p align="center" width="100%">
-  <img src="wiki/images/users.png"/>
+  <img src="wiki/images/fabm_map.png"/>
 </p>
 
  FABM is suitable for operational use: it is a core component of the [Copernicus Marine Service](https://marine.copernicus.eu) (European North-West Shelf, Arctic and Baltic).
