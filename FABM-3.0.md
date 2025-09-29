@@ -10,7 +10,7 @@ FABM 3.0 adds a new `part_of_state` member (a logical) to diagnostic variables. 
 
 The `part_of_state` flag will be `.true.` for two categories of variables:
 * Diagnostic variables for which the old value is used to compute values for the new time step. These are diagnostics for which the "owning" biogeochemical model instance requests read access (see the end of section https://github.com/fabm-model/fabm/wiki/Developing-a-new-biogeochemical-model#diagnostic-variables), or diagnostics that another model instance requests with `<TARGET_NAME>@old` in its coupling section.
-* Variables used by FABM to calculate time-filtered inputs, for instance, a moving average or a moving maximum of another variable.
+* Variables used by FABM to calculate time-filtered inputs, for instance, a moving average or a moving maximum.
 
 As FABM's time filters use scalar (zero-dimensional) variables to track the model time, among others, FABM 3.0 also adds a new "scalar" category of diagnostic variables, just so they can be flagged with `part_of_state` an included in restarts. The list of scalar diagnostic variables is available as `<MODEL>%scalar_diagnostic_variables`, which is newly added next to the existing `<MODEL>%interior_diagnostic_variables` and `<MODEL>%horizontal_diagnostic_variables`.
 
