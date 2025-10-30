@@ -181,7 +181,7 @@ Note that for bottom-bound and surface-bound state variables, `type_state_variab
 To tell FABM about a state variable, call subroutine `self%register_state_variable` from `initialize`: 
 
 ```FORTRAN
-subroutine initialize(self,configunit)
+subroutine initialize(self, configunit)
 
    ...
 
@@ -314,7 +314,7 @@ For dependencies that lack a vertical dimension (e.g., surface or bottom fields)
 To tell FABM about a dependency, call subroutine `self%register_dependency` from `initialize`. Two forms exist for this routine, as shown here:
 
 ```FORTRAN
-subroutine initialize(self,configunit)
+subroutine initialize(self, configunit)
 
    ...
 
