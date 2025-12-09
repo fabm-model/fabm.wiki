@@ -33,7 +33,7 @@ The following are deprecated and will be removed in FABM v4. Alternatives have b
 
 * Variable-specific feedback APIs for biogeochemical models, which have been replaced by [generic `add_to_aggregate_variable` functionality](Developing-a-new-biogeochemical-model#contributing-to-aggregate-quantities):
 
-  | API name | alternative |
+  | API name | alternative (call from `initialize`) |
   | --- | --- |
   | `get_light_extinction` | `call self%add_to_aggregate_variable(standard_variables%attenuation_coefficient_of_photosynthetic_radiative_flux, <ID>)` |
   | `get_drag` | `call self%add_to_aggregate_variable(standard_variables%surface_drag_coefficient_in_air, <ID>)` |
