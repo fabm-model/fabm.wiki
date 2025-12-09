@@ -15,3 +15,30 @@ The `part_of_state` flag will be `.true.` for two categories of variables:
 As FABM's time filters use scalar (zero-dimensional) variables to track the model time, among others, FABM 3.0 also adds a new "scalar" category of diagnostic variables, just so they can be flagged with `part_of_state` and included in state snapshots. The list of scalar diagnostic variables is available as `<MODEL>%scalar_diagnostic_variables`, which is newly added next to the existing `<MODEL>%interior_diagnostic_variables` and `<MODEL>%horizontal_diagnostic_variables`.
 
 Both new elements are also exposed in pyfabm, as the new `part_of_state` attribute of diagnostic variables and as the list `<MODEL>.scalar_diagnostic_variables`.
+
+## Deprecated macros, variables, APIs
+
+The following are deprecated and will be removed in FABM v4:
+
+* Preprocessor macros (new names available since FABM v1, April 2020)
+
+  | old macro name | new macro name |
+  | --- | --- |
+  | `_SET_ODE_` | `_ADD_SOURCE_` |
+  | `_SET_BOTTOM_ODE_` | `_ADD_BOTTOM_SOURCE_` |
+  | `_SET_SURFACE_ODE_` | `_ADD_SURFACE_SOURCE_` |
+  | `_SET_BOTTOM_EXCHANGE_` | `_ADD_BOTTOM_FLUX_` |
+  | `_SET_SURFACE_EXCHANGE_` | `_ADD_SURFACE_FLUX_` |
+  | `_SET_VERTICAL_MOVEMENT_` | `_ADD_VERTICAL_VELOCITY_` |
+
+* Variable-specific feedback APIs for biogeochemical models, which have been replaced by generic `add_to_aggregate_variable` functionality (since FABM v1, April 2020)
+
+  | API name | alternative |
+  | --- | --- |
+  | `get_light_extinction` | `call model%add_to_aggregate_variable(standard_variables%attenuation_coefficient_of_photosynthetic_radiative_flux, <ID>)` |
+  | `get_drag` | `call model%add_to_aggregate_variable(standard_variables%surface_drag_coefficient_in_air, <ID>)` |
+  | `get_albedo` | `call model%add_to_aggregate_variable(standard_variables%surface_albedo, <ID>)` |
+
+* The `get_light` API for biogeochemical models was renamed to `do_column` (since FABM v1, April 2020)
+
+* The `fabm_v0_compatibility` module for use by hosts (alternatives available since FABM v1, April 2020)
