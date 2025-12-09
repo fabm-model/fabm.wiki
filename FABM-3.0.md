@@ -1,4 +1,4 @@
-**The changes described below are staged for release as FABM 3.0 in October 2025.**
+**The changes described below were released as FABM 3.0 on 9 December 2025.**
 
 FABM 3.0 is in most respects a minor release and it is _fully backwards compatible_ with all biogeochemical models and couplers that worked with FABM 2.0. It receives a new major version number only because it adds new features to the Application Programming Interfaces for coupling to physical models (the "host API").
 
