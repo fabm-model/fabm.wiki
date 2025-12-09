@@ -18,9 +18,9 @@ Both new elements are also exposed in pyfabm, as the new `part_of_state` attribu
 
 ## Deprecated macros, variables, APIs
 
-The following are deprecated and will be removed in FABM v4:
+The following are deprecated and will be removed in FABM v4. Alternatives have been available since FABM v1, April 2020.
 
-* Preprocessor macros (new names available since FABM v1, April 2020)
+* Preprocessor macros:
 
   | old macro name | new macro name |
   | --- | --- |
@@ -31,7 +31,7 @@ The following are deprecated and will be removed in FABM v4:
   | `_SET_SURFACE_EXCHANGE_` | `_ADD_SURFACE_FLUX_` |
   | `_SET_VERTICAL_MOVEMENT_` | `_ADD_VERTICAL_VELOCITY_` |
 
-* Variable-specific feedback APIs for biogeochemical models, which have been replaced by generic `add_to_aggregate_variable` functionality (since FABM v1, April 2020)
+* Variable-specific feedback APIs for biogeochemical models, which have been replaced by [generic `add_to_aggregate_variable` functionality](Developing-a-new-biogeochemical-model#contributing-to-aggregate-quantities):
 
   | API name | alternative |
   | --- | --- |
@@ -39,6 +39,6 @@ The following are deprecated and will be removed in FABM v4:
   | `get_drag` | `call model%add_to_aggregate_variable(standard_variables%surface_drag_coefficient_in_air, <ID>)` |
   | `get_albedo` | `call model%add_to_aggregate_variable(standard_variables%surface_albedo, <ID>)` |
 
-* The `get_light` API for biogeochemical models was renamed to `do_column` (since FABM v1, April 2020)
+* The `get_light` API for biogeochemical models was renamed to `do_column`
 
-* The `fabm_v0_compatibility` module for use by hosts (alternatives available since FABM v1, April 2020)
+* The `fabm_v0_compatibility` module for use by hosts
