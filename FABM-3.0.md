@@ -41,4 +41,6 @@ The following are deprecated and will be removed in FABM v4. Alternatives have b
 
 * The `get_light` API for biogeochemical models was renamed to `do_column`
 
+* `type_bulk_standard_variable` was renamed to `type_universal_standard_variable`
+
 * The `fabm_v0_compatibility` module for use by hosts
