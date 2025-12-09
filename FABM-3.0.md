@@ -35,9 +35,9 @@ The following are deprecated and will be removed in FABM v4. Alternatives have b
 
   | API name | alternative |
   | --- | --- |
-  | `get_light_extinction` | `call model%add_to_aggregate_variable(standard_variables%attenuation_coefficient_of_photosynthetic_radiative_flux, <ID>)` |
-  | `get_drag` | `call model%add_to_aggregate_variable(standard_variables%surface_drag_coefficient_in_air, <ID>)` |
-  | `get_albedo` | `call model%add_to_aggregate_variable(standard_variables%surface_albedo, <ID>)` |
+  | `get_light_extinction` | `call self%add_to_aggregate_variable(standard_variables%attenuation_coefficient_of_photosynthetic_radiative_flux, <ID>)` |
+  | `get_drag` | `call self%add_to_aggregate_variable(standard_variables%surface_drag_coefficient_in_air, <ID>)` |
+  | `get_albedo` | `call self%add_to_aggregate_variable(standard_variables%surface_albedo, <ID>)` |
 
 * The `get_light` API for biogeochemical models was renamed to `do_column`
 
