@@ -43,4 +43,4 @@ The following are deprecated and will be removed in FABM v4. Alternatives have b
 
 * `type_bulk_standard_variable` was renamed to `type_universal_standard_variable`
 
-* The `fabm_v0_compatibility` module for use by hosts
+* The `fabm_v0_compatibility` module for use by hosts will be removed altogether.
