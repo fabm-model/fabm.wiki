@@ -18,7 +18,7 @@ Both new elements are also exposed in pyfabm, as the new `part_of_state` attribu
 
 ## Deprecated macros, variables, APIs
 
-The following are deprecated and will be removed in FABM v4. Alternatives have been available since FABM v1, April 2020.
+The following are deprecated and will be removed in FABM v4. Alternatives have been available since FABM v1, which was released April 2020.
 
 * Preprocessor macros:
 
