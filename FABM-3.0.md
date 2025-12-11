@@ -39,6 +39,8 @@ The following are deprecated and will be removed in FABM v4. Alternatives have b
   | `get_drag` | `call self%add_to_aggregate_variable(standard_variables%surface_drag_coefficient_in_air, <ID>)` |
   | `get_albedo` | `call self%add_to_aggregate_variable(standard_variables%surface_albedo, <ID>)` |
 
+  If you would like to add expressions of variables to the above aggregate quantities, this can be done by creating a diagnostic for the expression, and the use the diagnostic identifier in the call to `add_to_aggregate_variable`.
+
 * The `get_light` API for biogeochemical models was renamed to `do_column`
 
 * `type_bulk_standard_variable` was renamed to `type_universal_standard_variable`
