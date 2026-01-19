@@ -59,7 +59,7 @@ If you want to modify the GOTM or FABM source code, for instance, to use new or 
 
    To include custom biogeochemical models, you need to pass additional arguments to cmake in the above command, for instance `-DFABM_EXTRA_INSTITUTES=<INSTITUTE> -DFABM_<INSTITUTE>_BASE=<SOURCEDIR>`, where `<INSTITUTE>` is the institute name used in your codebase, and `<SOURCEDIR>` is the directory with your model code.
 
-   CMake should auto-detect your Fortran compiler, but you can epxlicitly specify the compiler you want to use by adding `-DCMAKE_Fortran_COMPILER=<EXECUTABLE>`. On Windows in a conda environment with gfortran, you may need to specify `-DCMAKE_Fortran_COMPILER=x86_64-w64-mingw32-gfortran` to ensure all necessary tools (for instance, `ar`) are found.
+   CMake should auto-detect your Fortran compiler, but you can explicitly specify the compiler you want to use by adding `-DCMAKE_Fortran_COMPILER=<EXECUTABLE>`. On Windows in a conda environment with gfortran, you may need to specify `-DCMAKE_Fortran_COMPILER=x86_64-w64-mingw32-gfortran` to ensure all necessary tools (for instance, `ar`) are found.
 
 4. Build and install
    ```
