@@ -22,6 +22,9 @@ If you are embedding FABM in a hydrodynamic model, that may have additional requ
    ```
    cmake -S <FABMDIR> -B build -DFABM_HOST=<HOSTNAME>
    ```
+
+   The new `build` directory will be created inside your current working directory.
+
    `<FABMDIR>` is the path to the directory with FABM source code. `<HOSTNAME>` is the name of the host that FABM is built for; it must match the name of one of the subdirectories under [`<FABMDIR>/src/drivers`](/fabm-model/fabm/tree/master/src/drivers).
    CMake will try to auto-detect your Fortran compiler and tell you which one it has selected. If this is not the right one, override it by adding `-DCMAKE_Fortran_COMPILER=<COMPILER_EXECUTABLE>` in the call to cmake.
 2. Build and install:
@@ -97,7 +100,8 @@ Here we install all build tools, including a Fortran compiler, from scratch. For
    ```
    cmake -S <FABMDIR> -B build -DFABM_HOST=<HOSTNAME> -G Ninja -DCMAKE_Fortran_COMPILER=x86_64-w64-mingw32-gfortran
    ```
-   Here, `<FABMDIR>` is the directory with the FABM source code and `<HOSTNAME>` is the name of the host you want to build FABM for.
+   The new `build` directory will be created inside your current working directory.
+   `<FABMDIR>` is the directory with the FABM source code and `<HOSTNAME>` is the name of the host you want to build FABM for.
 6. Build and install:
    ```
    cmake --build build --target install
@@ -142,7 +146,8 @@ Here we install all build tools, including a Fortran compiler, from scratch.
    ```
    cmake -S <FABMDIR> -B build -DFABM_HOST=<HOSTNAME> -G Ninja -DCMAKE_Fortran_COMPILER=gfortran
    ```
-   Here, `<FABMDIR>` is the directory with the FABM source code and `<HOSTNAME>` is the name of the host you want to build FABM for.
+   The new `build` directory will be created inside your current working directory.
+   `<FABMDIR>` is the directory with the FABM source code and `<HOSTNAME>` is the name of the host you want to build FABM for.
 6. Build and install:
    ```
    cmake --build build --target install
