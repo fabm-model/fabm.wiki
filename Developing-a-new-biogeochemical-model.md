@@ -431,7 +431,7 @@ Subroutine `get_parameter` takes the following arguments:
 
 Although arguments `units` and `long_name` are optional, it is _strongly_ recommended that you provide them, as some programs and utilities present this information to the user.
 
-Each paramneter that you register in this way can be given a value in FABM's runtime configuration file, `fabm.yaml`. Parameters that you registere without a default value _must_ appear in this file.
+Each call to `get_parameter` will cause FABM to try and retrieve the parameter's value from [its runtime configuration file, `fabm.yaml`](Setting-up-a-simulation#fabmyaml). If the parameter is not present there, the registered default value will be used. If the parameter is not present in `fabm.yaml` and no default value is provided to `get_parameter`, an error is reported.
 
 ## Providing process rates and diagnostics
 
