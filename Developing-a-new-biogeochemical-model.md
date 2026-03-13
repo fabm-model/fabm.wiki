@@ -133,7 +133,7 @@ instances:
 
 This tells FABM to activate one copy of your model (`INSTITUTE/MODELNAME`), under arbitrary name `mod1`.
 
-When this succeeds, you are ready to add [variables](#adding-variables), [parameters](#adding-parameters)
+When your host successfully initializes/runs with this `fabm.yaml`, you are ready to add [variables](#adding-variables), [parameters](#adding-parameters)
 and [process rates and diagnostics](#providing-process-rates-and-diagnostics) to your new, empty biogeochemical model
 (your renamed `mymodel.F90`).
 
