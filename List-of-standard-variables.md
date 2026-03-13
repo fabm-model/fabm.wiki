@@ -1,4 +1,6 @@
-Below you can find a list of standard variables that FABM has built in. These variables are typically referred in biogeochemical models or in couplers with `standard_variables%<NAME>` or `fabm_standard_variables%<NAME>`, respectively. For instance, a biogeochemical model can use `standard_variables%temperature` to register a dependency on temperature, and the host can use `fabm_standard_variables%temperature` to provide FABM with  values for temperature. If you need a variable that is not listed below, you can add your own _without making any changes to FABM_.
+Below you can find a list of standard variables that FABM has built in. These variables are typically referred in biogeochemical models or in couplers with `standard_variables%<NAME>` or `fabm_standard_variables%<NAME>`, respectively. For instance, a biogeochemical model can use `standard_variables%temperature` to register a dependency on temperature, and the host can use `fabm_standard_variables%temperature` to provide FABM with  values for temperature. FABM then links these automatically.
+
+If you need a variable that is not listed below, you can add your own _without making any changes to FABM_.
 To do so, declare your new standard variables in code, for instance:
 
 ```
