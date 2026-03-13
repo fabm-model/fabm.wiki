@@ -142,7 +142,7 @@ and [process rates and diagnostics](#providing-process-rates-and-diagnostics) to
 FABM distinguishes three types of model variables, each allowing different types of access: 
 
 * [state variables](#state-variables): you can read the variable value and provide its local rate of change (sources minus sinks)
-* [diagnostic variables](#diagnostic-variables): you can set the variable value (but not read it!)
+* [diagnostic variables](#diagnostic-variables): you can set the variable value
 * [dependencies](#external-dependencies): you can read the variable value
 
 All variables must be registered in the model's `initialize` subroutine. Registration is done by calling a _variable registration subroutine_, which sets an _identifier_ that may be used later to access the variable value. Variable identifiers must be stored as member of [the model's derived type](../blob/master/src/models/template/mymodel.F90#L11-L16). 
