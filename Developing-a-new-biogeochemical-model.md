@@ -386,7 +386,7 @@ call self%add_to_aggregate_variable(standard_variables%attenuation_coefficient_o
 
 ## Adding parameters
 
-Model parameters are space- and time-independent variables that are set once, at the start of a simulation. They then remain unchanged for the duration of the simulation. Biogeochemical models in FABM store the value of their parameters in the model's derived type, `type_INSTITUTE_MODELNAME`. The values are set once in the subroutine `initialize`, which typically retrieves parameter values from file. 
+Model parameters are space- and time-independent variables that are given a value once, at the start of a simulation. They then remain unchanged for the duration of the simulation. Biogeochemical models in FABM store the value of their parameters in the model's derived type, `type_INSTITUTE_MODELNAME`. The values are set once in the subroutine `initialize`, which typically retrieves parameter values from file. 
 
 Adding a new parameter `NAME` first requires adding it to the model's derived type: 
 
