@@ -105,7 +105,7 @@ cmake --build <BUILDDIR>
 ```
 
 where `<BUILDDIR>` is a new directory (existing and empty, or to be created) where build files can be stored,
-and `<FABMDIR>` is the directory with the FABM source code.
+and `<FABMDIR>` is the directory with the FABM source code. For hosts that use cmake themselves, such as [GOTM](./GOTM), you typically just append then `-DFABM_EXTRA_INSTITUTES=<INSTITUTE>` and `-DFABM_<INSTITUTE>_BASE=<DIR>` in the first call to cmake.
 
 To compile [pyfabm](https://fabm.net/python) with your new model, the extra arguments must be set in the file `<FABMDIR>/setup.cfg` instead. This file must include a `[build_ext]` section with a parameter `cmake_opts=-DFABM_EXTRA_INSTITUTES=<INSTITUTE> -DFABM_<INSTITUTE>_BASE=<DIR>`. For instance, the file could contain:
 
