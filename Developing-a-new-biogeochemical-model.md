@@ -97,26 +97,28 @@ You can now compile FABM with your model included, as described under [Building 
 To use your new directory, you will need to specify `-DFABM_EXTRA_INSTITUTES=<INSTITUTE> -DFABM_<INSTITUTE>_BASE=<DIR>` when you compile FABM,
 where `<INSTITUTE>` is your chosen institute name and `<DIR>` is your copy of the `template` directory.
 
-For instance, to compile the FABM library with your new model:
+For instance:
 
-```
-cmake -B <BUILDDIR> -S <FABMDIR> -DFABM_EXTRA_INSTITUTES=<INSTITUTE> -DFABM_<INSTITUTE>_BASE=<DIR>
-cmake --build <BUILDDIR>
-```
+* to compile the FABM library with your new model:
 
-where `<BUILDDIR>` is a new directory (existing and empty, or to be created) where build files can be stored,
-and `<FABMDIR>` is the directory with the FABM source code. For hosts that use cmake themselves, such as [GOTM](./GOTM), you typically just append then `-DFABM_EXTRA_INSTITUTES=<INSTITUTE>` and `-DFABM_<INSTITUTE>_BASE=<DIR>` in the first call to cmake.
+  ```
+  cmake -B <BUILDDIR> -S <FABMDIR> -DFABM_EXTRA_INSTITUTES=<INSTITUTE> -DFABM_<INSTITUTE>_BASE=<DIR>
+  cmake --build <BUILDDIR>
+  ```
 
-To compile [pyfabm](https://fabm.net/python) with your new model, the extra arguments must be set in the file `<FABMDIR>/setup.cfg` instead. This file must include a `[build_ext]` section with a parameter `cmake_opts=-DFABM_EXTRA_INSTITUTES=<INSTITUTE> -DFABM_<INSTITUTE>_BASE=<DIR>`. For instance, the file could contain:
+  where `<BUILDDIR>` is a new directory (existing and empty, or to be created) where build files can be stored,
+  and `<FABMDIR>` is the directory with the FABM source code.
+* For hosts that use cmake themselves, such as [GOTM](./GOTM), you typically just append then `-DFABM_EXTRA_INSTITUTES=<INSTITUTE>` and `-DFABM_<INSTITUTE>_BASE=<DIR>` in the first call to cmake.
+* To compile [pyfabm](https://fabm.net/python) with your new model, the extra arguments must be set in the file `<FABMDIR>/setup.cfg` instead. This file must include a `[build_ext]` section with a parameter `cmake_opts=-DFABM_EXTRA_INSTITUTES=<INSTITUTE> -DFABM_<INSTITUTE>_BASE=<DIR>`. For instance, the file could contain:
 
-```
-[build_ext]
-cmake_opts=-DFABM_EXTRA_INSTITUTES=<INSTITUTE> -DFABM_<INSTITUTE>_BASE=<DIR>
-```
+  ```
+  [build_ext]
+  cmake_opts=-DFABM_EXTRA_INSTITUTES=<INSTITUTE> -DFABM_<INSTITUTE>_BASE=<DIR>
+  ```
 
-You then rebuild pyfabm with `pip install <FABMDIR>`.
+  You then rebuild pyfabm with `pip install <FABMDIR>`.
 
-Other hosts built on top of pyfabm often use a similar mechanism. For instance, the equivalent file in [pygetm](https://github.com/BoldingBruggeman/getm-rewrite) is `<PYGETMDIR>/python/setup.cfg` and in [fabmos](https://github.com/BoldingBruggeman/fabmos/wiki) it is `<FABMOSDIR>/setup.cfg`.
+  Other hosts built on top of pyfabm often use a similar mechanism. For instance, the equivalent file in [pygetm](https://github.com/BoldingBruggeman/getm-rewrite) is `<PYGETMDIR>/python/setup.cfg` and in [fabmos](https://github.com/BoldingBruggeman/fabmos/wiki) it is `<FABMOSDIR>/setup.cfg`.
 
 ### Testing the empty model
 
