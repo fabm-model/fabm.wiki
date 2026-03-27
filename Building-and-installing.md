@@ -68,7 +68,7 @@ If you experience problems with any of the above compilers, or have found that F
 
 # Compilation settings
 
-FABM's default compilation settings are fine for most applications. The following settings can be useful under specific circumstances. They are typically used to accommodate specific Fortran compilers or host models. You use these settings by providing them to cmake, either on the command line with, for instance, `-DFABM_REAL_KIND="selected_real_kind(6)"` or `-DFABM_USE_DO_CONCURRENT=OFF`, or by configuring them in cmake-gui or ccmake.
+FABM's default compilation settings are fine for most applications. The following settings can be useful under specific circumstances. They are typically used to accommodate specific Fortran compilers or host models. You use these settings by providing them to cmake, either on the command line with, for instance, `-DFABM_REAL_KIND="selected_real_kind(6)"` or `-DFABM_USE_DO_CONCURRENT=OFF`, or by configuring them in [cmake-gui](https://cmake.org/cmake/help/latest/manual/cmake-gui.1.html) or [ccmake](https://cmake.org/cmake/help/latest/manual/ccmake.1.html).
 
 |Setting|Usage|
 |---|---|
