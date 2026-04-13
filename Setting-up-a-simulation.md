@@ -85,7 +85,7 @@ FABM includes a number of simple building blocks that can be used to add functio
 
 ## Surface fluxes
 
-You can impose time- and space-varying surface fluxes (e.g. atmospehric depostion) for any existing state variable. To use this, add the following to `fabm.yaml`:
+You can impose time- and space-varying surface fluxes (e.g. atmospheric deposition) for any existing state variable. To use this, add the following to `fabm.yaml`:
 
 ```
   <INSTANCE_NAME>:
@@ -94,5 +94,5 @@ You can impose time- and space-varying surface fluxes (e.g. atmospehric depostio
       target: <TARGET_STATE_VARIABLE>
 ```
 
-This creates a new horizontal dependency `<INSTANCE_NAME>_flux`, which is typically fulfilled by pointing the host to a file to read the time/space varying values from.  The units of this flux are `<STATE_VARIABLE_UNITS> m s-1`. For state variables expressed as `quantity m-3`, the flux thus has units `quantity m-2 s-1`.
+This creates a new horizontal dependency `<INSTANCE_NAME>_flux`, which is typically fulfilled by pointing the host to a file to read the time/space varying values from.  The units of this flux are `<STATE_VARIABLE_UNITS> m s-1`. For state variables expressed as `quantity m-3`, the flux thus has units `quantity m-2 s-1`. The `external_surface_flux` optionally takes a `scale_factor` parameter, which will be applied to (multiplied with) the flux before it is applied to the target state variable.
 
