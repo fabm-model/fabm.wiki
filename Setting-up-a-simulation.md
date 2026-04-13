@@ -81,7 +81,7 @@ At the top-level, the file contains a single `instances` element. Below this, ac
 
 # Built-in model building blocks
 
-FABM includes a number of simple building blocks that can be used to add functionality to model configurations wihtout having to write new code. These can be added as new model instances to `fabm.yaml`, where they are coupled to existing modules to modify or extend their functionality.
+FABM includes a number of simple building blocks that can be used to add functionality to model configurations without having to write new code. These can be added as new model instances to `fabm.yaml`, where they are coupled to existing modules to modify or extend their functionality.
 
 ## Surface fluxes
 
@@ -94,5 +94,5 @@ You can impose time- and space-varying surface fluxes (e.g. atmospehric depostio
       target: <TARGET_STATE_VARIABLE>
 ```
 
-This creates a new horizontal dependency `<INSTANCE_NAME>_flux`, which is typically fulfilled by pointing the host to a file to read the time/space varying values from.  The units of this flux are <STATE_VARIABLE_UNITS> * m s-1. For state variables expressed as `quantity m-3`, the flux thus has units `quantity m-2 s-1`.
+This creates a new horizontal dependency `<INSTANCE_NAME>_flux`, which is typically fulfilled by pointing the host to a file to read the time/space varying values from.  The units of this flux are `<STATE_VARIABLE_UNITS> m s-1`. For state variables expressed as `quantity m-3`, the flux thus has units `quantity m-2 s-1`.
 
