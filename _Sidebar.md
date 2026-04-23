@@ -26,6 +26,7 @@ Developer guide
 
 1. [Developing a new biogeochemical model](Developing-a-new-biogeochemical-model)
    * [Coupling and modularity](Coupling-and-modularity)
+   * [Mapping between depth-explicit and depth-integrated models](Coupling-2D-and-3D) (coupling lower and higher trophic levels)
 2. [Using FABM from a physical model](Using-FABM-from-a-physical-model)
 3. [List of standard variables](List-of-standard-variables)
 
