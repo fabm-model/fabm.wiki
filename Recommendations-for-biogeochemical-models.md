@@ -37,12 +37,13 @@ Use the standard routines where possible: “do” for the pelagic, “do_bottom
 ## Phytoplankton
 * Register your contribution to total chlorophyll, even if you do not normally track it, and would only assume it to be proportional to biomass. That is because chlorophyll is a crucial quantity in many models you may be coupled to (e.g., irradiance)
 * Register you contribution to net primary production to support selected higher trophic level models (e.g., SEAPODYM)
-Predators (e.g., zooplankton)
-* Use particle conventions to obtain prey biomass (read-only) and destroy your prey by applying the same specific loss rate to all state variables (see “Particles: grouped couplings and generalized access”)
+
+## Predators (e.g., zooplankton)
+* [Use particle conventions to obtain prey biomass (read-only) and destroy your prey by applying the same specific loss rate to all state variables](https://github.com/fabm-model/fabm/wiki/Coupling-and-modularity#particles-grouped-couplings-and-generalized-access)
 * Consider generalizing the zooplankton type of accept any number of prey, configurable and couplable in fabm.yaml, instead of using a fixed set of prey types with hardcoded names. Together with the particle convention (previous item), this would enable your zooplankton implementation to work within other biogeochemical/lower trophic level models.
 
 ## Carbonate system
-* If using parametrized alkalinity, register it with act_as_state_variable=.true. (see “Your diagnostic, my state variable”)
+* If using parametrized alkalinity (e.g. alkalinity is a function of salinity), [register it with `act_as_state_variable=.true.`](https://github.com/fabm-model/fabm/wiki/Coupling-and-modularity#your-diagnostic-my-state-variable)
 * If you are using not-trivial logic to calculate alkalinity, consider placing it in a stand-alone alkalinity module, separate from the rest of the carbonate system. That module can then be re-used with other carbonate system solvers.
 
 ## Irradiance
@@ -50,5 +51,5 @@ Predators (e.g., zooplankton)
 
 ## Higher trophic levels (2D)
 This section discusses organisms that move fast in the vertical, to the extent that that they can be represented by depth-integrated biomass and a prescribed vertical distribution. This distribution may be variable, for example, dependent on time, depth, environmental variables such as temperature, or prey availability.
-* If you are implementing such a model in FABM anew, we recommend you review the new functionality introduced for this purpose (see “New functionality for coupling 2D and 3D”). It provides a flexible method for mapping 2D predators over the pelagic, and ensures their interactions with pelagic variables are mass conserving.
+* If you are implementing such a model in FABM anew, we recommend you review [the functionality introduced recently for this purpose](https://github.com/fabm-model/fabm/wiki/Coupling-2D-and-3D). It provides a flexible method for mapping 2D predators over the pelagic, and ensures their interactions with pelagic variables are mass conserving.
 * The recommendations for generic predators (“Predators (e.g., zooplankton)”) apply: by permitting the number and names of prey to be defined at runtime in fabm.yaml, and by accessing prey constituents through standard names (“total_carbon”, etc.), your HTL model will be compatible with a wide range of biogeochemical/lower trophic level models, and thus shareable across CMEMS Monitoring and Forecasting Centres.
