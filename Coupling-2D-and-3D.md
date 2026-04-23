@@ -6,7 +6,7 @@ Version 2.1 of FABM adds new functionality to facilitate the mapping between the
 
 # Base type
 
-The primary way to use this new functionality is to have your predator module inherit from the new `type_depth_integrated_particle` type introduced in [new Fortran module `fabm_builtin_depth_mapping`](https://github.com/fabm-model/fabm/blob/neccton/src/builtin/depth_mapping.F90):
+The primary way to use this new functionality is to have your predator module inherit from the new `type_depth_integrated_particle` type introduced in [new Fortran module `fabm_builtin_depth_mapping`](https://github.com/fabm-model/fabm/blob/master/src/builtin/depth_mapping.F90):
 
 ```
 type, extends(type_depth_integrated_particle) :: type_depth_integrated_predator
