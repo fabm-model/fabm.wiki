@@ -38,7 +38,7 @@ The one new step is to couple the new dependency to the actual depth-average of 
 call self%request_mapped_coupling(self%id_temp, standard_variables%temperature, average=.true.)
 ```
 
-This sets up a [child model](https://github.com/fabm-model/fabm/wiki/Coupling-and-modularity#child-models-and-mapping-across-domains) that performs the depth-averaging, as shown in Fig 6. request_mapped_coupling will ensure that this child model will respect the vertical weights that specify the predator habitat. The argument `average=.true.` ensures that `id_temp` will receive the depth average (∑_k▒〖w_k c_k h_k 〗)⁄(∑_k▒〖w_k h_k 〗), with  w_k, c_k and h_k representing local distribution weights, temperature, and layer thickness, respectively. If the average argument is omitted or set to `.false.`, `id_temp` receives the depth integral ∑_k▒〖w_k c_k h_k 〗 instead.
+This sets up a [child model](https://github.com/fabm-model/fabm/wiki/Coupling-and-modularity#child-models-and-mapping-across-domains) that performs the depth-averaging, as shown in Fig 6. request_mapped_coupling will ensure that this child model will respect the vertical weights that specify the predator habitat. The argument `average=.true.` ensures that `id_temp` will receive the depth average (∑_k▒〖w_k c_k h_k 〗)⁄(∑_k▒〖w_k h_k 〗), with  w_k, c_k and h_k representing local distribution weights, temperature, and layer thickness, respectively. If the `average` argument is omitted or set to `.false.`, `id_temp` receives the depth integral ∑_k▒〖w_k c_k h_k 〗 instead.
  
 <img width="940" height="390" alt="image" src="https://github.com/user-attachments/assets/ef264e81-2ab8-4ce4-8cb3-6cd2c3c9e5ea" />
 
