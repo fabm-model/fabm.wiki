@@ -4,6 +4,8 @@ The coupling functionality in FABM was foremost designed to enable _local_ inter
 
 Version 2.1 of FABM adds new functionality to facilitate the mapping between the 3D pelagic environment (e.g., temperature, net primary production, prey) and 2D higher trophic levels, while respecting the vertical distribution of the predator and guaranteeing mass conservation. This is specifically designed to facilitate the coupling between lower and higher trophic level models.
 
+This section describes the new functionality and also illustrates what happens behind the scenes. It is not essential to know the latter before impleemnting a new depth-integrated/higher-trophic level model. To get started quickly, take a look at [the example included with FABM](https://github.com/fabm-model/fabm/blob/master/src/models/examples/particle/depth_integrated_predator.F90).
+
 # Base type
 
 The primary way to use this new functionality is to have your predator module inherit from the new `type_depth_integrated_particle` type introduced in [new Fortran module `fabm_builtin_depth_mapping`](https://github.com/fabm-model/fabm/blob/master/src/builtin/depth_mapping.F90):
