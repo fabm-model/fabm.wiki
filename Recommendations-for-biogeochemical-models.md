@@ -12,9 +12,9 @@ The optimum level of modularity depends on the intended uses of the model. In pr
 
 Particle-based modularisation has several benefits:
 
-1. the same code can be used to construct different ecosystem configurations (by adding or removing plankton functional types in fabm.yaml);
+1. the same code can be used to construct different ecosystem configurations (by adding or removing plankton functional types in `fabm.yaml`);
 2. consolidated codes for generic phytoplankton and generic zooplankton are written once (no separate copies for pico-, nano-, and microphytoplankton, diatoms, califyers, etc.), which reduces code size, guarantees consistency among plankton functional types, and reduces the risk for bugs;
-3. mass conservation can be diagnosed per module, which makes conservation checking much easier (see “Conservation checks”).
+3. [mass conservation can be diagnosed per module, which makes conservation checking much easier](https://github.com/fabm-model/fabm/wiki/Coupling-and-modularity#conservation-checks).
 
 ## Registering variables
 * Each module can register any mixture of state variables, diagnostic variables, dependencies and state dependencies that it needs (see also “Variables”).
