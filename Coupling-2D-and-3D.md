@@ -80,7 +80,7 @@ Finally, it would be coupled to the depth-integrated total carbon of a “waste�
 call self%request_mapped_coupling_to_model(self%id_waste_c, 'waste', standard_variables%total_carbon)
 ```
 
-In this case, we do not specify argument `average=.true.`, since we will provide a depth-integrated waste source. Accordingly, the dependency has units mmol C m-2.
+In this case, we do not specify argument `average=.true.`, since we will provide a depth-integrated waste source. Accordingly, the dependency is expressed per unit surface area, not per volume.
 
 The above syntax is all nearly identical to the treatment of depth-averaged temperature and prey described earlier. However, the fact that `id_waste_c` is a state variable changes the behaviour of the depth-integrating child model, as shown in Fig 8. It now sets up a child instance that collects source terms for the depth-integrated carbon waste and redistributes them over the original depth-explicit waste; all while respecting the predator’s depth distribution.
  
