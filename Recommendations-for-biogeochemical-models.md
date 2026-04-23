@@ -20,7 +20,7 @@ Particle-based modularisation has several benefits:
 * Each module can register any mixture of state variables, diagnostic variables, dependencies and state dependencies that it needs (see also “Variables”).
 * To simplify implicit coupling (see “Coupling specification”), link your state variables and diagnostic variables to [a predefined standard variable identity](https://github.com/fabm-model/fabm/wiki/List-of-standard-variables) where appropriate. This is done by supplying the standard_variable argument during registration, e.g., `standard_variable=standard_variables%alkalinity_expressed_as_mole_equivalent` when you register alkalinity. Note that if you do this, you promise that units of your variable and the predefined standard variable are identical.
 * Register the contributions of your state and diagnostic variables to aggregate variables (see “Aggregate variables”). This is essential for conserved quantities such as total carbon, nitrogen, phosphorus, silicon, iron, since aggregate variable are use both for model coupling (see “Particles: grouped couplings and generalized access”). However, it is also useful for additional aggregate quantities such as total chlorophyll, which is widely used by irradiance models to compute attenuation, and net primary production, which is used by higher trophic level models (e.g., SEAPODYM-LMTL).
-* If you see a need for additional standard variable identities, please contact the authors or post a message on [the FABM discussion forum](https://github.com/fabm-model/fabm/discussions).
+* If you see a need for additional standard variable identities, post a message on [the FABM discussion forum](https://github.com/fabm-model/fabm/discussions).
 
 ## Coupling to other modules
 
