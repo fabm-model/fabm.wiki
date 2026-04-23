@@ -48,7 +48,7 @@ Use the standard routines where possible: `do` for the pelagic, `do_bottom` for 
 * If you are using not-trivial logic to calculate alkalinity, place it in a stand-alone alkalinity module, separate from the rest of the carbonate system. That module can then be re-used with other carbonate system solvers. Your carbonate system itself can then be used with fully prognostic alkalinity too.
 * Do not include state variables beyond total Dissolved Inorganic Carbon (DIC) and alkalinity. For instance, state variables for particulate inorganic carbon (total calcium carbonate, aragonite, calcite, free coccoliths, etc.) should not be included here but placed in a separate module.
 * Allow for time/space varying atmospheric pCO2 by registered this as a surface dependency linked to `standard_variables%mole_fraction_of_carbon_dioxide_in_air`
-* Register total alkalinity with standard variable identity `standard_variables%alkalinity_expressed_as_mole_equivalent`, both when you are providing it as a diagsnostic or state avriable, and when you register dependencies on it.
+* Register total alkalinity with standard variable identity `standard_variables%alkalinity_expressed_as_mole_equivalent`, both when you are providing it as a diagnostic or state variable, and when you register dependencies on it.
 * If using parametrized alkalinity (e.g. alkalinity is a function of salinity), [you could potentially register it with `act_as_state_variable=.true.` to track biological pertubations of the background alkalinity](https://github.com/fabm-model/fabm/wiki/Coupling-and-modularity#your-diagnostic-my-state-variable)
 
 ## Irradiance
