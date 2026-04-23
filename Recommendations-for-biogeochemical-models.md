@@ -43,8 +43,8 @@ Use the standard routines where possible: “do” for the pelagic, “do_bottom
 * Consider generalizing the zooplankton type of accept any number of prey, configurable and couplable in `fabm.yaml`, instead of using a fixed set of prey types with hardcoded names. Together with the particle convention (previous item), this would enable your zooplankton implementation to work within other biogeochemical/lower trophic level models.
 
 ## Carbonate system
+* If you are using not-trivial logic to calculate alkalinity, place it in a stand-alone alkalinity module, separate from the rest of the carbonate system. That module can then be re-used with other carbonate system solvers. The carbonate system itself can then be used with fully prognostic alkalinity too.
 * If using parametrized alkalinity (e.g. alkalinity is a function of salinity), [register it with `act_as_state_variable=.true.`](https://github.com/fabm-model/fabm/wiki/Coupling-and-modularity#your-diagnostic-my-state-variable)
-* If you are using not-trivial logic to calculate alkalinity, consider placing it in a stand-alone alkalinity module, separate from the rest of the carbonate system. That module can then be re-used with other carbonate system solvers.
 
 ## Irradiance
 * For more complex models (e.g., spectrally resolving), consider separating the atmospheric component (if any), the underwater radiative transfer model, and the calculation of (broadband/wavelength-explicit) absorption/scattering/attenuation properties summed across Inherent Optical Properties (IOPs). This allows the first two components to work unmodified with new parametrisations (e.g., new absorption and scattering spectra) and new IOPs.
