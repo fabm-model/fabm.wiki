@@ -39,7 +39,7 @@ FABM-based models change their state variables by providing _sources_: the insta
 
 For interior [pelagic] state variables, FABM-based models can additionally prescribe surface and bottom fluxes: the instantaneous flux of the variable over the surface and bottom interface of the water column. These are positive for inward fluxes (i.e., fluxes that increase the pelagic variable).
 
-### Aggregate variables
+## Aggregate variables
 
 FABM-based models can register any variable they like, in whatever unit they like. However, to facilitate coupling between models, and to allow FABM to verify conservation of mass (e.g., totals of chemical elements), FABM asks models to declare how their variables contribute to [_standard variables_, e.g., total carbon, total nitrogen](https://github.com/fabm-model/fabm/wiki/List-of-standard-variables#universal-variables). These links are registered as part of model initialization by calling `add_to_aggregate_variable`. For example, the nitrogen-based NPZD example would use
 
