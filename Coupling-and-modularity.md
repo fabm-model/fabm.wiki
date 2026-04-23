@@ -35,7 +35,7 @@ Where grid-aware operations are needed, they typically involved vertical loops, 
 
 ## Source terms and surface/bottom fluxes
 
-FABM-based models change their state variables by providing _sources_: the instantaneous rate of change of the variable due to the biogeochemical/ecological processes described by the model. In FABM, these source terms can be positive (the variable increases) or negative (the variable decreases), so in practice they are equivalent to the sources-minus-sinks tracked in e.g. NEMO.
+FABM-based models change their state variables by providing _sources_: the instantaneous rate of change of the variable due to the biogeochemical/ecological processes described by the model. In FABM, these source terms can be positive (the variable increases) or negative (the variable decreases), so in practice they are equivalent to the sources-minus-sinks tracked in e.g. [NEMO](https://www.nemo-ocean.eu).
 
 For interior [pelagic] state variables, FABM-based models can additionally prescribe surface and bottom fluxes: the instantaneous flux of the variable over the surface and bottom interface of the water column. These are positive for inward fluxes (i.e., fluxes that increase the pelagic variable).
 
