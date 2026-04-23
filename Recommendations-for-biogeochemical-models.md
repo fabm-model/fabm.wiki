@@ -1,6 +1,6 @@
 # Introduction
 
-This section describes how the design and implementation of biogeochemical models can be optimized to integrate well with other FABM-based modular biogeochemical models, such as those underpinning the [Copernicus Marine Service](https://marine.copernicus.eu/). The conventions described here are therefore _optional_ - while they can facilitate collaboration (notably, exchange of modules), other appraaches that use standard FABM APIs are perfectly valid.
+This section describes how the design and implementation of biogeochemical models can be optimized to integrate well with other FABM-based modular biogeochemical models, such as those underpinning the [Copernicus Marine Service](https://marine.copernicus.eu/). The conventions described here are therefore _optional_ - while they can facilitate collaboration (notably, exchange of modules), other approaches that use standard FABM APIs remain perfectly valid.
 
 # In general
 
