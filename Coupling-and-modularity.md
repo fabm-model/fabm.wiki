@@ -250,9 +250,9 @@ However, in some scenarios it is helpful if these rules can be relaxed. For exam
 A more interesting scenario is when the source terms (or surface/bottom fluxes) for such a diagnostic-masquerading-as-state-variable should not be discarded but collected and processed in some way. For example, when ERSEM is configured to use parameterized alkalinity, it calculates an abiotic reference value of alkalinity from salinity, but it simultaneously tracks the change in alkalinity due to biological processes in a new state variable called "bioalkalinity". The (diagnostic) total alkalinity is computed as the sum of the salinity-based reference value and the current bioalkalinity. In this way, the impact of biogeochemical processes on alkalinity is still represented. To achieve this in FABM, the diagnostic total alkalinity is registered with act_as_state_variable=.true. ERSEM’s modules will couple to this variable and calculate source terms for it. These terms are now no longer discarded, but applied instead to the bioalkalinity state variable. That is achieved in a few lines:
 
 ```
-call self%register_diagnostic_variable(self%id_TA_diag,'TA','mmol/m^3','total alkalinity', act_as_state_variable=.true., standard_variable=standard_variables%alkalinity_expressed_as_mole_equivalent)
-call self%register_state_variable(self%id_bioalk,'bioalk','mmol/m^3','bioalkalinity')
-call copy_fluxes(self,self%id_TA_diag,self%id_bioalk)
+call self%register_diagnostic_variable(self%id_TA_diag, 'TA', 'mmol/m^3', 'total alkalinity', act_as_state_variable=.true., standard_variable=standard_variables%alkalinity_expressed_as_mole_equivalent)
+call self%register_state_variable(self%id_bioalk,'bioalk', 'mmol/m^3', 'bioalkalinity')
+call copy_fluxes(self, self%id_TA_diag, self%id_bioalk)
 ```
 
 Here, the `copy_fluxes` routine takes the total sources for the diagnostic total alkalinity and redirects them to state variable bioalkalinity.
