@@ -92,7 +92,7 @@ The rate distributor module supports one alternative redistribution rule, under 
 
 # Applying loss terms to pelagic prey
 
-The final new component is the ability to access (loop over) all depth-integrated state variables of a coupled pelagic instance, and to provide depth-integrated rates of change for each. This is typically used to apply the same relative loss rate to all constituents of a prey (e.g., carbon, nitrogen, phosphorus, chlorophyll, etc.), without having to know the prey’s implementation details. It allows the same prey treatment as described near the end of section “Particles: grouped couplings and generalized access”. To use this functionality, you first add a model dependency to the model type:
+The final new component is the ability to access (loop over) all depth-integrated state variables of a coupled pelagic instance, and to provide depth-integrated rates of change for each. This is typically used to apply the same relative loss rate to all constituents of a prey (e.g., carbon, nitrogen, phosphorus, chlorophyll, etc.), without having to know the prey’s implementation details. It allows the same prey treatment as described near the end of section [Particles: grouped couplings and generalized access](https://github.com/fabm-model/fabm/wiki/Coupling-and-modularity#particles-grouped-couplings-and-generalized-access). To use this functionality, you first add a model dependency to the model type:
 
 ```
 type (type_model_id) :: id_prey_int
