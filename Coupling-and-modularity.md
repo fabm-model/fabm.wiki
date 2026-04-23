@@ -235,7 +235,7 @@ call self%request_coupling(self%id_intprey, '../totprey_integrator/result')
 
 This creates two children of mesozooplankton: `totprey_summation` calculates the sum of all prey across the pelagic, `totprey_integrator` subsequently calculates its depth integral. The terms to include in the summation are set by calling `add_component`. This is a custom routine of `type_weighted_sum` that ensures a dependency on the term will be set up and coupled to the specified named variable (the `'../prey' // trim(index) // 'c'` argument provided to `add_component`). The field to integrate is set by coupling the "source" of the integrator to the "result" of the sum, by calling `request_coupling`. The final dependency on depth-integrated prey is linked to the result of the depth integration by another call to `request_coupling`.
 
-These operations happen under the hood and are not visible to the user of your model, or configurable in fabm.yaml`, since the responsible models are created and added (with `add_child`) and coupled (with `request_coupling`) automatically.
+These operations happen under the hood and are not visible to the user of your model, or configurable in `fabm.yaml`, since the responsible models are created and added (with `add_child`) and coupled (with `request_coupling`) automatically.
 
 You may note that the above design can only work if FABM respects the intended call order: summation, then depth integration, then mesozooplankton sources. This is the case. FABM infers from the dependencies between the three modules which needs to be called first and guarantees that this will be done correctly.
 
