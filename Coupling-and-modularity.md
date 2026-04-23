@@ -122,12 +122,12 @@ Mass conservation applies to all sources combined (e.g., Fig. 2), but also at th
 
 Fortunately, FABM makes such granular mass conservation checking easy: if you add a single line with `check_conservation: true` at the top of `fabm.yaml`, FABM will calculate the total change in all known conserved quantities for every active module, e.g., the change in total nitrogen due to phytoplankton, the change in total nitrogen due to zooplankton, etc. This is done separately for the pelagic (i.e., sources computed from the `do` routine), the bottom (`do_bottom` routine) and surface (`do_surface`). Each of the resulting sums is available as a diagnostic for output, with names of `<instance_name>_change_in_<standard_variable_name><_domain>`, with <domain> being empty (for the pelagic), “at_surface”, or “at_bottom”. This greatly increases the number of metrics available to for checking model validity.
 
-For FABM to generate appropriate conservation diagnostics, it needs to be aware of the link between model variables (e.g., "phytoplankton") and conserved quantities (e.g., "total nitrogen"). These links are registered as part of model initialization as described in section “Aggregate variables”.
+For FABM to generate appropriate conservation diagnostics, it needs to be aware of the link between model variables (e.g., "phytoplankton") and conserved quantities (e.g., "total nitrogen"). [These links are registered as part of model initialization.](#aggregate-variables)
 Finally, it should be noted that the generation of source conservation diagnostics is computationally costly: First, it requires FABM to trap each source term before it is added to the accumulated per-variable sources. Second, it will result in the calculation of large numbers of sums (number of model instances × number of conserved quantities × 3 for interior, bottom and state). Thus, this feature would typically be active during testing, but deactivated in production/operational simulations.
 
 # Coupling specification
 
-As mentioned above, the coupling between modules is deferred until runtime. Specifically, the links between modules are set in the "coupling" sections of FABM’s runtime configuration file, `fabm.yaml`. For the NPZD example from Fig. 4, that would look like:
+As mentioned above, the coupling between modules is deferred until runtime. Specifically, the links between modules are set in the "coupling" sections of FABM's runtime configuration file, `fabm.yaml`. For the NPZD example from Fig. 4, that would look like:
 
 ```
 instances:
