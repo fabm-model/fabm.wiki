@@ -62,7 +62,7 @@ More information about coupling to model instances and the use of standard varia
 
 # Distributing depth-integrated source terms over the pelagic
 
-The above examples set up read-only dependencies: they allow you to easily obtain the value of the depth average or integral of a depth-explicit variable. What if you also want to return source terms for this variable? In that case, the syntax is the same, except that the receiving variable should be a state variable dependency (access: read, increment sources), rather than a plain dependency (read access only). For example, to link to a pelagic waste pool to which you want to direct a depth-integrated carbon flux, the dependency would be declared like:
+The above examples set up read-only dependencies: they allow you to easily obtain the (weighted) depth average or integral of a depth-explicit variable. What if you also want to return source terms for this variable? In that case, the syntax is the same, except that the receiving variable should be a state variable dependency (access: read, increment sources), rather than a plain dependency (read access only). For example, to link to a pelagic waste pool to which you want to direct a depth-integrated carbon flux, the dependency would be declared like:
 
 ```
 type (type_surface_state_variable_id) :: id_waste_c
