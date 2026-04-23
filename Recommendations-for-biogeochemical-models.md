@@ -40,7 +40,7 @@ Use the standard routines where possible: “do” for the pelagic, “do_bottom
 
 ## Predators (e.g., zooplankton)
 * [Use particle conventions to obtain prey biomass (read-only) and destroy your prey by applying the same specific loss rate to all state variables](https://github.com/fabm-model/fabm/wiki/Coupling-and-modularity#particles-grouped-couplings-and-generalized-access)
-* Consider generalizing the zooplankton type of accept any number of prey, configurable and couplable in fabm.yaml, instead of using a fixed set of prey types with hardcoded names. Together with the particle convention (previous item), this would enable your zooplankton implementation to work within other biogeochemical/lower trophic level models.
+* Consider generalizing the zooplankton type of accept any number of prey, configurable and couplable in `fabm.yaml`, instead of using a fixed set of prey types with hardcoded names. Together with the particle convention (previous item), this would enable your zooplankton implementation to work within other biogeochemical/lower trophic level models.
 
 ## Carbonate system
 * If using parametrized alkalinity (e.g. alkalinity is a function of salinity), [register it with `act_as_state_variable=.true.`](https://github.com/fabm-model/fabm/wiki/Coupling-and-modularity#your-diagnostic-my-state-variable)
