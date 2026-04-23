@@ -1,3 +1,7 @@
+# Introduction
+
+By design, FABM places minimal constraints on the design of biogeochemical models: while these need to use specific interfaces to define their variables, parameters and source terms, FABM does not specify which processes or variables should be represented, what units they use, and how the underlying code is structured. Nevertheless, particular useful patterns for structuring ("modularizing") models have emeged over time. This guide describes these patterns and the underlying FABM functionality that they use.
+
 # Common ingredients of FABM-based models
 
 ## Models, instances and modules
