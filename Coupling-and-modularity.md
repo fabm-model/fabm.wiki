@@ -41,7 +41,7 @@ For interior [pelagic] state variables, FABM-based models can additionally presc
 
 ### Aggregate variables
 
-FABM-based models can register any variable they like, in whatever unit they like. However, to facilitate coupling between models, and to allow FABM to verify conservation of mass (e.g., totals of chemical elements), FABM asks models to declare how their variables contribute to _standard variables_, e.g., total carbon, total nitrogen. These links are registered as part of model initialization by calling `add_to_aggregate_variable`. For example, the nitrogen-based NPZD example would use
+FABM-based models can register any variable they like, in whatever unit they like. However, to facilitate coupling between models, and to allow FABM to verify conservation of mass (e.g., totals of chemical elements), FABM asks models to declare how their variables contribute to [_standard variables_, e.g., total carbon, total nitrogen](https://github.com/fabm-model/fabm/wiki/List-of-standard-variables#universal-variables). These links are registered as part of model initialization by calling `add_to_aggregate_variable`. For example, the nitrogen-based NPZD example would use
 
 ```
 call self%add_to_aggregate_variable(standard_variables%total_nitrogen, self%id_p)
