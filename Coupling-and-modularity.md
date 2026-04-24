@@ -61,7 +61,7 @@ This would be appropriate for a phytoplankton pool represented in mmol N m-3, an
 
 # A modularisation example
 
-Every FABM module contains an initialize routine that registers its state variables, diagnostics and dependencies. In the simple Nutrient-Phytoplankton-Zooplankton-Detritus (NPZD) model shown in Figure 2, this routine calls FABM’s register_state_variable routine four times:
+Every FABM module contains an `initialize` routine that registers its state variables, diagnostics and dependencies. In the simple Nutrient-Phytoplankton-Zooplankton-Detritus (NPZD) model shown in Figure 2, this routine calls FABM’s register_state_variable routine four times:
 
 ```
 call self%register_state_variable(self%id_n, 'n', 'mmol m-3', 'nutrients')
