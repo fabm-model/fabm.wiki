@@ -232,7 +232,7 @@ call self%add_child(totprey_summation, 'totprey_summation')
 ! Set up the depth integral
 allocate(totprey_integrator)
 call self%add_child(totprey_integrator, 'totprey_integrator')
-call totprey_integrator%request_coupling('source', '../ totprey_summation/result')
+call totprey_integrator%request_coupling('source', '../totprey_summation/result')
 
 ! Couple our dependency on depth-integrated prey to the child model calculating it
 call self%register_dependency(self%id_intprey, 'intprey', 'mg C m-2', 'depth-integrated prey')
