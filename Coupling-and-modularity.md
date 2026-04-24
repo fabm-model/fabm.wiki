@@ -169,11 +169,11 @@ To address these issues, FABM introduces the concept of a _particle model_, repr
 do iprey = 1, self%nprey
    write (index,'(i0)') iprey
    call self%register_model_dependency(self%id_prey(iprey), 'prey' // trim(index))
-   call self%request_coupling_to_model(self%id_preyc(iprey), self%id_prey(iprey),standard_variables%total_carbon)
-   call self%request_coupling_to_model(self%id_preyn(iprey), self%id_prey(iprey),standard_variables%total_nitrogen)
-   call self%request_coupling_to_model(self%id_preyp(iprey), self%id_prey(iprey),standard_variables%total_phosphorus)
-   call self%request_coupling_to_model(self%id_preys(iprey), self%id_prey(iprey),standard_variables%total_silicate)
-   call self%request_coupling_to_model(self%id_preyl(iprey), self%id_prey(iprey),total_calcite_in_biota)
+   call self%request_coupling_to_model(self%id_preyc(iprey), self%id_prey(iprey), standard_variables%total_carbon)
+   call self%request_coupling_to_model(self%id_preyn(iprey), self%id_prey(iprey), standard_variables%total_nitrogen)
+   call self%request_coupling_to_model(self%id_preyp(iprey), self%id_prey(iprey), standard_variables%total_phosphorus)
+   call self%request_coupling_to_model(self%id_preys(iprey), self%id_prey(iprey), standard_variables%total_silicate)
+   call self%request_coupling_to_model(self%id_preyl(iprey), self%id_prey(iprey), total_calcite_in_biota)
 end do
 ```
 
