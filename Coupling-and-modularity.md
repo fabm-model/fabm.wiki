@@ -25,7 +25,7 @@ The central components of a FABM module are its variables: a model’s own state
 * _Diagnostic variables_ can be calculated at any time from the model state and environment.
 * _Dependencies_ are variables that need to be provided by an outside component, e.g., temperature from the hydrodynamic model, or pH from a carbonate system module.
 
-A variable is linked to a specific domain upon its declaration: the “interior” (pelagic), the water surface, or the bottom. More details about the types of variables and their handling is available [here](https://github.com/fabm-model/fabm/wiki/Developing-a-new-biogeochemical-model#adding-variables).
+A variable is linked to a specific domain upon its declaration: the “interior” (pelagic), the water surface, or the bottom. More details about the types of variables and their handling is available [here](Developing-a-new-biogeochemical-model#adding-variables).
 
 ## Routines
 
