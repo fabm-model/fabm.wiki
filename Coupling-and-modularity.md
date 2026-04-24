@@ -255,7 +255,7 @@ A more interesting scenario is when the source terms (or surface/bottom fluxes) 
 
 ```
 call self%register_diagnostic_variable(self%id_TA_diag, 'TA', 'mmol/m^3', 'total alkalinity', act_as_state_variable=.true., standard_variable=standard_variables%alkalinity_expressed_as_mole_equivalent)
-call self%register_state_variable(self%id_bioalk,'bioalk', 'mmol/m^3', 'bioalkalinity')
+call self%register_state_variable(self%id_bioalk, 'bioalk', 'mmol/m^3', 'bioalkalinity')
 call copy_fluxes(self, self%id_TA_diag, self%id_bioalk)
 ```
 
