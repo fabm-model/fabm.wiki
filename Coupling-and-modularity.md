@@ -16,7 +16,7 @@ P1:
     sum: 1.375
 ```
 
-Here, `model: ersem/primary_producer` points FABM to the code (specifically, the Fortran derived type) that implements the behaviour appropriate for the diatom instance. In this case, this is a generic primary producer code, flexible enough to describe any type of phytoplankton. Accordingly, additional phytoplankton instances (P2, P3, P4) introduced later in this configuration file use the same `model: ersem/primary_producer` implementation. This illustrates that multiple instances can use the same code, though they will typically set different parameter values. In the sections below, we use the term _module_ to refer to the implementation of model instances in source code.
+Here, `model: ersem/primary_producer` points FABM to the code (specifically, the Fortran derived type) that implements the behaviour appropriate for the diatom instance. In this case, this is a generic primary producer code, flexible enough to describe any type of phytoplankton. Accordingly, additional phytoplankton instances (P2, P3, P4) introduced later in this configuration file use the same `ersem/primary_producer` implementation. This illustrates that multiple instances can use the same code, though they will typically set different parameter values. In the sections below, we use the term _module_ to refer to the implementation of model instances in source code.
 
 ## Variables
 
