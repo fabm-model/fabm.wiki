@@ -56,7 +56,7 @@ This “prey” instance must be coupled to an actual model instance in the `cou
  
 <img width="940" height="470" alt="image" src="https://github.com/user-attachments/assets/3d3d2024-c55c-41be-a7d9-d980a5042519" />
 
-**Figure 7.** A depth-integrated predator type with a dependency on depth-averaged prey carbon.  All ellipses indicate variables; dependencies are indicated by ellipses with dashed border. Both the depth-integrated predator and the mesozooplankton would have its own entry in fabm.yaml; conversely, the child model “integrator” is automatically created by the call to register_mapped_coupling_to_model.
+**Figure 7.** A depth-integrated predator type with a dependency on depth-averaged prey carbon.  All ellipses indicate variables; dependencies are indicated by ellipses with dashed border. Both the depth-integrated predator and the mesozooplankton would have its own entry in fabm.yaml; conversely, the child model “integrator” is automatically created by the call to `register_mapped_coupling_to_model`.
 
 More information about coupling to model instances and the use of standard variables such as `total_carbon` can be found in [Particles: grouped couplings and generalized access](https://github.com/fabm-model/fabm/wiki/Coupling-and-modularity#particles-grouped-couplings-and-generalized-access).
 
