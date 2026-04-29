@@ -114,7 +114,7 @@ Whenever you update the FABM source code (for instance, by pulling in the latest
 1. Ensure you have:
    * [CMake](https://cmake.org) 3.13 or later
    * [Microsoft Visual Studio](https://visualstudio.microsoft.com/vs/community/)
-   * [the Intel Fortran Compiler](https://www.intel.com/content/www/us/en/developer/articles/tool/oneapi-standalone-components.html#fortran)  
+   * [the Intel Fortran Compiler](https://www.intel.com/content/www/us/en/developer/tools/oneapi/fortran-compiler-download.html)  
 
    These are all freely available.
 2. Start "CMake (cmake-gui)" from the start menu.
