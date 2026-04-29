@@ -62,7 +62,7 @@ FABM needs a compiler that supports at least the Fortran 2003 standard. The foll
 |PGI Fortran (replaced by NVIDIA HPC SDK)|18.10 and up; earlier versions may work but have not been tested. For some versions (at least 18.10) you may need to set `-DFABM_USE_DO_CONCURRENT=OFF`|
 |[NAG Fortran](https://www.nag.co.uk/content/nag-fortran-compiler)|7.0 (build 7019) and up|
 
-If you do not have a Fortran compiler yet: gfortran can be installed on all platforms (Windows, Mac, Linux) using Anaconda: `conda install -c conda-forge gfortran`. If you do not have Anaconda yet (the `conda` command fails), you could consider installing [Miniconda](https://docs.anaconda.com/miniconda/) first. Other Fortran compilers are also freely available, for instance the [Intel Fortran compiler](https://www.intel.com/content/www/us/en/developer/tools/oneapi/fortran-compiler-download.html).
+If you do not have a Fortran compiler yet: gfortran can be installed on all platforms (Windows, Mac, Linux) using Anaconda: `conda install -c conda-forge gfortran`. If you do not have Anaconda yet (the `conda` command fails), you could consider installing [Miniconda](https://www.anaconda.com/docs/getting-started/miniconda/install/overview) first. Other Fortran compilers are also freely available, for instance the [Intel Fortran compiler](https://www.intel.com/content/www/us/en/developer/tools/oneapi/fortran-compiler-download.html).
 
 If you experience problems with any of the above compilers, or have found that FABM also compiles successfully with another compiler, please report this in [the Discussions section](../discussions).
 
@@ -86,7 +86,7 @@ We regularly test two methods of compiling FABM on Windows. One is based on the 
 
 Here we install all build tools, including a Fortran compiler, from scratch. For this purpose we use Anaconda. It is also possible to install the compiler ([MinGW-w64](https://www.mingw-w64.org)) and other tools ([CMake](https://cmake.org)) manually, but that is beyond the scope of this guide.
 
-1. Ensure you have Anaconda: look for "Anaconda prompt" in the start menu. If this does not exist, you can install [Miniconda](https://conda.io/projects/conda/en/stable/user-guide/install/windows.html) (no administrator permissions required).
+1. Ensure you have Anaconda: look for "Anaconda prompt" in the start menu. If this does not exist, you can install [Miniconda](https://www.anaconda.com/docs/getting-started/miniconda/install/overview) (no administrator permissions required).
 2. Open a command line terminal by clicking "Anaconda prompt" in the start menu.
 3. Create an isolated environment with all necessary build tools by executing
    ```
@@ -133,7 +133,7 @@ Whenever you update the FABM source code (for instance, by pulling in the latest
 Here we install all build tools, including a Fortran compiler, from scratch.
 
 1. Open a command line terminal
-2. Ensure you have Anaconda: execute `conda --version`. If this fails, you can install [Miniconda](https://docs.conda.io/projects/miniconda/en/latest/miniconda-install.html) (no root privileges required)
+2. Ensure you have Anaconda: execute `conda --version`. If this fails, you can install [Miniconda](https://www.anaconda.com/docs/getting-started/miniconda/install/overview) (no root privileges required)
 3. Create an isolated environment with all necessary build tools by executing
    ```
    conda create -n fabm -c conda-forge cmake gfortran ninja
