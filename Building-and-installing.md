@@ -146,7 +146,7 @@ Here we install all build tools, including a Fortran compiler, from scratch.
    ```
    cmake -S <FABMDIR> -B build -DFABM_HOST=<HOSTNAME> -G Ninja -DCMAKE_Fortran_COMPILER=gfortran
    ```
-   The new `build` directory will be created inside your current working directory.
+   The new `build` directory will be created in your current working directory.
    `<FABMDIR>` is the directory with the FABM source code and `<HOSTNAME>` is the name of the host you want to build FABM for.
 6. Build and install:
    ```
