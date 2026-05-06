@@ -151,7 +151,7 @@ instances:
       mineralization_target: n/c
 ```
 
-FABM also supports an implicit form of coupling through the use of “standard variable” identities. If one module specifies that it depends on a standard variable named "x" and another module registers one of its state or diagnostic variables with the same identify “x”, FABM will couple them automatically. In this case, no entries in `fabm.yaml` are necessary.
+FABM also supports an implicit form of coupling through the use of [“standard variable” identities](List-of-standard-variables). If one module specifies that it depends on a standard variable named "x" and another module registers one of its state or diagnostic variables with the same identify “x”, FABM will couple them automatically. In this case, no entries in `fabm.yaml` are necessary.
 
 # Particles: grouped couplings and generalized access
 
