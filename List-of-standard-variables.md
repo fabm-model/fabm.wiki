@@ -82,7 +82,7 @@ If you think your new standard variable will be useful to others and is therefor
 
 ## Universal variables
 
-Universal variables are domain-independent as they can exist both in the pelagic and at the surface and bottom. Their nominal unit refers to the pelagic (e.g., mmol m-3); the corresponding unit at surface and bottom interfaces will be the same, but multiplied by m (e.g., mmol m-2). Universal variables are used among others to track mass conservation, for which purpose totals in the pelagic are tpyically depth-integrated and then combined (summed) with totals at the surface and bottom.
+Universal variables are domain-independent as they can exist both in the pelagic and at the surface and bottom. Their nominal unit refers to the pelagic (e.g., mmol m-3); the corresponding unit at surface and bottom interfaces will be the same, but multiplied by m (e.g., mmol m-2). Universal variables are used among others to track mass conservation, for which purpose totals in the pelagic are typically depth-integrated and then combined (summed) with totals at the surface and bottom.
 
 |Variable|Units|Corresponding name in [CF convention](https://cfconventions.org/Data/cf-standard-names/current/build/cf-standard-name-table.html)|
 |---|---|---|
