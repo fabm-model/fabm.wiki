@@ -32,7 +32,7 @@ Particle-based modularisation has several benefits:
 Use the [standard routines](Coupling-and-modularity#routines) where possible: `do` for the pelagic, `do_bottom` for the bottom, `do_surface` for the water surface. These are designed to operate efficiently, and easy to implement as they always operate locally (given the local environment and state, calculate local sources and diagnostics). Only use `do_column` if there is no other way to achieve what you need, as it is relatively inefficient. If you do use it, consider doing so only for the minimum of calculations possible, by moving these into [a stand-alone child module](https://github.com/fabm-model/fabm/wiki/Coupling-and-modularity#child-models-and-mapping-across-domains).
 
 ## Vertical movement of pelagic state variables
- To apply constant vertical velocities (e.g., sinking), register your state variable with [the vertical_movement argument](https://github.com/fabm-model/fabm/wiki/Developing-a-new-biogeochemical-model#state-variables).  To use time- and/or space varying velocities, [implement the “get_vertical_movement” routine](https://github.com/fabm-model/fabm/wiki/Developing-a-new-biogeochemical-model#time-andor-space-varying-vertical-movement). This is also needed to add vertical velocities (constant or variable) to a state variable dependency, e.g., to add migration behaviour. Remember to apply the same vertical velocity to all state variables.
+ To apply constant vertical velocities (e.g., sinking), register your state variable with [the `vertical_movement` argument](Developing-a-new-biogeochemical-model#state-variables).  To use time- and/or space varying velocities, [implement the `get_vertical_movement` routine](Developing-a-new-biogeochemical-model#time-andor-space-varying-vertical-movement). This is also needed to add vertical velocities (constant or variable) to a state variable dependency, e.g., to add migration behaviour. Remember to apply the same vertical velocity to all state variables.
 
 # Specific component models
 
@@ -41,7 +41,7 @@ Use the [standard routines](Coupling-and-modularity#routines) where possible: `d
 * Register you contribution to net primary production to support selected higher trophic level models (e.g., SEAPODYM)
 
 ## Predators (e.g., zooplankton)
-* [Use particle conventions to obtain prey biomass (read-only) and destroy your prey by applying the same specific loss rate to all state variables](https://github.com/fabm-model/fabm/wiki/Coupling-and-modularity#particles-grouped-couplings-and-generalized-access)
+* [Use particle conventions to obtain prey biomass (read-only) and destroy your prey by applying the same specific loss rate to all state variables](Coupling-and-modularity#particles-grouped-couplings-and-generalized-access)
 * Consider generalizing the zooplankton type of accept any number of prey, configurable and couplable in `fabm.yaml`, instead of using a fixed set of prey types with hardcoded names. Together with the particle convention (previous item), this would enable your zooplankton implementation to work within other biogeochemical/lower trophic level models.
 
 ## Carbonate system
