@@ -10,7 +10,7 @@ This section describes the new functionality and also illustrates what happens b
 
 The primary way to use this new functionality is to have your predator module inherit from the new `type_depth_integrated_particle` type introduced in [new Fortran module `fabm_builtin_depth_mapping`](https://github.com/fabm-model/fabm/blob/master/src/builtin/depth_mapping.F90):
 
-```
+```FORTRAN
 type, extends(type_depth_integrated_particle) :: type_depth_integrated_predator
    ...
 end type
@@ -24,19 +24,19 @@ In many cases, you will want to create your own simple child model to calculate 
 
 To add a dependency on depth-averaged temperature to your predator, you add a surface (i.e., depth-independent) dependency to your type as usual:
 
-```
+```FORTRAN
 type (type_surface_dependency_id) :: id_temp
 ```
 
 This is registered in your `initialize` routine as usual:
 
-```
+```FORTRAN
 call self%register_dependency(self%id_temp, 'temp', 'degrees_Celsius', 'depth-averaged temperature')
 ```
 
 The one new step is to couple the new dependency to the actual depth-average of temperature, which is done with a single call to `request_mapped_coupling`:
 
-```
+```FORTRAN
 call self%request_mapped_coupling(self%id_temp, standard_variables%temperature, average=.true.)
 ```
 
@@ -48,7 +48,7 @@ This sets up a [child model](https://github.com/fabm-model/fabm/wiki/Coupling-an
 
 The very similar `request_mapped_coupling_to_model` provides access to the depth average or depth integral of a variable from another model instance. For example, the following links `id_prey_c` to the depth-averaged total carbon from a coupled model instance named “prey”.
 
-```
+```FORTRAN
 call self%request_mapped_coupling_to_model(self%id_prey_c, 'prey', standard_variables%total_carbon, average=.true.)
 ```
 
@@ -64,19 +64,19 @@ More information about coupling to model instances and the use of standard varia
 
 The above examples set up read-only dependencies: they allow you to easily obtain the (weighted) depth average or integral of a depth-explicit variable. What if you also want to return source terms for this variable? In that case, the syntax is the same, except that the receiving variable should be a state variable dependency (access: read, increment sources), rather than a plain dependency (read access only). For example, to link to a pelagic waste pool to which you want to direct a depth-integrated carbon flux, the dependency would be declared like:
 
-```
+```FORTRAN
 type (type_surface_state_variable_id) :: id_waste_c
 ```
 
 It would be registered in your initialize subroutine as usual:
 
-```
+```FORTRAN
 call self%register_state_dependency(self%id_waste_c, 'waste_c', 'mmol C m-2', 'depth-integrated carbon waste')
 ```
 
 Finally, it would be coupled to the depth-integrated total carbon of a “waste” instance with
 
-```
+```FORTRAN
 call self%request_mapped_coupling_to_model(self%id_waste_c, 'waste', standard_variables%total_carbon)
 ```
 
@@ -96,19 +96,19 @@ The rate distributor module supports one alternative redistribution rule, under 
 
 The final new component is the ability to access (loop over) all depth-integrated state variables of a coupled pelagic instance, and to provide depth-integrated rates of change for each. This is typically used to apply the same relative loss rate to all constituents of a prey (e.g., carbon, nitrogen, phosphorus, chlorophyll, etc.), without having to know the prey’s implementation details. It allows the same prey treatment as described near the end of section [Particles: grouped couplings and generalized access](https://github.com/fabm-model/fabm/wiki/Coupling-and-modularity#particles-grouped-couplings-and-generalized-access). To use this functionality, you first add a model dependency to the model type:
 
-```
+```FORTRAN
 type (type_model_id) :: id_prey_int
 ```
 
 This is registered from initialize by calling the new `register_mapped_model_dependency`:
 
-```
+```FORTRAN
 call self%register_mapped_model_dependency(self%id_prey_int, 'prey', proportional_change=.true., domain=domain_surface)
 ```
 
 Here, the use of `proportional_change=.true.` specifies that when redistributing prey loss terms over the vertical, the local change in prey must be proportional to the local prey concentration (see the discussion of the alternative distribution rule above). By specifying `domain=domain_surface`, we ensure that all depth-integrated prey variables become available as `id_prey_int%surface_state`. These variables can then be read and changed by specifying source terms from `do_surface`:
 
-```
+```FORTRAN
 do istate = 1, size(self%id_prey_int%surface_state)
    _GET_SURFACE_(self%id_prey_int%surface_state(istate), p)
    _ADD_SURFACE_SOURCE_(self%id_prey_int%surface_state(istate), -prey_loss_rate * p)
