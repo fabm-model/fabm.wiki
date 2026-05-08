@@ -63,7 +63,7 @@ This would be appropriate for a phytoplankton pool represented in mmol N m⁻³,
 
 Every FABM module contains an `initialize` routine that registers its state variables, diagnostics and dependencies. In the simple Nutrient-Phytoplankton-Zooplankton-Detritus (NPZD) model shown in Figure 2, this routine calls FABM’s `register_state_variable` routine four times:
 
-```
+```FORTRAN
 call self%register_state_variable(self%id_n, 'n', 'mmol m-3', 'nutrients')
 call self%register_state_variable(self%id_p, 'p', 'mmol m-3', 'phytoplankton')
 call self%register_state_variable(self%id_z, 'z', 'mmol m-3', 'zooplankton')
@@ -84,7 +84,7 @@ If we were to modularise the NPZD model, that is, to split it in multiple compon
 
 Each module now makes just one call to `register_state_variable`: the nutrient module registers "n", the phytoplankton module registers "p", the zooplankton module registers "z" and the detritus module registers "d". Thus, the final combined model still has four state variables (tracers). However, the modules compute source terms that affect not just their own state variable, but several others as well. For example, in the phytoplankton module, the difference between photosynthesis and respiration comes at the expense of the nutrients; the loss of phytoplankton due to mortality increases detritus. To represent this, FABM has the concept of _state variable dependencies_: state variables that are not “owned” by the module itself but must come from another active model instance. For example, in addition to its own state variable, the phytoplankton module registers two state dependencies by calling `register_state_dependency`: 
 
-```
+```FORTRAN
 call self%register_state_variable(self%id_p, 'p', 'mmol m-3', 'phytoplankton')
 call self%register_state_dependency(self%id_n, 'n', 'mmol m-3', 'nutrients')
 call self%register_state_dependency(self%id_d, 'd', 'mmol m-3', 'detritus')
