@@ -18,13 +18,11 @@ git clone https://github.com/fabm-model/fabm.git
 
 This will create a new `fabm` directory with the FABM source code.
 
-To create the FABM library, run cmake and make:
+To create the FABM library, run cmake:
 
 ```bash
-mkdir build
-cd build
-cmake <FABMDIR>/src -DFABM_HOST=mom5 -DCMAKE_Fortran_COMPILER=<COMPILER>
-make install
+cmake -S <FABMDIR> -B build -DFABM_HOST=mom5 -DCMAKE_Fortran_COMPILER=<COMPILER>
+cmake --build build -t install
 ```
 
 In the above, replace `<FABMDIR>` with the path to the `fabm` directory with source code,
