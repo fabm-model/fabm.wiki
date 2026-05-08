@@ -1,6 +1,6 @@
 # Introduction
 
-FABM provides interfaces to specify variables, parameters and source terms, but each modeller decides which processes or variables are represented, what units they use, and how the underlying code is structured. Nevertheless, some recurrent, useful patterns for structuring ("modularizing") models have emerged over time. This guide describes these patterns and the underlying FABM functionality that they use.
+While FABM provides interfaces to specify variables, parameters and source terms, it is the modeller, not FABM, who decides which processes or variables are represented, what units they use, and how the underlying code is structured. Nevertheless, some recurrent, useful patterns for structuring ("modularizing") models have emerged over time. This guide describes these patterns and the underlying FABM functionality that they use.
 
 # Common ingredients of FABM-based models
 
