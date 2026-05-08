@@ -123,7 +123,7 @@ This specifies that the `INPUT` directory of the experiment contains a NetCDF fi
 
 **Quick start**: use  `<MOMDIR>/exp/FABM_create_diag_table.py` to generate lines to go into `diag_table`. Run this script with `-h` for more information.
 
-MOM includes variables in its NetCDF output only if explicitly requested by the user. To do so, the configuration file `diag_table` must be edited. This file defines which output files to generate, and which variables to include in them. The use of `diag_table` is described in [the MOM manual](https://mom-ocean.github.io/docs/userguide/), and in the comments within `diag_table` itself. 
+MOM includes variables in its NetCDF output only if explicitly requested by the user. To do so, the configuration file `diag_table` must be edited. This file defines which output files to generate, and which variables to include in them. The use of `diag_table` is described in [the MOM manual](https://mom-ocean.github.io/docs/userguide/#the-diagnostics-table), and in the comments within `diag_table` itself. 
 
 For FABM variables, it is important to know that from the perspective of the MOM's diagnostics manager, they are part of module `ocean_model`. Moreover, the full names of FABM variables equal the name of the FABM model, followed by an underscore, followed by the name of the variable within the FABM model. Thus, if `diag_table` defines an output file `ocean_month`, then the `nut`, `phy`, `zoo` and `det` state variables of FABM's `gotm_npzd` model can be added with the following lines in `diag_table`: 
     
@@ -136,4 +136,4 @@ The FABM variables that can be mentioned here include all state variables (inter
 
 For the meaning of all elements on these lines, please see the MOM documentation or the comments in the `diag_table` files provided with the MOM test cases.
 
-As for the restart files, you can use the Python-FABM driver to generate the additional diag_table entries. A script that does so is located at `<MOMDIR>/exp/FABM_create_diag_table.py`. It needs to be run with the path to your experiment directory as first argument, and will write lines for you `diag_table` to stdout. It supports additional command line arguments to configure ouytput settings in more detail; run the script with the `-h` switch to see these.
+As for the restart files, you can use the Python-FABM driver to generate the additional `diag_table` entries. A script that does so is located at `<MOMDIR>/exp/FABM_create_diag_table.py`. It needs to be run with the path to your experiment directory as first argument, and will write lines for you `diag_table` to stdout. It supports additional command line arguments to configure ouytput settings in more detail; run the script with the `-h` switch to see these.
