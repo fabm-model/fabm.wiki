@@ -8,7 +8,7 @@ While FABM provides interfaces to specify variables, parameters and source terms
 
 FABM emphasizes _runtime configurability_ of biogeochemical/ecological models. Its runtime configuration file, `fabm.yaml`, does not only specify the values of parameters, but also which model components are to be activated. That list may be short, for example [NPZD and carbonate system](https://github.com/fabm-model/fabm/blob/259aa93c3a6a07d9baeae15d5ea8bceb31ff600a/testcases/fabm-npzd-carbonate.yaml), or, in more modular models, very long: [4 phytoplankton types, 2 microzooplankton types, 1 mesozooplankton types, ...](https://github.com/pmlmodelling/ersem/blob/01cf895aa89b09a3e2635398e4686a423b9c8609/testcases/ersem-Blackford2024/fabm-ersem-Blackford2004-L4-ben-stdbac-stdlight.yaml) The user specifies the list of components to activate as well as the connections between them. In FABM, each active component is called an _instance_. In `fabm.yaml`, each instance is given a name, a pointer to the code that contains its actual implementation (i.e., performs all calculations), and any options that the code declares as user-configurable, such as parameter values. For example, the section in [ERSEM](https://github.com/pmlmodelling/ersem)'s `fabm.yaml` that adds an instance "P1" begins with:
 
-```
+```YAML
 P1:
   long_name: diatoms
   model: ersem/primary_producer
@@ -43,7 +43,7 @@ For interior [pelagic] state variables, FABM-based models can additionally presc
 
 FABM-based models can register any variable they like, in whatever unit they like. However, to facilitate coupling between models, and to allow FABM to verify conservation of mass (e.g., totals of chemical elements), FABM asks models to declare how their variables contribute to [_standard variables_, e.g., total carbon, total nitrogen](List-of-standard-variables#universal-variables). These contributions are registered during model initialization by calling `add_to_aggregate_variable`. For example, the nitrogen-based NPZD example would use
 
-```
+```FORTRAN
 call self%add_to_aggregate_variable(standard_variables%total_nitrogen, self%id_p)
 ```
 
@@ -51,7 +51,7 @@ in its phytoplankton module.
 
 In models that track multiple chemical elements, this routine would be called multiple times for a biomass pool with constant stoichiometry. For example,
 
-```
+```FORTRAN
 call self%add_to_aggregate_variable(standard_variables%total_nitrogen, self%id_p)
 call self%add_to_aggregate_variable(standard_variables%total_phopshorus, self%id_p, scale_factor=1.0_rk/16.0_rk)
 call self%add_to_aggregate_variable(standard_variables%total_carbon, self%id_p, scale_factor=106.0_rk/16.0_rk)
@@ -129,7 +129,7 @@ Finally, it should be noted that the generation of source conservation diagnosti
 
 As mentioned above, the coupling between modules is deferred until runtime. Specifically, the links between modules are set in the "coupling" sections of FABM's runtime configuration file, `fabm.yaml`. For the NPZD example from Fig. 4, that would look like:
 
-```
+```YAML
 instances:
   n:
     model: examples/npzd/n
@@ -165,7 +165,7 @@ The coupling functionality described above is suitable for many purposes, but it
 
 To address these issues, FABM introduces the concept of a _particle model_, representing a coherent physical entity. It is implemented in `type_particle_model`, defined in the `fabm_particle` module. Models that inherit from this type acquire the ability to couple to entire model instances by name, and to automatically set up links to variables from such a coupled instance. For example, ERSEM’s mesozooplankton couples to 9 prey instances (set in `fabm.yaml`), and from each of those requests (in code) its total carbon, nitrogen, phosphorus, silicon and calcite. To make this possible, a new section was added at the end of the mesozooplankton `initialize` routine:
 
-```
+```FORTRAN
 do iprey = 1, self%nprey
    write (index,'(i0)') iprey
    call self%register_model_dependency(self%id_prey(iprey), 'prey' // trim(index))
@@ -189,7 +189,7 @@ Thanks to such automatic unit conversions, the predator does not need to be awar
 
 The particle-specific coupling described above allows the requesting model to always see (i.e., read) all desired prey properties in predictable units. However, this functionality is not sufficient to apply grazing losses to prey. Predators generally calculate a specific loss rate (e.g., in d⁻¹) that applies to prey biomass as a whole, i.e., to all its constituents. If that prey is defined in carbon units only, with fixed C:N and C:P, that specific loss rate should apply only to its carbon state variable. If the prey has variable stoichiometry with explicit state variables for C, N and P, the specific loss rate should apply to all three state variables. In both cases, the predator sees non-zero values for prey carbon, nitrogen and phosphorus – it cannot tell the prey types apart. How can it apply the correct loss rates without knowing the internal structure of the coupled prey instance? The current solution to this is to have the predator loop over all state variables of the prey, without knowing their identity, and to then apply the same specific loss rate to each. For example,
 
-```
+```FORTRAN
 do iprey = 1, self%nprey
    do istate = 1, size(self%id_prey(iprey)%state)
       _GET_(self%id_prey(iprey)%state(istate), preyP)
@@ -214,7 +214,7 @@ Thus, a combination of `do` and `do_column` is unavoidable. The ideal processing
 This three-step logic cannot be implemented in a single mesozooplankton type, since that only has a single `do` routine. The solution to this issue is to place the calculation of the sum and of the depth integral in separate modules, created as children of the mesozooplankton module (i.e., they are created and configured in code, not by the user through `fabm.yaml`). To support this, FABM allows modules to allocate and configure model instances of any type and to add them by calling the FABM’s built-in `add_child` subroutine.
 FABM already has built-in modules for [summation](https://github.com/fabm-model/fabm/blob/master/src/builtin/sum.F90) and [depth integration](https://github.com/fabm-model/fabm/blob/master/src/builtin/depth_integral.F90). Therefore, a simple implementation in mesozooplankton’s `initialize` could look like:
 
-```
+```FORTRAN
 use fabm_builtin_sum, only: type_weighted_sum
 use fabm_builtin_depth_integral, only: type_depth_integral
 
@@ -253,7 +253,7 @@ However, in some scenarios it is helpful if these rules can be relaxed. For exam
 
 A more interesting scenario is when the source terms (or surface/bottom fluxes) for such a diagnostic-masquerading-as-state-variable should not be discarded but collected and processed in some way. For example, when ERSEM is configured to use parameterized alkalinity, it calculates an abiotic reference value of alkalinity from salinity, but it simultaneously tracks the change in alkalinity due to biological processes in a new state variable called "bioalkalinity". The (diagnostic) total alkalinity is computed as the sum of the salinity-based reference value and the current bioalkalinity. In this way, the impact of biogeochemical processes on alkalinity is still represented. To achieve this in FABM, the diagnostic total alkalinity is registered with `act_as_state_variable=.true.` ERSEM’s modules will couple to this variable and calculate source terms for it. These terms are now no longer discarded, but applied instead to the bioalkalinity state variable. That is achieved in a few lines:
 
-```
+```FORTRAN
 call self%register_diagnostic_variable(self%id_TA_diag, 'TA', 'mmol/m^3', 'total alkalinity', act_as_state_variable=.true., standard_variable=standard_variables%alkalinity_expressed_as_mole_equivalent)
 call self%register_state_variable(self%id_bioalk, 'bioalk', 'mmol/m^3', 'bioalkalinity')
 call copy_fluxes(self, self%id_TA_diag, self%id_bioalk)
