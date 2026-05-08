@@ -45,7 +45,7 @@ Use the [standard routines](Coupling-and-modularity#routines) where possible: `d
 * Consider generalizing the zooplankton type of accept any number of prey, configurable and couplable in `fabm.yaml`, instead of using a fixed set of prey types with hardcoded names. Together with the particle convention (previous item), this would enable your zooplankton implementation to work within other biogeochemical/lower trophic level models.
 
 ## Carbonate system
-* If you are using not-trivial logic to calculate alkalinity, place it in a stand-alone alkalinity module, separate from the rest of the carbonate system. That module can then be re-used with other carbonate system solvers. Your carbonate system itself can then be used with fully prognostic alkalinity too.
+* If you are using non-trivial logic to calculate alkalinity, place it in a stand-alone alkalinity module, separate from the rest of the carbonate system. That module can then be re-used with other carbonate system solvers. Your carbonate system itself can then be used with fully prognostic alkalinity too.
 * Do not include state variables beyond total Dissolved Inorganic Carbon (DIC) and alkalinity. For instance, state variables for particulate inorganic carbon (total calcium carbonate, aragonite, calcite, free coccoliths, etc.) should not be included here but placed in a separate module.
 * Allow for time/space varying atmospheric pCO2 by registered this as a surface dependency linked to `standard_variables%mole_fraction_of_carbon_dioxide_in_air`
 * Register total alkalinity with standard variable identity `standard_variables%alkalinity_expressed_as_mole_equivalent`, both when you are providing it as a diagnostic or state variable, and when you register dependencies on it.
