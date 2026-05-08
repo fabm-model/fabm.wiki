@@ -27,7 +27,7 @@ cmake --build build -t install
 
 In the above, replace `<FABMDIR>` with the path to the `fabm` directory with source code,
 and `<COMPILER>` with the Fortran compiler that you will use to compile MOM5 (e.g., `mpif90`).
-After `make install` completes, your FABM library will be located at `$HOME/local/fabm/mom5/lib/libfabm.a`, and
+After the second call to cmake completes, your FABM library will be located at `$HOME/local/fabm/mom5/lib/libfabm.a`, and
 the FABM module files will be located at `$HOME/local/fabm/mom5/include`.
 
 ## MOM
