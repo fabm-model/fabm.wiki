@@ -42,7 +42,7 @@ This will create a new `mom` directory with the MOM5 source code.
 
 Then follow the [MOM quickstart instructions](https://mom-ocean.github.io/docs/quick-start-guide/) to compile, with two changes to your template file (`<MOMDIR>/bin/mkmf.template.*`):
 * add the line `INCLUDE += -I$(HOME)/local/fabm/mom5/include` below the line that first sets the include directories (it starts with `INCLUDE =`)
-* add the line `LIBS += -L$(HOME)/local/fabm/mom5/lib -lfabm` below the lines that first set `LIB` (they start with `LIB :=`)
+* add the line `LIBS += -L$(HOME)/local/fabm/mom5/lib -lfabm` below the lines that first set `LIBS` (they start with `LIBS :=`)
 
 # Activating FABM
 
