@@ -77,6 +77,9 @@ If you think your new standard variable will be useful to others and is therefor
 ## Global variables
 |Variable|Units|Corresponding name in [CF convention](https://cfconventions.org/Data/cf-standard-names/current/build/cf-standard-name-table.html)|
 |---|---|---|
+|calendar_year|year||
+|maximum_time_step|s||
+|number_of_days_in_year|d||
 |number_of_days_since_start_of_the_year|d||
 
 
