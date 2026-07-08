@@ -48,7 +48,7 @@ Then follow the [MOM quickstart instructions](https://mom-ocean.github.io/docs/q
 
 FABM support in a MOM simulation must be activated in the `field_table` configuration file. **Without this, FABM is not used and `fabm.yaml` is not read!** FABM is activated by adding the following lines to `field_table`: 
     
-    "tracer_packages","ocean_mod","ocean_fabm"
+    "namelists","ocean_mod","ocean_fabm"
        use=.true.
     /
 
