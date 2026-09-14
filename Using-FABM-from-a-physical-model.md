@@ -46,7 +46,7 @@ call model%set_domain(nz)
 
 ! Point FABM to your state variable data
 do ivar = 1, size(model%interior_state_variables)
-   call model%link_interior_state_data(ivar, interior_state(:,ivar))
+   call model%link_interior_state_data(ivar, interior_state(:, ivar))
 end do
 
 ! Point FABM to environmental data, here shown for temperature
