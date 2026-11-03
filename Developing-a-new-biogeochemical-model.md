@@ -1,6 +1,6 @@
 ## Getting started quickly - examples
 
-* a passive tracer: [`src/models/bb/passive/passive.F90`](../blob/master/src/models/bb/passive/passive.F90)
+* a passive tracer: [`src/models/bb/passive.F90`](../blob/master/src/models/bb/passive.F90)
 * a simple nutrient-phytoplankton-zooplankton-detritus (NPZD) ecosystem model: [`src/models/gotm/npzd.F90`](../blob/master/src/models/gotm/npzd.F90)
 * air-sea exchange (of oxygen): [`src/models/gotm/ergom.F90`](../blob/master/src/models/gotm/ergom.F90#L386-L429) (`do_surface` routine)
 * benthic variables, sedimentation, resuspension: [`src/models/gotm/ergom.F90`](../blob/master/src/models/gotm/ergom.F90#L281-L336) (`do_bottom` routine)
@@ -8,7 +8,7 @@
 * a modular NPZD model [`src/models/examples/npzd`](../tree/master/src/models/examples/npzd)
 * time/space-varying sinking rates: [`src/models/akvaplan/antiparasitic.F90`](../blob/master/src/models/akvaplan/antiparasitic.F90#L257-L283) (`get_vertical_movement` routine)
 * directly setting (overriding) the value of state variables: [`src/models/iow/age/iow_age.F90`](../blob/master/src/models/iow/age/iow_age.F90)
-* pelagic variables not affected by water movement (e.g., mussel ropes): [`src/models/bb/filter_feeder/filter_feeder.F90`](../blob/master/src/models/bb/filter_feeder/filter_feeder.F90#L63) (note the `disable_transport` property)
+* pelagic variables not affected by water movement (e.g., mussel ropes): [`src/models/bb/filter_feeder.F90`](../blob/master/src/models/bb/filter_feeder.F90#L63) (note the `disable_transport` property)
 * suspended particulate matter, mud and sand, interacting size classes: [`src/models/iow/spm/spm.F90`](../blob/master/src/models/iow/spm/spm.F90)
 * (near)instantaneous partitioning between dissolved and adsorbed phases: [`src/models/akvaplan/antiparasitic.F90`](../blob/master/src/models/akvaplan/antiparasitic.F90)
 * accessing time-averaged or vertically-averaged values of environmental variables: [`src/models/examples/mean.F90`](../blob/master/src/models/examples/mean.F90)
