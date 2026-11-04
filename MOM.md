@@ -2,11 +2,11 @@
 
 The [Modular Ocean Model](https://mom-ocean.github.io/) is a 3D structured grid ocean model.
 
-A FABM coupler for MOM5 is developed and maintained by Bolding & Bruggeman ApS. (the authors of FABM).
+A FABM coupler for MOM6 is being developed by the Istituto Nazionale di Oceanografia e di Geofisica Sperimentale (OGS). For more information, please contact [Paolo Lazzari](https://www.ogs.it/en/users/paolo-lazzari).
+
+Instructions below are for the FABM coupler for MOM5 that is developed and maintained by Bolding & Bruggeman ApS (the authors of FABM).
 A version of MOM5 with the FABM coupler integrated is distributed from [a separate repository on GitHub](https://github.com/BoldingBruggeman/mom). This is a fork of the official MOM5 repository; the only changes
 compared to the official version are the addition of the FABM coupler (`src/mom5/ocean_tracers/ocean_fabm.F90`) and a few small changes in the MOM code to enable it to pass additional physical fields (shortwave radiation, bottom shear stress) to FABM.
-
-A FABM coupler for MOM6 is being developed by the Istituto Nazionale di Oceanografia e di Geofisica Sperimentale (OGS). For more information, please contact [Paolo Lazzari](https://www.ogs.it/en/users/paolo-lazzari).
 
 # Getting the code and building
 
