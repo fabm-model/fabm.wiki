@@ -1,6 +1,6 @@
 ## Getting started quickly - examples
 
-* a passive tracer: [`src/models/bb/passive.F90`](../blob/master/src/models/bb/passive.F90)
+* a passive tracer: [`src/builtin/tracer.F90`](../blob/master/src/builtin/tracer.F90)
 * a simple nutrient-phytoplankton-zooplankton-detritus (NPZD) ecosystem model: [`src/models/gotm/npzd.F90`](../blob/master/src/models/gotm/npzd.F90)
 * air-sea exchange (of oxygen): [`src/models/gotm/ergom.F90`](../blob/master/src/models/gotm/ergom.F90#L386-L429) (`do_surface` routine)
 * benthic variables, sedimentation, resuspension: [`src/models/gotm/ergom.F90`](../blob/master/src/models/gotm/ergom.F90#L281-L336) (`do_bottom` routine)
