@@ -384,6 +384,8 @@ If you would like a state variable or diagnostic variable with identifier `self%
 call self%add_to_aggregate_variable(standard_variables%attenuation_coefficient_of_photosynthetic_radiative_flux, self%id_c, scale_factor=0.001)
 ```
 
+If you call `add_to_aggregate_variable` more than once with the same `standard_variable` and `id`, the scale factor set in the last call (or 1 if omitted) is the one that will be used. Values for `scale_factor` provided in earlier calls will be ignored.
+
 ## Adding parameters
 
 Model parameters are space- and time-independent variables that are given a value once, at the start of a simulation. They then remain unchanged for the duration of the simulation. Biogeochemical models in FABM store the value of their parameters in the model's derived type, `type_INSTITUTE_MODELNAME`. The values are set once in the subroutine `initialize`, which typically retrieves parameter values from file. 
