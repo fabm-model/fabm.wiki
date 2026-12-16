@@ -1,4 +1,4 @@
-FABM is developed by Bolding & Bruggeman ApS., formerly Bolding & Burchard ApS.
+FABM is developed by Bruggeman Marine Models Ltd. From 2008 till 2026, FABM was developed by Bolding & Bruggeman ApS.
 
 From 2008 until 2012, development of FABM was funded by the Theme 6 of the EC Seventh Framework Programme through the project [MEECE (grant number 212085)](https://cordis.europa.eu/project/id/212085). 
 
